@@ -1,0 +1,2934 @@
+<!doctype html>
+<html lang="ko">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+		<meta name="apple-mobile-web-app-title" content="" />
+		<meta name="apple-mobile-web-app-capable" content="yes" />
+		<meta name="apple-touch-fullscreen" content="yes" />
+		<meta name="format-detection" content="telephone=yes" />
+		<meta name="title" content="청년창업사관학교, 글로벌창업사관학교, 청창사, 글창사" />
+		<meta name="keywords" content="청년창업사관학교, 글로벌창업사관학교, 청창사, 글창사" />
+		<meta name="description" content="청년창업사관학교, 글로벌창업사관학교, 청창사, 글창사" />
+		<meta name="naver-site-verification" content="청년창업사관학교, 글로벌창업사관학교, 청창사, 글창사 " />
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content="청년창업사관학교, 글로벌창업사관학교, 청창사, 글창사" />
+		<link rel="canonical" href="https://start.kosmes.or.kr" />
+
+		<title>진단결과 조회 &lt; 재도전진단 | KOSME 청년창업사관학교, 글로벌창업사관학교</title>
+
+		<!-- 공통스타일  -->
+		<link href="/startkosmes-preview/css/basic.css" rel="stylesheet" type="text/css" />
+		<link href="/startkosmes-preview/css/swiper.min.css" rel="stylesheet" type="text/css" />
+		<link href="/startkosmes-preview/css/layout.css" rel="stylesheet" type="text/css" />
+		<link href="/startkosmes-preview/css/ui.css" rel="stylesheet" type="text/css" />
+		<link href="/startkosmes-preview/css/contents.css" rel="stylesheet" type="text/css" />
+
+		<!-- 공통 jquery plugins  -->
+		<script src="/startkosmes-preview/js/libs/jquery-3.5.1.min.js"></script><script src="/startkosmes-preview/__preview/pages.js"></script>
+		<script src="/startkosmes-preview/js/libs/jquery-ui.min.js"></script>
+		<script src="/startkosmes-preview/js/libs/swiper.min.js"></script>
+		<script src="/startkosmes-preview/js/common.js"></script>
+		<script src="/startkosmes-preview/js/contents.js"></script>
+
+		<!-- kakao talk 공유 -->
+		<script src="/startkosmes-preview/js/libs/kakao.min.js"></script>
+
+		<!-- 개발공통 -->
+		<script src="/startkosmes-preview/js/libs/jquery.validate.min.js"></script>
+		<script src="/startkosmes-preview/js/libs/jquery.form.js"></script>
+		<script src="/startkosmes-preview/js/commUtil.js"></script>
+
+		<script>
+			// pc,mobile 분기체크
+			function isMobile(){
+			    var UserAgent = navigator.userAgent;
+			    if (UserAgent.match(/iPhone|iPad|iPod|Android|Windows CE|BlackBerry|Symbian|Windows Phone|webOS|Opera Mini|Opera Mobi|POLARIS|IEMobile|lgtelecom|nokia|SonyEricsson|Mobile|Tablet/i) != null || UserAgent.match(/LG|SAMSUNG|Samsung/) != null)
+			    {
+			        return true;
+			    }else{
+			        return false;
+			    }
+			}
+
+
+			$(document).ready(function() {
+				/* 2026.11.04 수정(UI 미러) - 로그인 토큰 갱신 타이머 삭제 (9분마다 /login/refreshTokenReal.do 호출) */
+
+
+
+					 $('.quickBtn').show();
+				     $('.menu_setting').show();
+				     $('.quickBtn').css('display', 'flex');
+
+
+				 $('.menu_setting').hide();
+			});
+
+
+			function alertPopup(){
+
+				alert("서비스 준비 중입니다.");
+			}
+		</script>
+	</head>
+
+	<body>
+		<input type="hidden" id="resultMsg" value="" />
+		<input type="hidden" id="actionUrl" value="/startkosmes-preview/yh_bsm400_024.html" />
+
+		<!-- SkipNav -->
+		<div class="skipNav">
+			<a href="#content" class="roboto">본문으로 바로가기</a>
+		</div>
+		<!-- // SkipNav -->
+
+		<div id="wrapper">
+			<!-- header -->
+
+			<script>
+				//<-timer start
+				/* 2026.11.04 수정(UI 미러) - 세션 만료 카운트다운 · 강제 로그아웃 삭제, 남은 시간은 고정 표시 */
+				function counter_init(){
+					if(document.getElementById("counter")) document.getElementById("counter").innerText = "59:59";
+					if(document.getElementById("counterMo")) document.getElementById("counterMo").innerText = "59:59";
+				}
+				//<-timer end
+
+
+				/* 2026.11.04 수정(UI 미러) - ajax 401 응답 시 로그인 페이지 이동 삭제 */
+
+
+
+				$(document).ajaxSend(function(event, request, setting){
+
+					//console.log("::::::::::::::::: ajaxSend :::::::::::::::::::::");
+
+				});
+
+				var countAlert = true;
+
+				$(document).ajaxStart(function(){
+
+					//console.log("::::::::::::::::: countAlert :" + countAlert);
+					//console.log("::::::::::::::::: ajaxStart :::::::::::::::::::::");
+				/*
+					var xhr = $.ajax({
+					        type:"post",
+					        url:"/startkosmes-preview/checkAjaxSession.do",
+					        dataType:'json',
+					        async:false,
+					        error : function(xhr, status, error){
+					        	console.log("ajaxPrehandle 실패 : " + status + "//" + xhr.message + "//" + xhr.responseText + "//" + error);
+					        	//alert(xhr.status);
+
+					        	if(xhr.status == 901 ){
+
+					            	if(countAlert == true ){
+					            		//alert(text);
+
+					            		countAlert = false;
+					            		location.href="/startkosmes-preview/login/loginPage.html";
+					            		return false;
+					            	}
+					            	return false;
+					            }
+					        },
+					    });
+					//kill.abort
+					xhr.abort();
+				*/
+				});
+
+				$(document).ready(function(){
+					//모바일 화면 제어
+					$('.moOneDepth li').first().addClass('on');
+					$('.level2Content').first().addClass('on');
+					$('.moTwoDepth').show();
+
+					$('.level1Btn').on('click', function(){
+						var menuid = $(this).data('menuid');
+
+						$('.level2Content').hide();
+						$('.level2Content[data-menuid="' + menuid + '"]').show();
+
+						$('.levelBtn').removeClass('on');
+						$(this).parent().siblings('li').removeClass('on');
+						$(this).parent().addClass('on');
+
+					})
+				});
+
+
+
+
+				   // menu link
+				   function fn_main_headPageMove(menuId, url){
+				    document.goLink.menuId.value=menuId;
+				    document.goLink.action = url;
+				    document.goLink.submit();
+				   }
+
+				    $(document).ready(function(){
+				        var serNm = "start.kosmes.or.kr";
+				        //alert(serNm);
+
+				    });
+
+				    function goLogOut() {
+				    	document.location.href="/startkosmes-preview/yh_mai001_001.html"; /* 2026.11.04 수정(UI 미러) - 로그아웃 처리(/startkosmes-preview/login/actionLogout.do) 대신 메인으로 이동 */
+				    }
+
+				    function goLogIn() {
+				    	document.location.href="/startkosmes-preview/login/loginPage.html";
+				    }
+
+				    function goSignUp(){
+				    	document.location.href="/startkosmes-preview/yh_meb010_001.html";
+				    }
+
+				    function goMyPage(){
+				    	document.location.href="/startkosmes-preview/yh_myp010_001.html";
+				    }
+
+				    function actionMtacPedLogin(searchAcssAuthDvCd, searchYmFdtnMtacPed){
+				    	$("#searchYmFdtnMtacPed").val(searchYmFdtnMtacPed);
+				    	$("#searchAcssAuthDvCd").val(searchAcssAuthDvCd);
+				    	$("#loginFrm").attr("action", "/startkosmes-preview/login/actionMtacPedLogin.do");
+				    	/* 2026.11.04 수정(UI 미러) - 권한 전환 로그인(/startkosmes-preview/login/actionMtacPedLogin.do) 전송 안 함 */
+				    }
+
+
+				    function actionAcssAuthDvCdLogin(searchAcssAuthDvCd){
+				        $("#searchYmFdtnMtacPed").val("");
+				        $("#searchAcssAuthDvCd").val(searchAcssAuthDvCd);
+				        $("#loginFrm").attr("action", "/startkosmes-preview/login/actionMtacPedLogin.do");
+				        /* 2026.11.04 수정(UI 미러) - 권한 전환 로그인(/startkosmes-preview/login/actionMtacPedLogin.do) 전송 안 함 */
+				    }
+
+				    function topMenuClick(topUrl) {
+						alert("topClick");
+				    	document.location.href=topUrl;
+				    }
+
+
+				    function goLogInForward() {
+				    	var url = "/startkosmes-preview/login/loginPage.html";
+				    	//alert(url);
+				        document.location.href= url;
+				    }
+
+				    //중기 통합회원 로그인
+				    function goSSOLogin(){
+				    	//location.href = "/startkosmes-preview/login/onePassSsoLoginDev.do";
+				    	return; /* 2026.11.04 수정(UI 미러) - 통합회원(onePass) 연동 안 함 : /login/onePassSsoLoginReal.do */
+				    }
+
+				    //중기 통합회원 로그아웃
+				    function goSSOLogout(){
+				    	//location.href = "/startkosmes-preview/login/onePassSsoLogoutDev.do";
+				    	return; /* 2026.11.04 수정(UI 미러) - 통합회원(onePass) 연동 안 함 : /login/onePassSsoLogoutReal.do */
+				    }
+
+				    //중기 통합회원 마이페이지
+				    function goOnepassMypage(){
+				    	//location.href = "/startkosmes-preview/login/onePassMypageDev.do";
+				    	return; /* 2026.11.04 수정(UI 미러) - 통합회원(onePass) 연동 안 함 : /login/onePassMypageReal.do */
+				    }
+
+				  //중기 통합회원 전환
+				    function goOnepassConversion(){
+				    	//location.href = "/startkosmes-preview/login/onePassConversionDev.do";
+				    	return; /* 2026.11.04 수정(UI 미러) - 통합회원(onePass) 연동 안 함 : /login/onePassConversionReal.do */
+				    }
+			</script>
+
+			<!-- topmenu start -->
+			<form name="goLink" method="post">
+				<input name="menuId" type="hidden" />
+			</form>
+
+			<div class="headerWrap">
+				<div class="tMenuWrap">
+					<ul class="tMenu">
+						<li>
+							<a href="javascript:goOnepassConversion();" class="onIntegLoginBtn"><img src="/startkosmes-preview/images/common/icon_integLogin.png" alt="" height="17px" />통합회원 전환</a>
+						</li>
+						<li>
+							<a href="javascript:goSSOLogin();" class="onIntegLoginBtn"><img src="/startkosmes-preview/images/common/icon_integLogin.png" alt="" height="17px" />통합회원 로그인</a>
+						</li>
+
+						<li>
+							<span class="loginTimer" id="counter"></span>
+							<button class="onLoginBtn" onclick="goLogOut();" name="w3c_fix_id_8" id="w3c_fix_id_8">
+								<span>로그아웃</span>
+							</button>
+						</li>
+					</ul>
+				</div>
+				<div class="realGnbBg">
+					<img class="realGnbImg" src="/startkosmes-preview/images/common/pcGnbImg01.svg" alt="image" />
+				</div>
+				<div class="header" id="gnbHead" aria-expanded="false" role="menu">
+					<div class="logoArea">
+						<h1 class="KOSMElogo findent"><a href="/startkosmes-preview/">KOSME 청년창업사관학교</a></h1>
+
+						<!-- 모바일 전용 
+			<a href="/startkosmes-preview/yh_mai001_001.html" title="메인페이지로 이동" class="btn_home"></a>
+			-->
+						<!-- //모바일 전용 -->
+
+						<button type="button" name="w3c_fix_id_0" id="w3c_fix_id_0" aria-haspopup="true" aria-controls="gnbHead" class="mobileGnbHandle onMobile"><span class="findent">메뉴 열림</span></button>
+					</div>
+
+					<!-- //logoArea -->
+					<div class="headerin">
+						<div class="gnbArea">
+							<ul class="fakegnb  onPC" role="menu">
+								<li>
+									<button type="button" name="w3c_fix_id_1_1" id="w3c_fix_id_1_1" aria-haspopup="true" aria-controls="gnbtrue" title="메뉴열림">사업소개</button>
+									<div id="gnbpc_700_1">
+										<ul></ul>
+									</div>
+								</li>
+								<li>
+									<button type="button" name="w3c_fix_id_1_2" id="w3c_fix_id_1_2" aria-haspopup="true" aria-controls="gnbtrue" title="메뉴열림">사업신청</button>
+									<div id="gnbpc_700_2">
+										<ul></ul>
+									</div>
+								</li>
+								<li>
+									<button type="button" name="w3c_fix_id_1_3" id="w3c_fix_id_1_3" aria-haspopup="true" aria-controls="gnbtrue" title="메뉴열림">사업관리</button>
+									<div id="gnbpc_700_3">
+										<ul></ul>
+									</div>
+								</li>
+								<li>
+									<button type="button" name="w3c_fix_id_1_4" id="w3c_fix_id_1_4" aria-haspopup="true" aria-controls="gnbtrue" title="메뉴열림">위탁기관</button>
+									<div id="gnbpc_700_4">
+										<ul></ul>
+									</div>
+								</li>
+								<li>
+									<button type="button" name="w3c_fix_id_1_5" id="w3c_fix_id_1_5" aria-haspopup="true" aria-controls="gnbtrue" title="메뉴열림">성실경영평가</button>
+									<div id="gnbpc_700_5">
+										<ul></ul>
+									</div>
+								</li>
+								<li>
+									<button type="button" name="w3c_fix_id_1_6" id="w3c_fix_id_1_6" aria-haspopup="true" aria-controls="gnbtrue" title="메뉴열림">재도전진단</button>
+									<div id="gnbpc_700_6">
+										<ul></ul>
+									</div>
+								</li>
+								<li>
+									<button type="button" name="w3c_fix_id_1_7" id="w3c_fix_id_1_7" aria-haspopup="true" aria-controls="gnbtrue" title="메뉴열림">디자인팩토리</button>
+									<div id="gnbpc_700_7">
+										<ul></ul>
+									</div>
+								</li>
+								<li>
+									<button type="button" name="w3c_fix_id_1_8" id="w3c_fix_id_1_8" aria-haspopup="true" aria-controls="gnbtrue" title="메뉴열림">알림마당</button>
+									<div id="gnbpc_700_8">
+										<ul></ul>
+									</div>
+								</li>
+							</ul>
+							<!-- //fakegnb -->
+							<!-- 이전 메뉴 주석처리2021-01-22(이태호) -->
+
+							<!-- 호버 메뉴 -->
+							<div class="realgnbWrap" id="gnbtrue" aria-expanded="false" role="menu">
+								<div class="innerFix">
+									<ul class="gnbMenu" role="menu">
+										<ul class="depthIn" aria-expanded="false">
+											<li class="depthFirst">
+												<button type="button" name="w3c_fix_id_2_1" id="w3c_fix_id_2_1"><span>사업소개</span></button>
+												<h2 class="onPC">
+													<a href="/startkosmes-preview/yh_int010_001.html"><span>사업소개</span></a>
+												</h2>
+											</li>
+											<li>
+												<a href="/startkosmes-preview/yh_int010_001.html"><span>도전성공학교란?</span></a>
+											</li>
+											<li>
+												<a href="/startkosmes-preview/yh_int020_001.html"><span>도전성공패키지란?</span></a>
+											</li>
+											<li>
+												<a href="/startkosmes-preview/yh_int030_001.html"><span>도전응원프로젝트란?</span></a>
+											</li>
+										</ul>
+										<ul class="depthIn" aria-expanded="false">
+											<li class="depthFirst">
+												<button type="button" name="w3c_fix_id_2_2" id="w3c_fix_id_2_2"><span>사업신청</span></button>
+												<h2 class="onPC">
+													<a href="/startkosmes-preview/yh_app010_001.html"><span>사업신청</span></a>
+												</h2>
+											</li>
+											<li>
+												<button type="button" name="w3c_fix_id_3_1" id="w3c_fix_id_3_1" class="subtoggle"><span>수요기업 신청</span></button>
+												<a href="/startkosmes-preview/yh_app010_001.html"><span>수요기업 신청</span></a>
+												<ul class="depthLast" aria-expanded="false">
+													<li>
+														<a href="/startkosmes-preview/yh_app010_001.html"><span>도전성공학교 신청하기</span></a>
+													</li>
+													<li>
+														<a href="/startkosmes-preview/yh_app010_002.html"><span>도전성공학교 신청조회</span></a>
+													</li>
+													<li>
+														<a href="/startkosmes-preview/yh_app020_001.html"><span>도전성공패키지 신청하기</span></a>
+													</li>
+													<li>
+														<a href="/startkosmes-preview/yh_app020_002.html"><span>도전성공패키지 신청조회</span></a>
+													</li>
+													<li>
+														<a href="/startkosmes-preview/yh_app030_001.html"><span>도전응원프로젝트 신청하기</span></a>
+													</li>
+													<li>
+														<a href="/startkosmes-preview/yh_app030_002.html"><span>도전응원프로젝트 신청조회</span></a>
+													</li>
+												</ul>
+											</li>
+											<li>
+												<button type="button" name="w3c_fix_id_3_3" id="w3c_fix_id_3_3" class="subtoggle"><span>협약관리</span></button>
+												<a href="/startkosmes-preview/yh_apm100_001.html"><span>협약관리</span></a>
+												<ul class="depthLast" aria-expanded="false">
+													<li>
+														<a href="/startkosmes-preview/yh_apm100_001.html"><span>협약신청</span></a>
+													</li>
+													<li>
+														<a href="/startkosmes-preview/yh_bsm100_001.html"><span>과제변경요청</span></a>
+													</li>
+												</ul>
+											</li>
+										</ul>
+										<ul class="depthIn" aria-expanded="false">
+											<li class="depthFirst">
+												<button type="button" name="w3c_fix_id_2_3" id="w3c_fix_id_2_3"><span>사업관리</span></button>
+												<h2 class="onPC">
+													<a href="/startkosmes-preview/yh_bsm204_001.html"><span>사업관리</span></a>
+												</h2>
+											</li>
+											<li>
+												<button type="button" name="w3c_fix_id_3_4" id="w3c_fix_id_3_4" class="subtoggle"><span>교육코칭</span></button>
+												<a href="/startkosmes-preview/yh_bsm204_001.html"><span>교육코칭</span></a>
+												<ul class="depthLast" aria-expanded="false">
+													<li>
+														<a href="/startkosmes-preview/yh_bsm204_001.html"><span>내 강의실</span></a>
+													</li>
+													<li>
+														<a href="/startkosmes-preview/yh_bsm201_001.html"><span>내부교육 신청</span></a>
+													</li>
+													<li>
+														<a href="/startkosmes-preview/yh_bsm205_001.html"><span>외부교육 신청</span></a>
+													</li>
+													<li>
+														<a href="/startkosmes-preview/yh_bsm203_001.html"><span>코칭 신청</span></a>
+													</li>
+													<li>
+														<a href="/startkosmes-preview/yh_bsm202_001.html"><span>학점 이수 현황</span></a>
+													</li>
+												</ul>
+											</li>
+											<li>
+												<button type="button" name="w3c_fix_id_3_5" id="w3c_fix_id_3_5" class="subtoggle"><span>사업비 정산</span></button>
+												<a href="/startkosmes-preview/yh_bsm101_001.html"><span>사업비 정산</span></a>
+												<ul class="depthLast" aria-expanded="false">
+													<li>
+														<a href="/startkosmes-preview/yh_bsm101_001.html"><span>사업비 집행계획 승인요청</span></a>
+													</li>
+													<li>
+														<a href="/startkosmes-preview/yh_bsm104_001.html"><span>구매/계약 승인요청</span></a>
+													</li>
+													<li>
+														<a href="/startkosmes-preview/yh_bsm103_001.html"><span>사업비 지급 요청</span></a>
+													</li>
+													<li>
+														<a href="/startkosmes-preview/yh_bsm105_001.html"><span>사업비 집행현황</span></a>
+													</li>
+													<li>
+														<a href="/startkosmes-preview/yh_bsm109_001.html"><span>사업비 반납요청</span></a>
+													</li>
+													<li>
+														<a href="/startkosmes-preview/yh_bsm700_001.html"><span>사후증빙제출</span></a>
+													</li>
+												</ul>
+											</li>
+											<li>
+												<button type="button" name="w3c_fix_id_3_6" id="w3c_fix_id_3_6" class="subtoggle"><span>기자재</span></button>
+												<a href="/startkosmes-preview/yh_bsm102_001.html"><span>기자재</span></a>
+												<ul class="depthLast" aria-expanded="false">
+													<li>
+														<a href="/startkosmes-preview/yh_bsm102_001.html"><span>기자재 등록</span></a>
+													</li>
+												</ul>
+											</li>
+											<li>
+												<button type="button" name="w3c_fix_id_3_7" id="w3c_fix_id_3_7" class="subtoggle"><span>보고서 제출</span></button>
+												<a href="/startkosmes-preview/yh_bsm500_001.html"><span>보고서 제출</span></a>
+												<ul class="depthLast" aria-expanded="false">
+													<li>
+														<a href="/startkosmes-preview/yh_bsm500_001.html"><span>월간창업보고서 제출</span></a>
+													</li>
+													<li>
+														<a href="/startkosmes-preview/yh_bsm501_001.html"><span>평가보고서 제출</span></a>
+													</li>
+												</ul>
+											</li>
+											<li>
+												<button type="button" name="w3c_fix_id_3_8" id="w3c_fix_id_3_8" class="subtoggle"><span>바우처 관리</span></button>
+												<a href="/startkosmes-preview/yh_vch010_001.html"><span>바우처 관리</span></a>
+												<ul class="depthLast" aria-expanded="false">
+													<li>
+														<a href="/startkosmes-preview/yh_vch010_001.html"><span>바우처 (사전)승인요청</span></a>
+													</li>
+													<li>
+														<a href="/startkosmes-preview/yh_vch020_001.html"><span>바우처 정산요청</span></a>
+													</li>
+												</ul>
+											</li>
+											<li>
+												<button type="button" name="w3c_fix_id_3_9" id="w3c_fix_id_3_9" class="subtoggle"><span>공통</span></button>
+												<a href="/startkosmes-preview/yh_bsm206_001.html"><span>공통</span></a>
+												<ul class="depthLast" aria-expanded="false">
+													<li>
+														<a href="/startkosmes-preview/yh_bsm206_001.html"><span>설문응답</span></a>
+													</li>
+													<li>
+														<a href="/startkosmes-preview/yh_bsm110_001.html"><span>월간 일정</span></a>
+													</li>
+													<li>
+														<a href="/startkosmes-preview/yh_bsm107_001.html"><span>출퇴근 현황</span></a>
+													</li>
+													<li>
+														<a href="/startkosmes-preview/yh_bsm108_001.html"><span>출장신청</span></a>
+													</li>
+													<li>
+														<a href="/startkosmes-preview/yh_bsm300_001.html"><span>시설(장비) 이용 신청</span></a>
+													</li>
+													<li>
+														<a href="/startkosmes-preview/yh_bsm502_001.html"><span>기숙사 이용 신청</span></a>
+													</li>
+													<li>
+														<a href="/startkosmes-preview/yh_bsm503_001.html"><span>기숙사 비용 결제</span></a>
+													</li>
+												</ul>
+											</li>
+											<li>
+												<button type="button" name="w3c_fix_id_3_10" id="w3c_fix_id_3_10" class="subtoggle"><span>사후관리</span></button>
+												<a href="/startkosmes-preview/yh_bsm600_001.html"><span>사후관리</span></a>
+												<ul class="depthLast" aria-expanded="false">
+													<li>
+														<a href="/startkosmes-preview/yh_bsm600_001.html"><span>사후관리 조사</span></a>
+													</li>
+													<li>
+														<a href="/startkosmes-preview/yh_bsm600_019.html"><span>사후관리 결과확인</span></a>
+													</li>
+												</ul>
+											</li>
+										</ul>
+										<ul class="depthIn" aria-expanded="false">
+											<li class="depthFirst">
+												<button type="button" name="w3c_fix_id_2_4" id="w3c_fix_id_2_4"><span>위탁기관</span></button>
+												<h2 class="onPC">
+													<a href="/startkosmes-preview/yh_bsm400_024.html"><span>위탁기관</span></a>
+												</h2>
+											</li>
+											<li>
+												<a href="/startkosmes-preview/yh_bsm400_024.html"><span>위탁기관 등록 안내</span></a>
+											</li>
+											<li>
+												<a href="/startkosmes-preview/yh_bsm400_001.html"><span>위탁기관 검색</span></a>
+											</li>
+											<li>
+												<button type="button" name="w3c_fix_id_3_11" id="w3c_fix_id_3_11" class="subtoggle"><span>위탁기관 등록</span></button>
+												<a href="/startkosmes-preview/yh_bsm400_011.html"><span>위탁기관 등록</span></a>
+												<ul class="depthLast" aria-expanded="false">
+													<li>
+														<a href="/startkosmes-preview/yh_bsm400_011.html"><span>위탁기관 등록 신청</span></a>
+													</li>
+													<li>
+														<a href="/startkosmes-preview/yh_bsm400_026.html"><span>위탁기관 등록 여부 확인</span></a>
+													</li>
+												</ul>
+											</li>
+											<li>
+												<a href="/startkosmes-preview/yh_bsm400_016.html"><span>위탁기관 등록요청(입교자용)</span></a>
+											</li>
+											<li>
+												<a href="/startkosmes-preview/yh_bsm400_016_agency.html"><span>위탁기관 관리</span></a>
+											</li>
+											<li>
+												<a href="/startkosmes-preview/yh_bsm400_006.html"><span>견적서 요청</span></a>
+											</li>
+											<li>
+												<a href="/startkosmes-preview/yh_bsm400_008.html"><span>견적서 제출</span></a>
+											</li>
+										</ul>
+										<ul class="depthIn" aria-expanded="false">
+											<li class="depthFirst">
+												<button type="button" name="w3c_fix_id_2_5" id="w3c_fix_id_2_5"><span>성실경영평가</span></button>
+												<h2 class="onPC">
+													<a href="/startkosmes-preview/yh_sme001_001.html"><span>성실경영평가</span></a>
+												</h2>
+											</li>
+											<li>
+												<a href="/startkosmes-preview/yh_sme001_001.html"><span>신청하기</span></a>
+											</li>
+											<li>
+												<a href="/startkosmes-preview/yh_sme010_001.html"><span>결과확인</span></a>
+											</li>
+										</ul>
+										<ul class="depthIn" aria-expanded="false">
+											<li class="depthFirst">
+												<button type="button" name="w3c_fix_id_2_6" id="w3c_fix_id_2_6"><span>재도전진단</span></button>
+												<h2 class="onPC">
+													<a href="/startkosmes-preview/yh_rcd010_001.html"><span>재도전진단</span></a>
+												</h2>
+											</li>
+											<li>
+												<a href="/startkosmes-preview/yh_rcd010_001.html"><span>재도전 진단</span></a>
+											</li>
+											<li>
+												<a href="/startkosmes-preview/yh_rcd020_001.html"><span>진단결과 조회</span></a>
+											</li>
+										</ul>
+										<ul class="depthIn" aria-expanded="false">
+											<li class="depthFirst">
+												<button type="button" name="w3c_fix_id_2_7" id="w3c_fix_id_2_7"><span>디자인팩토리</span></button>
+												<h2 class="onPC">
+													<a href="/startkosmes-preview/yh_dfi060_001.html"><span>디자인팩토리</span></a>
+												</h2>
+											</li>
+											<li>
+												<button type="button" name="w3c_fix_id_3_12" id="w3c_fix_id_3_12" class="subtoggle"><span>디자인팩토리</span></button>
+												<a href="/startkosmes-preview/yh_dfi060_001.html"><span>디자인팩토리</span></a>
+												<ul class="depthLast" aria-expanded="false">
+													<li>
+														<a href="/startkosmes-preview/yh_dfi060_001.html"><span>디자인팩토리 소개</span></a>
+													</li>
+													<li>
+														<a href="/startkosmes-preview/yh_dfi010_001.html"><span>디자인랩</span></a>
+													</li>
+													<li>
+														<a href="/startkosmes-preview/yh_dfi020_001.html"><span>MVP스테이션</span></a>
+													</li>
+													<li>
+														<a href="/startkosmes-preview/yh_dfi030_001.html"><span>스타트업스튜디오</span></a>
+													</li>
+													<li>
+														<a href="/startkosmes-preview/yh_dfi040_001.html"><span>디자인톡</span></a>
+													</li>
+													<li>
+														<a href="/startkosmes-preview/yh_dfi050_001.html"><span>3D프린팅룸</span></a>
+													</li>
+												</ul>
+											</li>
+											<li>
+												<button type="button" name="w3c_fix_id_3_13" id="w3c_fix_id_3_13" class="subtoggle"><span>제품개발지원</span></button>
+												<a href="/startkosmes-preview/yh_dfi001_001.html"><span>제품개발지원</span></a>
+												<ul class="depthLast" aria-expanded="false">
+													<li>
+														<a href="/startkosmes-preview/yh_dfi001_001.html"><span>제품개발지원</span></a>
+													</li>
+													<li>
+														<a href="/startkosmes-preview/yh_dfi002_001.html"><span>견적서 수수료 관리</span></a>
+													</li>
+													<li>
+														<a href="/startkosmes-preview/yh_dfi002_002.html"><span>견적서 단가 관리</span></a>
+													</li>
+													<li>
+														<a href="/startkosmes-preview/yh_dfi003_001.html"><span>목표관리</span></a>
+													</li>
+												</ul>
+											</li>
+										</ul>
+										<ul class="depthIn" aria-expanded="false">
+											<li class="depthFirst">
+												<button type="button" name="w3c_fix_id_2_8" id="w3c_fix_id_2_8"><span>알림마당</span></button>
+												<h2 class="onPC">
+													<a href="/startkosmes-preview/yh_bsm080_001.html"><span>알림마당</span></a>
+												</h2>
+											</li>
+											<li>
+												<a href="/startkosmes-preview/yh_bsm080_001.html"><span>공지사항</span></a>
+											</li>
+											<li>
+												<a href="/startkosmes-preview/yh_cus010_001.html"><span>자주하는 질문</span></a>
+											</li>
+											<li>
+												<a href="/startkosmes-preview/yh_cus500_001.html"><span>온라인 매뉴얼</span></a>
+											</li>
+											<li>
+												<a href="/startkosmes-preview/yh_bsm081_001.html"><span>자료실</span></a>
+											</li>
+											<li>
+												<a href="/startkosmes-preview/yh_cus200_001.html"><span>청렴신고센터</span></a>
+											</li>
+											<li>
+												<a href="/startkosmes-preview/yh_not002_046.html"
+													><span>Post-Care(후속<br />연계지원)</span></a
+												>
+											</li>
+											<li>
+												<a href="/startkosmes-preview/yh_stu010_003.html"><span>타기관지원사업</span></a>
+											</li>
+											<li>
+												<a href="/startkosmes-preview/yh_not020_001.html"><span>행사.보도</span></a>
+											</li>
+											<li>
+												<a href="/startkosmes-preview/yh_ysi080_001.html"><span>문의처</span></a>
+											</li>
+											<li>
+												<a href="/startkosmes-preview/yh_cus100_001.html"><span>증명서 진위확인</span></a>
+											</li>
+											<li>
+												<a href="/startkosmes-preview/yh_cus300_001.html"><span>사전코칭센터</span></a>
+											</li>
+										</ul>
+										<!-- //2026.11.03 수정 - 메뉴 -->
+									</ul>
+								</div>
+							</div>
+
+							<!-- //realgnbWrap -->
+						</div>
+					</div>
+
+					<div class="onHeaderR">
+						<!-- 
+					<spsn class="loginTimer" id = "counter"></spsn>
+					<button class="onLoginBtn" onclick="goLogOut();" name="w3c_fix_id_8" id="w3c_fix_id_8" >
+						<span>로그아웃</span>
+					</button>
+					 -->
+
+						<div class="qrBtn onMobile">
+							<a href="/startkosmes-preview/yh_mhp001_001.html" class="btn skyblue line"><span>QR코드 생성</span></a>
+						</div>
+
+						<button class="onSignup" onclick="goMyPage();">
+							<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28" fill="none">
+								<path
+									d="M20.0217 10.5455C20.0217 13.8714 17.3257 16.5676 14 16.5676C10.6743 16.5676 7.97826 13.8714 7.97826 10.5455C7.97826 7.21954 10.6743 4.52335 14 4.52335C17.3257 4.52335 20.0217 7.21954 20.0217 10.5455Z"
+									stroke="black"
+									stroke-width="2"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+								/>
+								<path
+									d="M4.5 23.4766C4.69428 21.6051 5.76908 19.8585 7.5132 18.5801C9.25731 17.3017 11.5446 16.5839 13.9257 16.5678C16.3067 16.5518 18.6093 17.2385 20.3809 18.4932C22.1525 19.7478 23.2651 21.4796 23.5 23.3483"
+									stroke="black"
+									stroke-width="2"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+								/>
+							</svg>
+						</button>
+						<button class="onMenu mobileGnbHandle"></button>
+					</div>
+
+					<div class="memberInfoBox">
+						<div class="memberInfoIn">
+							<!--  기수  toggle -->
+
+							<div class="personal">
+								<span>테스트</span>
+
+								<div class="numSelect">
+									<span>13기</span>
+								</div>
+							</div>
+
+							<!--  권한  toggle -->
+
+							<div class="position select">
+								<button type="button" class="">입교자</button>
+								<ul class="selectList">
+									<li>
+										<button type="button" onclick="actionAcssAuthDvCdLogin('02');" name="w3c_fix_id_6_1" id="w3c_fix_id_6_1">입교자</button>
+									</li>
+
+									<li>
+										<button type="button" onclick="actionAcssAuthDvCdLogin('06');" name="w3c_fix_id_6_2" id="w3c_fix_id_6_2">내부직원</button>
+									</li>
+								</ul>
+							</div>
+
+							<!-- 주요메뉴  toggle -->
+							<div class="position select last">
+								<button type="button" class="">사업관리</button>
+								<ul class="selectList">
+									<li>
+										<button type="button" onclick="location.href='/startkosmes-preview/yh_bsm103_001.html';">사업관리</button>
+									</li>
+
+									<li>
+										<button type="button" onclick="location.href='/startkosmes-preview/yh_bsm080_001.html';">알림마당</button>
+									</li>
+								</ul>
+							</div>
+						</div>
+					</div>
+
+					<!-- //gnbArea -->
+				</div>
+
+				<div class="onMobileGnb">
+					<div class="moGnbTop">
+						<div class="moGnbIcons">
+							<a href="/startkosmes-preview/yh_mai001_001.html" title="메인페이지로 이동" class="btn_home"></a>
+							<button type="button" name="w3c_fix_id_9" id="w3c_fix_id_9" class="mobileGnbClose onMobile allMenuClose"><span class="findent">모바일 메뉴 닫기</span></button>
+						</div>
+						<div class="moGnbLogin">
+							<!-- 로그인 후 -->
+							<div class="moLoginBox on">
+								<p class="login">테스트</p>
+								<button type="button" class="signup" onclick="">통합회원 전환</button>
+								<button type="button" class="signup" onclick="goLogOut();">로그아웃</button>
+								<span class="loginTimer" id="counterMo" style="filter:brightness(0) invert(1);"></span>
+							</div>
+							<div class="moMemberInfoBox">
+								<div class="memberInfoIn">
+									<!--  권한  toggle -->
+
+									<div class="position select first">
+										<button type="button" class="">입교자</button>
+										<ul class="selectList">
+											<li>
+												<button type="button" onclick="actionAcssAuthDvCdLogin('02');" name="w3c_fix_id_6_1" id="w3c_fix_id_6_1">입교자</button>
+											</li>
+
+											<li>
+												<button type="button" onclick="actionAcssAuthDvCdLogin('06');" name="w3c_fix_id_6_2" id="w3c_fix_id_6_2">내부직원</button>
+											</li>
+										</ul>
+									</div>
+
+									<!--  기수  toggle -->
+
+									<div class="position middle">
+										<span>13기</span>
+									</div>
+
+									<!-- 주요메뉴  toggle -->
+									<div class="position select last">
+										<button type="button" class="">사업관리</button>
+										<ul class="selectList">
+											<li>
+												<button type="button" onclick="location.href='/startkosmes-preview/yh_bsm103_001.html';">사업관리</button>
+											</li>
+
+											<li>
+												<button type="button" onclick="location.href='/startkosmes-preview/yh_bsm080_001.html';">알림마당</button>
+											</li>
+										</ul>
+									</div>
+								</div>
+							</div>
+						</div>
+						<ul class="moGnbBtns">
+							<li>
+								<a href="/startkosmes-preview/yh_mhp001_001.html">
+									<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="29" height="29" viewBox="0 0 29 29" fill="none">
+										<rect x="6.08167" width="23.4979" height="23.4979" transform="rotate(15 6.08167 0)" fill="url(#pattern0_14696_2)"></rect>
+										<defs>
+											<pattern id="pattern0_14696_2" patternContentUnits="objectBoundingBox" width="1" height="1">
+												<use xlink:href="#image0_14696_2" transform="scale(0.0108696)"></use>
+											</pattern>
+											<image
+												id="image0_14696_2"
+												width="92"
+												height="92"
+												xlink:href="data:image/png;base64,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"
+											></image>
+										</defs>
+									</svg>
+									QR코드 생성
+								</a>
+							</li>
+							<li>
+								<a href="/startkosmes-preview/yh_myp010_001.html"> <img src="/startkosmes-preview/images/common/icon_moMypage.svg" alt="image" />마이페이지 </a>
+							</li>
+						</ul>
+					</div>
+					<div class="moGnbBtm">
+						<div class="moGnbBtmL">
+							<ul class="moOneDepth">
+								<li class=""><button type="button" class="level1Btn " data-menuid="TMP_GNB1">사업소개</button></li>
+
+								<li class=""><button type="button" class="level1Btn " data-menuid="TMP_GNB2">사업신청</button></li>
+
+								<li class=""><button type="button" class="level1Btn " data-menuid="YHMN000019">사업관리</button></li>
+
+								<li class=""><button type="button" class="level1Btn " data-menuid="YHMN000173">위탁기관</button></li>
+
+								<li class=""><button type="button" class="level1Btn " data-menuid="TMP_GNB5">성실경영평가</button></li>
+
+								<li class=""><button type="button" class="level1Btn " data-menuid="TMP_GNB6">재도전진단</button></li>
+
+								<li class=""><button type="button" class="level1Btn " data-menuid="YHMN000017">디자인팩토리</button></li>
+
+								<li class=""><button type="button" class="level1Btn " data-menuid="YHMN000129">알림마당</button></li>
+							</ul>
+						</div>
+						<div class="moGnbBtmR">
+							<div class="level2Content" data-menuid="TMP_GNB1" style="">
+								<ul class="moTwoDepth">
+									<li class="">
+										<a href="/startkosmes-preview/yh_int010_001.html" class="moTwoTitle">
+											<span>도전성공학교란?</span>
+										</a>
+
+										<ul class="moThreeDepth"></ul>
+									</li>
+
+									<li class="">
+										<a href="/startkosmes-preview/yh_int020_001.html" class="moTwoTitle">
+											<span>도전성공패키지란?</span>
+										</a>
+
+										<ul class="moThreeDepth"></ul>
+									</li>
+
+									<li class="">
+										<a href="/startkosmes-preview/yh_int030_001.html" class="moTwoTitle">
+											<span>도전응원프로젝트란?</span>
+										</a>
+
+										<ul class="moThreeDepth"></ul>
+									</li>
+								</ul>
+							</div>
+
+							<div class="level2Content" data-menuid="TMP_GNB2" style="">
+								<ul class="moTwoDepth">
+									<li class="">
+										<!-- three depth 있으면 해당 아이콘 추가 -->
+										<a href="javascript:void(0)" class="moTwoTitle">
+											<span>수요기업 신청</span>
+											<svg xmlns="http://www.w3.org/2000/svg" width="12" height="7" viewBox="0 0 12 7" fill="none">
+												<path d="M11.0859 1L6.31665 5.76929L1.54736 1" stroke="#888888" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+											</svg>
+										</a>
+
+										<ul class="moThreeDepth">
+											<li><a href="/startkosmes-preview/yh_app010_001.html">도전성공학교 신청하기</a></li>
+
+											<li><a href="/startkosmes-preview/yh_app010_002.html">도전성공학교 신청조회</a></li>
+
+											<li><a href="/startkosmes-preview/yh_app020_001.html">도전성공패키지 신청하기</a></li>
+
+											<li><a href="/startkosmes-preview/yh_app020_002.html">도전성공패키지 신청조회</a></li>
+
+											<li><a href="/startkosmes-preview/yh_app030_001.html">도전응원프로젝트 신청하기</a></li>
+
+											<li><a href="/startkosmes-preview/yh_app030_002.html">도전응원프로젝트 신청조회</a></li>
+										</ul>
+									</li>
+
+									<li class="">
+										<!-- three depth 있으면 해당 아이콘 추가 -->
+										<a href="javascript:void(0)" class="moTwoTitle">
+											<span>협약관리</span>
+											<svg xmlns="http://www.w3.org/2000/svg" width="12" height="7" viewBox="0 0 12 7" fill="none">
+												<path d="M11.0859 1L6.31665 5.76929L1.54736 1" stroke="#888888" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+											</svg>
+										</a>
+
+										<ul class="moThreeDepth">
+											<li><a href="/startkosmes-preview/yh_apm100_001.html">협약신청</a></li>
+
+											<li><a href="/startkosmes-preview/yh_bsm100_001.html">과제변경요청</a></li>
+										</ul>
+									</li>
+								</ul>
+							</div>
+
+							<div class="level2Content" data-menuid="YHMN000019" style="">
+								<ul class="moTwoDepth">
+									<li class="">
+										<!-- three depth 있으면 해당 아이콘 추가 -->
+										<a href="javascript:void(0)" class="moTwoTitle">
+											<span>교육코칭</span>
+											<svg xmlns="http://www.w3.org/2000/svg" width="12" height="7" viewBox="0 0 12 7" fill="none">
+												<path d="M11.0859 1L6.31665 5.76929L1.54736 1" stroke="#888888" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+											</svg>
+										</a>
+
+										<ul class="moThreeDepth">
+											<li><a href="/startkosmes-preview/yh_bsm204_001.html">내 강의실</a></li>
+
+											<li><a href="/startkosmes-preview/yh_bsm201_001.html">내부교육 신청</a></li>
+
+											<li><a href="/startkosmes-preview/yh_bsm205_001.html">외부교육 신청</a></li>
+
+											<li><a href="/startkosmes-preview/yh_bsm203_001.html">코칭 신청</a></li>
+
+											<li><a href="/startkosmes-preview/yh_bsm202_001.html">학점 이수 현황</a></li>
+										</ul>
+									</li>
+
+									<li class="">
+										<!-- three depth 있으면 해당 아이콘 추가 -->
+										<a href="javascript:void(0)" class="moTwoTitle">
+											<span>사업비 정산</span>
+											<svg xmlns="http://www.w3.org/2000/svg" width="12" height="7" viewBox="0 0 12 7" fill="none">
+												<path d="M11.0859 1L6.31665 5.76929L1.54736 1" stroke="#888888" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+											</svg>
+										</a>
+
+										<ul class="moThreeDepth">
+											<li><a href="/startkosmes-preview/yh_bsm101_001.html">사업비 집행계획 승인요청</a></li>
+
+											<li><a href="/startkosmes-preview/yh_bsm104_001.html">구매/계약 승인요청</a></li>
+
+											<li><a href="/startkosmes-preview/yh_bsm103_001.html">사업비 지급 요청</a></li>
+
+											<li><a href="/startkosmes-preview/yh_bsm105_001.html">사업비 집행현황</a></li>
+
+											<li><a href="/startkosmes-preview/yh_bsm109_001.html">사업비 반납요청</a></li>
+
+											<li><a href="/startkosmes-preview/yh_bsm700_001.html">사후증빙제출</a></li>
+										</ul>
+									</li>
+
+									<li class="">
+										<!-- three depth 있으면 해당 아이콘 추가 -->
+										<a href="javascript:void(0)" class="moTwoTitle">
+											<span>기자재</span>
+											<svg xmlns="http://www.w3.org/2000/svg" width="12" height="7" viewBox="0 0 12 7" fill="none">
+												<path d="M11.0859 1L6.31665 5.76929L1.54736 1" stroke="#888888" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+											</svg>
+										</a>
+
+										<ul class="moThreeDepth">
+											<li><a href="/startkosmes-preview/yh_bsm102_001.html">기자재 등록</a></li>
+										</ul>
+									</li>
+
+									<li class="">
+										<!-- three depth 있으면 해당 아이콘 추가 -->
+										<a href="javascript:void(0)" class="moTwoTitle">
+											<span>보고서 제출</span>
+											<svg xmlns="http://www.w3.org/2000/svg" width="12" height="7" viewBox="0 0 12 7" fill="none">
+												<path d="M11.0859 1L6.31665 5.76929L1.54736 1" stroke="#888888" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+											</svg>
+										</a>
+
+										<ul class="moThreeDepth">
+											<li><a href="/startkosmes-preview/yh_bsm500_001.html">월간창업보고서 제출</a></li>
+
+											<li><a href="/startkosmes-preview/yh_bsm501_001.html">평가보고서 제출</a></li>
+										</ul>
+									</li>
+
+									<li class="">
+										<!-- three depth 있으면 해당 아이콘 추가 -->
+										<a href="javascript:void(0)" class="moTwoTitle">
+											<span>바우처 관리</span>
+											<svg xmlns="http://www.w3.org/2000/svg" width="12" height="7" viewBox="0 0 12 7" fill="none">
+												<path d="M11.0859 1L6.31665 5.76929L1.54736 1" stroke="#888888" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+											</svg>
+										</a>
+
+										<ul class="moThreeDepth">
+											<li><a href="/startkosmes-preview/yh_vch010_001.html">바우처 (사전)승인요청</a></li>
+
+											<li><a href="/startkosmes-preview/yh_vch020_001.html">바우처 정산요청</a></li>
+										</ul>
+									</li>
+
+									<li class="">
+										<!-- three depth 있으면 해당 아이콘 추가 -->
+										<a href="javascript:void(0)" class="moTwoTitle">
+											<span>공통</span>
+											<svg xmlns="http://www.w3.org/2000/svg" width="12" height="7" viewBox="0 0 12 7" fill="none">
+												<path d="M11.0859 1L6.31665 5.76929L1.54736 1" stroke="#888888" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+											</svg>
+										</a>
+
+										<ul class="moThreeDepth">
+											<li><a href="/startkosmes-preview/yh_bsm206_001.html">설문응답</a></li>
+
+											<li><a href="/startkosmes-preview/yh_bsm110_001.html">월간 일정</a></li>
+
+											<li><a href="/startkosmes-preview/yh_bsm107_001.html">출퇴근 현황</a></li>
+
+											<li><a href="/startkosmes-preview/yh_bsm108_001.html">출장신청</a></li>
+
+											<li><a href="/startkosmes-preview/yh_bsm300_001.html">시설(장비) 이용 신청</a></li>
+
+											<li><a href="/startkosmes-preview/yh_bsm502_001.html">기숙사 이용 신청</a></li>
+
+											<li><a href="/startkosmes-preview/yh_bsm503_001.html">기숙사 비용 결제</a></li>
+										</ul>
+									</li>
+
+									<li class="">
+										<!-- three depth 있으면 해당 아이콘 추가 -->
+										<a href="javascript:void(0)" class="moTwoTitle">
+											<span>사후관리</span>
+											<svg xmlns="http://www.w3.org/2000/svg" width="12" height="7" viewBox="0 0 12 7" fill="none">
+												<path d="M11.0859 1L6.31665 5.76929L1.54736 1" stroke="#888888" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+											</svg>
+										</a>
+
+										<ul class="moThreeDepth">
+											<li><a href="/startkosmes-preview/yh_bsm600_001.html">사후관리 조사</a></li>
+
+											<li><a href="/startkosmes-preview/yh_bsm600_019.html">사후관리 결과확인</a></li>
+										</ul>
+									</li>
+								</ul>
+							</div>
+
+							<div class="level2Content" data-menuid="YHMN000173" style="">
+								<ul class="moTwoDepth">
+									<li class="">
+										<a href="/startkosmes-preview/yh_bsm400_024.html" class="moTwoTitle">
+											<span>위탁기관 등록 안내</span>
+										</a>
+
+										<ul class="moThreeDepth"></ul>
+									</li>
+
+									<li class="">
+										<a href="/startkosmes-preview/yh_bsm400_001.html" class="moTwoTitle">
+											<span>위탁기관 검색</span>
+										</a>
+
+										<ul class="moThreeDepth"></ul>
+									</li>
+
+									<li class="">
+										<!-- three depth 있으면 해당 아이콘 추가 -->
+										<a href="javascript:void(0)" class="moTwoTitle">
+											<span>위탁기관 등록</span>
+											<svg xmlns="http://www.w3.org/2000/svg" width="12" height="7" viewBox="0 0 12 7" fill="none">
+												<path d="M11.0859 1L6.31665 5.76929L1.54736 1" stroke="#888888" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+											</svg>
+										</a>
+
+										<ul class="moThreeDepth">
+											<li><a href="/startkosmes-preview/yh_bsm400_011.html">위탁기관 등록 신청</a></li>
+
+											<li><a href="/startkosmes-preview/yh_bsm400_026.html">위탁기관 등록 여부 확인</a></li>
+										</ul>
+									</li>
+
+									<li class="">
+										<a href="/startkosmes-preview/yh_bsm400_016.html" class="moTwoTitle">
+											<span>위탁기관 등록요청(입교자용)</span>
+										</a>
+
+										<ul class="moThreeDepth"></ul>
+									</li>
+
+									<li class="">
+										<a href="/startkosmes-preview/yh_bsm400_016_agency.html" class="moTwoTitle">
+											<span>위탁기관 관리</span>
+										</a>
+
+										<ul class="moThreeDepth"></ul>
+									</li>
+
+									<li class="">
+										<a href="/startkosmes-preview/yh_bsm400_006.html" class="moTwoTitle">
+											<span>견적서 요청</span>
+										</a>
+
+										<ul class="moThreeDepth"></ul>
+									</li>
+
+									<li class="">
+										<a href="/startkosmes-preview/yh_bsm400_008.html" class="moTwoTitle">
+											<span>견적서 제출</span>
+										</a>
+
+										<ul class="moThreeDepth"></ul>
+									</li>
+								</ul>
+							</div>
+
+							<div class="level2Content" data-menuid="TMP_GNB5" style="">
+								<ul class="moTwoDepth">
+									<li class="">
+										<a href="/startkosmes-preview/yh_sme001_001.html" class="moTwoTitle">
+											<span>신청하기</span>
+										</a>
+
+										<ul class="moThreeDepth"></ul>
+									</li>
+
+									<li class="">
+										<a href="/startkosmes-preview/yh_sme010_001.html" class="moTwoTitle">
+											<span>결과확인</span>
+										</a>
+
+										<ul class="moThreeDepth"></ul>
+									</li>
+								</ul>
+							</div>
+
+							<div class="level2Content" data-menuid="TMP_GNB6" style="">
+								<ul class="moTwoDepth">
+									<li class="">
+										<a href="/startkosmes-preview/yh_rcd010_001.html" class="moTwoTitle">
+											<span>재도전 진단</span>
+										</a>
+
+										<ul class="moThreeDepth"></ul>
+									</li>
+
+									<li class="">
+										<a href="/startkosmes-preview/yh_rcd020_001.html" class="moTwoTitle">
+											<span>진단결과 조회</span>
+										</a>
+
+										<ul class="moThreeDepth"></ul>
+									</li>
+								</ul>
+							</div>
+
+							<div class="level2Content" data-menuid="YHMN000017" style="">
+								<ul class="moTwoDepth">
+									<li class="">
+										<!-- three depth 있으면 해당 아이콘 추가 -->
+										<a href="javascript:void(0)" class="moTwoTitle">
+											<span>디자인팩토리</span>
+											<svg xmlns="http://www.w3.org/2000/svg" width="12" height="7" viewBox="0 0 12 7" fill="none">
+												<path d="M11.0859 1L6.31665 5.76929L1.54736 1" stroke="#888888" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+											</svg>
+										</a>
+
+										<ul class="moThreeDepth">
+											<li><a href="/startkosmes-preview/yh_dfi060_001.html">디자인팩토리 소개</a></li>
+
+											<li><a href="/startkosmes-preview/yh_dfi010_001.html">디자인랩</a></li>
+
+											<li><a href="/startkosmes-preview/yh_dfi020_001.html">MVP스테이션</a></li>
+
+											<li><a href="/startkosmes-preview/yh_dfi030_001.html">스타트업스튜디오</a></li>
+
+											<li><a href="/startkosmes-preview/yh_dfi040_001.html">디자인톡</a></li>
+
+											<li><a href="/startkosmes-preview/yh_dfi050_001.html">3D프린팅룸</a></li>
+										</ul>
+									</li>
+
+									<li class="">
+										<!-- three depth 있으면 해당 아이콘 추가 -->
+										<a href="javascript:void(0)" class="moTwoTitle">
+											<span>제품개발지원</span>
+											<svg xmlns="http://www.w3.org/2000/svg" width="12" height="7" viewBox="0 0 12 7" fill="none">
+												<path d="M11.0859 1L6.31665 5.76929L1.54736 1" stroke="#888888" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+											</svg>
+										</a>
+
+										<ul class="moThreeDepth">
+											<li><a href="/startkosmes-preview/yh_dfi001_001.html">제품개발지원</a></li>
+
+											<li><a href="/startkosmes-preview/yh_dfi002_001.html">견적서 수수료 관리</a></li>
+
+											<li><a href="/startkosmes-preview/yh_dfi002_002.html">견적서 단가 관리</a></li>
+
+											<li><a href="/startkosmes-preview/yh_dfi003_001.html">목표관리</a></li>
+										</ul>
+									</li>
+								</ul>
+							</div>
+
+							<div class="level2Content" data-menuid="YHMN000129" style="">
+								<ul class="moTwoDepth">
+									<li class="">
+										<a href="/startkosmes-preview/yh_bsm080_001.html" class="moTwoTitle">
+											<span>공지사항</span>
+										</a>
+
+										<ul class="moThreeDepth"></ul>
+									</li>
+
+									<li class="">
+										<a href="/startkosmes-preview/yh_cus010_001.html" class="moTwoTitle">
+											<span>자주하는 질문</span>
+										</a>
+
+										<ul class="moThreeDepth"></ul>
+									</li>
+
+									<li class="">
+										<a href="/startkosmes-preview/yh_cus500_001.html" class="moTwoTitle">
+											<span>온라인 매뉴얼</span>
+										</a>
+
+										<ul class="moThreeDepth"></ul>
+									</li>
+
+									<li class="">
+										<a href="/startkosmes-preview/yh_bsm081_001.html" class="moTwoTitle">
+											<span>자료실</span>
+										</a>
+
+										<ul class="moThreeDepth"></ul>
+									</li>
+
+									<li class="">
+										<a href="/startkosmes-preview/yh_cus200_001.html" class="moTwoTitle">
+											<span>청렴신고센터</span>
+										</a>
+
+										<ul class="moThreeDepth"></ul>
+									</li>
+
+									<li class="">
+										<a href="/startkosmes-preview/yh_not002_046.html" class="moTwoTitle">
+											<span>Post-Care(후속연계지원)</span>
+										</a>
+
+										<ul class="moThreeDepth"></ul>
+									</li>
+
+									<li class="">
+										<a href="/startkosmes-preview/yh_stu010_003.html" class="moTwoTitle">
+											<span>타기관지원사업</span>
+										</a>
+
+										<ul class="moThreeDepth"></ul>
+									</li>
+
+									<li class="">
+										<a href="/startkosmes-preview/yh_not020_001.html" class="moTwoTitle">
+											<span>행사.보도</span>
+										</a>
+
+										<ul class="moThreeDepth"></ul>
+									</li>
+
+									<li class="">
+										<a href="/startkosmes-preview/yh_ysi080_001.html" class="moTwoTitle">
+											<span>문의처</span>
+										</a>
+
+										<ul class="moThreeDepth"></ul>
+									</li>
+
+									<li class="">
+										<a href="/startkosmes-preview/yh_cus100_001.html" class="moTwoTitle">
+											<span>증명서 진위확인</span>
+										</a>
+
+										<ul class="moThreeDepth"></ul>
+									</li>
+
+									<li class="">
+										<a href="/startkosmes-preview/yh_cus300_001.html" class="moTwoTitle">
+											<span>사전코칭센터</span>
+										</a>
+
+										<ul class="moThreeDepth"></ul>
+									</li>
+								</ul>
+							</div>
+
+							<div class="level2Content" data-menuid="YHMN000081" style="">
+								<ul class="moTwoDepth">
+									<li class="">
+										<a href="/startkosmes-preview/yh_myp010_001.html" class="moTwoTitle">
+											<span>대시보드</span>
+										</a>
+
+										<ul class="moThreeDepth"></ul>
+									</li>
+
+									<li class="">
+										<!-- three depth 있으면 해당 아이콘 추가 -->
+										<a href="javascript:void(0)" class="moTwoTitle">
+											<span>기업정보관리</span>
+											<svg xmlns="http://www.w3.org/2000/svg" width="12" height="7" viewBox="0 0 12 7" fill="none">
+												<path d="M11.0859 1L6.31665 5.76929L1.54736 1" stroke="#888888" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+											</svg>
+										</a>
+
+										<ul class="moThreeDepth">
+											<li><a href="/startkosmes-preview/yh_meb080_001.html">기업정보 변경</a></li>
+
+											<li><a href="/startkosmes-preview/yh_not040_003.html">홍보자료 등록</a></li>
+
+											<li><a href="/startkosmes-preview/yh_meb090_001.html">직원관리</a></li>
+										</ul>
+									</li>
+
+									<li class="">
+										<a href="/startkosmes-preview/yh_myp030_001.html" class="moTwoTitle">
+											<span>Post-Care(후속연계지원) 신청관리</span>
+										</a>
+
+										<ul class="moThreeDepth"></ul>
+									</li>
+
+									<li class="">
+										<!-- three depth 있으면 해당 아이콘 추가 -->
+										<a href="javascript:void(0)" class="moTwoTitle">
+											<span>회원정보 관리</span>
+											<svg xmlns="http://www.w3.org/2000/svg" width="12" height="7" viewBox="0 0 12 7" fill="none">
+												<path d="M11.0859 1L6.31665 5.76929L1.54736 1" stroke="#888888" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+											</svg>
+										</a>
+
+										<ul class="moThreeDepth">
+											<li><a href="/startkosmes-preview/yh_meb020_001.do">회원정보수정</a></li>
+
+											<li><a href="/startkosmes-preview/yh_meb040_005.html">비밀번호 변경</a></li>
+
+											<li><a href="/startkosmes-preview/yh_meb050_001.do">회원탈퇴</a></li>
+										</ul>
+									</li>
+
+									<li class="">
+										<a href="/startkosmes-preview/yh_meb080_001.html" class="moTwoTitle">
+											<span>제품개발지원 신청</span>
+										</a>
+
+										<ul class="moThreeDepth"></ul>
+									</li>
+
+									<li class="">
+										<a href="/startkosmes-preview/yh_meb091_001.html" class="moTwoTitle">
+											<span>증명서 발급 신청</span>
+										</a>
+
+										<ul class="moThreeDepth"></ul>
+									</li>
+
+									<li class="">
+										<a href="/startkosmes-preview/yh_myp020_001.html" class="moTwoTitle">
+											<span>즐겨찾기 설정</span>
+										</a>
+
+										<ul class="moThreeDepth"></ul>
+									</li>
+
+									<li class="">
+										<a href="/startkosmes-preview/yh_not030_001.html" class="moTwoTitle">
+											<span>스크랩</span>
+										</a>
+
+										<ul class="moThreeDepth"></ul>
+									</li>
+
+									<li class="">
+										<a href="/startkosmes-preview/yh_myp010_031.html" class="moTwoTitle">
+											<span>문의하기 이력</span>
+										</a>
+
+										<ul class="moThreeDepth"></ul>
+									</li>
+								</ul>
+							</div>
+
+							<div class="level2Content" data-menuid="YHMN000084" style="">
+								<ul class="moTwoDepth">
+									<li class="">
+										<a href="/startkosmes-preview/yh_ifu001_001.html" class="moTwoTitle">
+											<span>홈페이지이용안내</span>
+										</a>
+
+										<ul class="moThreeDepth"></ul>
+									</li>
+
+									<li class="">
+										<a href="/startkosmes-preview/yh_ifu010_002.html" class="moTwoTitle">
+											<span>개인정보처리방침</span>
+										</a>
+
+										<ul class="moThreeDepth"></ul>
+									</li>
+
+									<li class="">
+										<a href="/startkosmes-preview/yh_ifu020_001.html" class="moTwoTitle">
+											<span>회원이용약관</span>
+										</a>
+
+										<ul class="moThreeDepth"></ul>
+									</li>
+
+									<li class="">
+										<a href="/startkosmes-preview/yh_ifu040_001.html" class="moTwoTitle">
+											<span>저작권정책</span>
+										</a>
+
+										<ul class="moThreeDepth"></ul>
+									</li>
+
+									<li class="">
+										<a href="/startkosmes-preview/yh_ifu030_001.html" class="moTwoTitle">
+											<span>이메일무단수집거부</span>
+										</a>
+
+										<ul class="moThreeDepth"></ul>
+									</li>
+								</ul>
+							</div>
+						</div>
+					</div>
+				</div>
+				<!-- header -->
+
+				<div class="onAllMenu" tabindex="0">
+					<img src="/startkosmes-preview/images/common/allMenuImg01.png" class="allMenuImg01" alt="image" />
+					<img src="/startkosmes-preview/images/common/allMenuImg01.png" class="allMenuImg02" alt="image" />
+					<div class="innerFix">
+						<ul class="allMenuList">
+							<li>
+								<div class="allOneTitle">사업소개</div>
+								<ul class="allDepthList">
+									<li>
+										<div class="allTwoTitle"><a href="/startkosmes-preview/yh_int010_001.html">도전성공학교란?</a></div>
+									</li>
+
+									<li>
+										<div class="allTwoTitle"><a href="/startkosmes-preview/yh_int020_001.html">도전성공패키지란?</a></div>
+									</li>
+
+									<li>
+										<div class="allTwoTitle"><a href="/startkosmes-preview/yh_int030_001.html">도전응원프로젝트란?</a></div>
+									</li>
+								</ul>
+							</li>
+
+							<li>
+								<div class="allOneTitle">사업신청</div>
+								<ul class="allDepthList">
+									<li>
+										<div class="allTwoTitle"><a href="#none">수요기업 신청</a></div>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_app010_001.html">도전성공학교 신청하기</a></li>
+										</ul>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_app010_002.html">도전성공학교 신청조회</a></li>
+										</ul>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_app020_001.html">도전성공패키지 신청하기</a></li>
+										</ul>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_app020_002.html">도전성공패키지 신청조회</a></li>
+										</ul>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_app030_001.html">도전응원프로젝트 신청하기</a></li>
+										</ul>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_app030_002.html">도전응원프로젝트 신청조회</a></li>
+										</ul>
+									</li>
+
+									<li>
+										<div class="allTwoTitle"><a href="#none">협약관리</a></div>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_apm100_001.html">협약신청</a></li>
+										</ul>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_bsm100_001.html">과제변경요청</a></li>
+										</ul>
+									</li>
+								</ul>
+							</li>
+
+							<li>
+								<div class="allOneTitle">사업관리</div>
+								<ul class="allDepthList">
+									<li>
+										<div class="allTwoTitle"><a href="#none">교육코칭</a></div>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_bsm204_001.html">내 강의실</a></li>
+										</ul>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_bsm201_001.html">내부교육 신청</a></li>
+										</ul>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_bsm205_001.html">외부교육 신청</a></li>
+										</ul>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_bsm203_001.html">코칭 신청</a></li>
+										</ul>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_bsm202_001.html">학점 이수 현황</a></li>
+										</ul>
+									</li>
+
+									<li>
+										<div class="allTwoTitle"><a href="#none">사업비 정산</a></div>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_bsm101_001.html">사업비 집행계획 승인요청</a></li>
+										</ul>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_bsm104_001.html">구매/계약 승인요청</a></li>
+										</ul>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_bsm103_001.html">사업비 지급 요청</a></li>
+										</ul>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_bsm105_001.html">사업비 집행현황</a></li>
+										</ul>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_bsm109_001.html">사업비 반납요청</a></li>
+										</ul>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_bsm700_001.html">사후증빙제출</a></li>
+										</ul>
+									</li>
+
+									<li>
+										<div class="allTwoTitle"><a href="#none">기자재</a></div>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_bsm102_001.html">기자재 등록</a></li>
+										</ul>
+									</li>
+
+									<li>
+										<div class="allTwoTitle"><a href="#none">보고서 제출</a></div>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_bsm500_001.html">월간창업보고서 제출</a></li>
+										</ul>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_bsm501_001.html">평가보고서 제출</a></li>
+										</ul>
+									</li>
+
+									<li>
+										<div class="allTwoTitle"><a href="#none">바우처 관리</a></div>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_vch010_001.html">바우처 (사전)승인요청</a></li>
+										</ul>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_vch020_001.html">바우처 정산요청</a></li>
+										</ul>
+									</li>
+
+									<li>
+										<div class="allTwoTitle"><a href="#none">공통</a></div>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_bsm206_001.html">설문응답</a></li>
+										</ul>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_bsm110_001.html">월간 일정</a></li>
+										</ul>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_bsm107_001.html">출퇴근 현황</a></li>
+										</ul>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_bsm108_001.html">출장신청</a></li>
+										</ul>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_bsm300_001.html">시설(장비) 이용 신청</a></li>
+										</ul>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_bsm502_001.html">기숙사 이용 신청</a></li>
+										</ul>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_bsm503_001.html">기숙사 비용 결제</a></li>
+										</ul>
+									</li>
+
+									<li>
+										<div class="allTwoTitle"><a href="#none">사후관리</a></div>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_bsm600_001.html">사후관리 조사</a></li>
+										</ul>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_bsm600_019.html">사후관리 결과확인</a></li>
+										</ul>
+									</li>
+								</ul>
+							</li>
+
+							<li>
+								<div class="allOneTitle">위탁기관</div>
+								<ul class="allDepthList">
+									<li>
+										<div class="allTwoTitle"><a href="/startkosmes-preview/yh_bsm400_024.html">위탁기관 등록 안내</a></div>
+									</li>
+
+									<li>
+										<div class="allTwoTitle"><a href="/startkosmes-preview/yh_bsm400_001.html">위탁기관 검색</a></div>
+									</li>
+
+									<li>
+										<div class="allTwoTitle"><a href="#none">위탁기관 등록</a></div>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_bsm400_011.html">위탁기관 등록 신청</a></li>
+										</ul>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_bsm400_026.html">위탁기관 등록 여부 확인</a></li>
+										</ul>
+									</li>
+
+									<li>
+										<div class="allTwoTitle"><a href="/startkosmes-preview/yh_bsm400_016.html">위탁기관 등록요청(입교자용)</a></div>
+									</li>
+
+									<li>
+										<div class="allTwoTitle"><a href="/startkosmes-preview/yh_bsm400_016_agency.html">위탁기관 관리</a></div>
+									</li>
+
+									<li>
+										<div class="allTwoTitle"><a href="/startkosmes-preview/yh_bsm400_006.html">견적서 요청</a></div>
+									</li>
+
+									<li>
+										<div class="allTwoTitle"><a href="/startkosmes-preview/yh_bsm400_008.html">견적서 제출</a></div>
+									</li>
+								</ul>
+							</li>
+
+							<li>
+								<div class="allOneTitle">성실경영평가</div>
+								<ul class="allDepthList">
+									<li>
+										<div class="allTwoTitle"><a href="/startkosmes-preview/yh_sme001_001.html">신청하기</a></div>
+									</li>
+
+									<li>
+										<div class="allTwoTitle"><a href="/startkosmes-preview/yh_sme010_001.html">결과확인</a></div>
+									</li>
+								</ul>
+							</li>
+
+							<li>
+								<div class="allOneTitle">재도전진단</div>
+								<ul class="allDepthList">
+									<li>
+										<div class="allTwoTitle"><a href="/startkosmes-preview/yh_rcd010_001.html">재도전 진단</a></div>
+									</li>
+
+									<li>
+										<div class="allTwoTitle"><a href="/startkosmes-preview/yh_rcd020_001.html">진단결과 조회</a></div>
+									</li>
+								</ul>
+							</li>
+
+							<li>
+								<div class="allOneTitle">디자인팩토리</div>
+								<ul class="allDepthList">
+									<li>
+										<div class="allTwoTitle"><a href="#none">디자인팩토리</a></div>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_dfi060_001.html">디자인팩토리 소개</a></li>
+										</ul>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_dfi010_001.html">디자인랩</a></li>
+										</ul>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_dfi020_001.html">MVP스테이션</a></li>
+										</ul>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_dfi030_001.html">스타트업스튜디오</a></li>
+										</ul>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_dfi040_001.html">디자인톡</a></li>
+										</ul>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_dfi050_001.html">3D프린팅룸</a></li>
+										</ul>
+									</li>
+
+									<li>
+										<div class="allTwoTitle"><a href="#none">제품개발지원</a></div>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_dfi001_001.html">제품개발지원</a></li>
+										</ul>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_dfi002_001.html">견적서 수수료 관리</a></li>
+										</ul>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_dfi002_002.html">견적서 단가 관리</a></li>
+										</ul>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_dfi003_001.html">목표관리</a></li>
+										</ul>
+									</li>
+								</ul>
+							</li>
+
+							<li>
+								<div class="allOneTitle">알림마당</div>
+								<ul class="allDepthList">
+									<li>
+										<div class="allTwoTitle"><a href="/startkosmes-preview/yh_bsm080_001.html">공지사항</a></div>
+									</li>
+
+									<li>
+										<div class="allTwoTitle"><a href="/startkosmes-preview/yh_cus010_001.html">자주하는 질문</a></div>
+									</li>
+
+									<li>
+										<div class="allTwoTitle"><a href="/startkosmes-preview/yh_cus500_001.html">온라인 매뉴얼</a></div>
+									</li>
+
+									<li>
+										<div class="allTwoTitle"><a href="/startkosmes-preview/yh_bsm081_001.html">자료실</a></div>
+									</li>
+
+									<li>
+										<div class="allTwoTitle"><a href="/startkosmes-preview/yh_cus200_001.html">청렴신고센터</a></div>
+									</li>
+
+									<li>
+										<div class="allTwoTitle"><a href="/startkosmes-preview/yh_not002_046.html">Post-Care(후속연계지원)</a></div>
+									</li>
+
+									<li>
+										<div class="allTwoTitle"><a href="/startkosmes-preview/yh_stu010_003.html">타기관지원사업</a></div>
+									</li>
+
+									<li>
+										<div class="allTwoTitle"><a href="/startkosmes-preview/yh_not020_001.html">행사.보도</a></div>
+									</li>
+
+									<li>
+										<div class="allTwoTitle"><a href="/startkosmes-preview/yh_ysi080_001.html">문의처</a></div>
+									</li>
+
+									<li>
+										<div class="allTwoTitle"><a href="/startkosmes-preview/yh_cus100_001.html">증명서 진위확인</a></div>
+									</li>
+
+									<li>
+										<div class="allTwoTitle"><a href="/startkosmes-preview/yh_cus300_001.html">사전코칭센터</a></div>
+									</li>
+								</ul>
+							</li>
+						</ul>
+						<div class="allMenuTop">
+							<span>전체메뉴</span>
+							<button type="button" class="allMenuClose"></button>
+						</div>
+					</div>
+
+					<div class="allBookmarkList">
+						<div class="innerFix">
+							<div class="bookmarkSetting">
+								즐겨찾는 메뉴
+
+								<a href="/startkosmes-preview/yh_myp020_001.html" class="bookmarkSetBtn">설정</a>
+							</div>
+
+							<ul class="allBookmarkLink"></ul>
+						</div>
+					</div>
+				</div>
+			</div>
+			<!-- //header -->
+
+			<form id="loginFrm" name="loginFrm" method="post">
+				<input type="hidden" name="searchYmFdtnMtacPed" id="searchYmFdtnMtacPed" value="" />
+				<input type="hidden" name="searchAcssAuthDvCd" id="searchAcssAuthDvCd" value="" />
+			</form>
+
+			<!-- 동의 확인창 -->
+			<div class="lpContainer alertPop" style="display:none;">
+				<div class="lpWrap small">
+					<div class="lpContent">
+						<div class="cellin align_c">
+							<i class="icoSymbol ico_info"></i>
+							<p id="alertMsg"></p>
+							<!-- <p>기존 비밀번호는 사용할 수 없습니다.<br>새로운 비밀번호를 입력하세요.</p>
+                <p>연속된 숫자, 전화번호는 비밀번호로<br>사용할 수 없습니다. 새로운 비밀번호를<br>입력하세요.</p>
+                <p>비밀번호는 영문 대문자, 소문자, 숫자,<br>특수문자 조합 3종류, 8~20자리로 생성하세요.</p> -->
+						</div>
+					</div>
+					<div class="btnWrap center">
+						<button class="btn lightblue" onclick="lpClose('.alertPop');return false"><span>확인</span></button>
+					</div>
+				</div>
+			</div>
+			<!-- //동의 확인창 -->
+
+			<!-- 동의 확인창 -->
+			<div class="lpContainer alertPopBack" style="display:none;">
+				<div class="lpWrap small">
+					<div class="lpContent">
+						<div class="cellin align_c">
+							<i class="icoSymbol ico_info"></i>
+							<p id="alertMsgBack"></p>
+							<!-- <p>기존 비밀번호는 사용할 수 없습니다.<br>새로운 비밀번호를 입력하세요.</p>
+                <p>연속된 숫자, 전화번호는 비밀번호로<br>사용할 수 없습니다. 새로운 비밀번호를<br>입력하세요.</p>
+                <p>비밀번호는 영문 대문자, 소문자, 숫자,<br>특수문자 조합 3종류, 8~20자리로 생성하세요.</p> -->
+						</div>
+					</div>
+					<div class="btnWrap center">
+						<button class="btn lightblue" onclick="lpClose('.alertPopBack');history.back();"><span>확인</span></button>
+					</div>
+				</div>
+			</div>
+			<!-- //동의 확인창 -->
+
+			<!-- //confirm 창 -->
+			<div class="lpContainer confirmMsgPop">
+				<div class="lpWrap small">
+					<div class="lpContent">
+						<div class="cellin align_c">
+							<i class="icoSymbol ico_info"></i>
+							<p id="confirmMsg"></p>
+						</div>
+					</div>
+					<div class="btnWrap">
+						<button type="button" name="idConfirmMsgCancel" id="idConfirmMsgCancel" class="btn lightblue line lpClose" onclick="javascript:lpClose('.confirmMsgPop');"><span>취소</span></button>
+						<button type="button" name="idConfirmMsg" id="idConfirmMsg" class="btn lightblue" onclick=""><span>확인</span></button>
+					</div>
+				</div>
+			</div>
+			<!-- //confirm 창 -->
+
+			<!-- //confirm 창 -->
+			<div class="lpContainer confirmMsgPop">
+				<div class="lpWrap small">
+					<div class="lpContent">
+						<div class="cellin align_c">
+							<i class="icoSymbol ico_info"></i>
+							<p id="confirmMsgforBoard"></p>
+						</div>
+					</div>
+					<div class="btnWrap">
+						<button type="button" name="idConfirmMsgforBoard" id="idConfirmMsgforBoard" class="btn lightblue" onclick="javascript:lpClose('.confirmMsgPop');"><span>확인</span></button>
+					</div>
+				</div>
+			</div>
+			<!-- //confirm 창 -->
+
+			<script>
+
+				counter_init();
+			</script>
+
+			<!-- 컨텐츠 키비쥬얼 영역  -->
+
+			<!-- 2026.11.05 수정 - 즐겨찾는 메뉴 삭제, 챗봇 영역 (Figma 809:6515 : 영역만 잡음) -->
+			<div class="chatbotWrap">
+				<a href="javascript:void(0);" class="chatbotBtn"><img src="/startkosmes-preview/images/common/img_chatbot.png" alt="챗봇" /></a>
+			</div>
+
+			<!-- //keyVisual  -->
+
+			<div class="contentsWrap">
+				<script>
+					$(window).scroll(function () {
+						var scroll = $(this).scrollTop();
+						var vw = $(window).innerWidth();
+						if (vw > 1280 == true) {
+							if (scroll < 94){
+								$(".locationWrap").css({"position":"fixed","top":"94px","z-index":"100"});
+
+							} else {
+								$(".locationWrap").css({"position":"fixed","top":"78px","left":"0","width":"100%","z-index":"100"});
+							}
+						};
+
+						if (vw < 1280 == true) {
+							if (scroll < 64) {
+								$(".locationWrap").css({"position":"fixed","top":"64px","left":"0px","width":"100vw","z-index":"100"});
+							} else {
+								$(".locationWrap").css({"position":"fixed","top":"64px","left":"0px","width":"100vw","z-index":"100"});
+							}
+						};
+
+						if (vw < 768 == true) {
+							if (scroll < 53) {
+								$(".locationWrap").css({"position":"fixed","top":"53px","left":"0px","width":"100vw","z-index":"100"});
+							} else {
+								$(".locationWrap").css({"position":"fixed","top":"53px","left":"0px","width":"100vw","z-index":"100"});
+							}
+						};
+
+						if (matchMedia("screen and (max-width:768px)").matches) {
+							$(".locationWrap").css({"display":"block"});
+						}
+					});
+				</script>
+
+				<!-- 메뉴 depth 메뉴명 가각 가져오기 -->
+
+				<!-- 메뉴 depth 메뉴아이디 가각 가져오기 -->
+
+				<!-- location -->
+				<div class="locationWrap">
+					<div class="innerFix">
+						<div class="localInfo">
+							<!-- 2026.11.06 수정 - 위치 메뉴 (tools/location-menu.mjs 로 생성) -->
+							<a href="/startkosmes-preview/" class="home findent">홈 </a>
+							<div class="localMenu slideToggle deps01">
+								<button type="button" name="lnbDeps01" id="lnbDeps01" class="toggleBtn after_triangle"><span class="valueInit">재도전진단</span></button>
+								<ul class="menuList slideTarget">
+									<li><a href="/startkosmes-preview/yh_int010_001.html" class="selectUnit">사업소개</a></li>
+									<li><a href="/startkosmes-preview/yh_app010_001.html" class="selectUnit">사업신청</a></li>
+									<li><a href="/startkosmes-preview/yh_bsm204_001.html" class="selectUnit">사업관리</a></li>
+									<li><a href="/startkosmes-preview/yh_bsm400_024.html" class="selectUnit">위탁기관</a></li>
+									<li><a href="/startkosmes-preview/yh_sme001_001.html" class="selectUnit">성실경영평가</a></li>
+									<li><a href="/startkosmes-preview/yh_rcd010_001.html" class="selectUnit">재도전진단</a></li>
+									<li><a href="/startkosmes-preview/yh_dfi060_001.html" class="selectUnit">디자인팩토리</a></li>
+									<li><a href="/startkosmes-preview/yh_bsm080_001.html" class="selectUnit">알림마당</a></li>
+								</ul>
+							</div>
+							<div class="localMenu slideToggle deps02">
+								<!-- 1depth 메뉴 클릭 시 3depth 메뉴를 호출 하지 않고 1depth메뉴를 호출 할 경우 2depth명이 조회 가 되지 않아 2depth 메뉴 리스트중에 첫번째 메뉴명을 다시 세팅 한다. -->
+
+								<button type="button" name="lnbDeps02" id="lnbDeps02" class="toggleBtn after_triangle"><span class="valueInit">진단결과 조회</span></button>
+								<ul class="menuList slideTarget">
+									<li><a href="/startkosmes-preview/yh_rcd010_001.html" class="selectUnit">재도전 진단</a></li>
+									<li><a href="/startkosmes-preview/yh_rcd020_001.html" class="selectUnit">진단결과 조회</a></li>
+								</ul>
+							</div>
+
+							<!-- 2depth 메뉴 클릭 시 3depth 메뉴를 호출 하지 않고 2depth메뉴를 호출 할 경우 3depth명이 조회 가 되지 않아 3depth 메뉴 리스트중에 첫번째 메뉴명을 다시 세팅 한다. -->
+
+							<!-- 3depth명이 있을 경우 3depth 영역을 표시 및 보여준다. -->
+						</div>
+						<!-- //localInfo -->
+						<!-- 
+        <div class="pageControle">
+            <button type="button" class="windowPrint findent" onclick="javascript:fn_openPrintPop();"><span>프린트 </span></button>
+            <button type="button" class="zoomIn findent" onclick="javascript:zoomIn();"><span>확대</span></button>
+            <button type="button" class="zoomOut findent" onclick="javascript:zoomOut();"><span>축소</span></button>
+        </div>
+         -->
+					</div>
+				</div>
+				<!-- //location -->
+				<div class="contentBody">
+					<div class="diagramBox" style="filter: url(#blurFilter)">
+						<svg width="1000" height="56" viewBox="0 0 300 56">
+							<defs>
+								<filter id="blurFilter">
+									<feGaussianBlur in="wonSvg" stdDeviation="10" result="blur"></feGaussianBlur>
+									<feColorMatrix in="blur" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -10" result="wonSvg"></feColorMatrix>
+									<feBlend in="SourceGraphic" in2="wonSvg"></feBlend>
+								</filter>
+							</defs>
+						</svg>
+						<div class="wonBox1">
+							<svg class="won1" width="545" height="545" viewBox="0 0 545 545" fill="none" xmlns="http://www.w3.org/2000/svg">
+								<circle cx="272.307" cy="272.307" r="272.307" fill="url(#paint1)" />
+								<defs>
+									<linearGradient id="paint1" x1="16" y1="272" x2="545" y2="272" gradientUnits="userSpaceOnUse">
+										<stop offset="0.6" stop-color="#E5F4FF" />
+										<stop offset="1" stop-color="#F1F2F9" />
+									</linearGradient>
+								</defs>
+							</svg>
+							<svg class="won2" width="545" height="545" viewBox="0 0 545 545" fill="none" xmlns="http://www.w3.org/2000/svg">
+								<circle cx="272.307" cy="272.307" r="272.307" fill="url(#paint2)" />
+								<defs>
+									<linearGradient id="paint2" x1="16" y1="272" x2="545" y2="272" gradientUnits="userSpaceOnUse">
+										<stop offset="0.2" stop-color="#F1F2F9" />
+										<stop offset="0.6" stop-color="#FFF1F3" />
+									</linearGradient>
+								</defs>
+							</svg>
+						</div>
+						<div class="wonBox2">
+							<svg class="won1" width="545" height="545" viewBox="0 0 545 545" fill="none" xmlns="http://www.w3.org/2000/svg">
+								<circle cx="272.307" cy="272.307" r="272.307" fill="url(#paint3)" />
+								<defs>
+									<linearGradient id="paint3" x1="16" y1="272" x2="545" y2="272" gradientUnits="userSpaceOnUse">
+										<stop offset="0.6" stop-color="#E5F4FF" />
+										<stop offset="1" stop-color="#F1F2F9" />
+									</linearGradient>
+								</defs>
+							</svg>
+							<svg class="won2" width="545" height="545" viewBox="0 0 545 545" fill="none" xmlns="http://www.w3.org/2000/svg">
+								<circle cx="272.307" cy="272.307" r="272.307" fill="url(#paint4)" />
+								<defs>
+									<linearGradient id="paint4" x1="16" y1="272" x2="545" y2="272" gradientUnits="userSpaceOnUse">
+										<stop offset="0.2" stop-color="#F1F2F9" />
+										<stop offset="0.6" stop-color="#FFF1F3" />
+									</linearGradient>
+								</defs>
+							</svg>
+						</div>
+					</div>
+
+					<script>
+						$(document).ready(function(){
+							gfn_kakaoShare();
+						});
+					</script>
+
+					<div class="innerFix">
+						<div class="headzone line">
+							<h2 class="h2_blind">재도전진단</h2>
+							<h3 class="contHeading" id="content">진단결과 조회</h3>
+							<ul class="headIconList">
+								<li>
+									<button type="button" class="print" onclick="javascript:window.print();"></button>
+								</li>
+								<li>
+									<button type="button" class="share"></button>
+									<ul class="shareList">
+										<li class="facebook">
+											<a href="javascript:gfn_shareSns('facebook');" title="페이스북 공유"><img src="/startkosmes-preview/images/common/icon_facebook.svg" alt="" /></a>
+										</li>
+										<li class="kakao">
+											<a id="kakao-link-btn" href="javascript:;" title="카카오톡 공유"><img src="/startkosmes-preview/images/common/icon_kakao.svg" alt="" /></a>
+										</li>
+										<li class="snsX">
+											<a href="javascript:gfn_shareSns('twitter');" title="X 공유"><img src="/startkosmes-preview/images/common/icon_x.svg" alt="" /></a>
+										</li>
+									</ul>
+								</li>
+							</ul>
+						</div>
+						<!-- //headzone -->
+						<!-- 2026.11.11 추가 - Figma 진단결과 조회 (1002:12794), 표 데이터는 시안 예시 / 실제 조회 연동 전 -->
+						<div class="contentzone rcdInquiry">
+							<div class="flexWrap subHeading">
+								<p class="contTitle">진단 목록</p>
+							</div>
+							<div class="boardListWrap">
+								<div class="tableWrap01 scrollTable">
+									<table class="fixSize">
+										<caption>
+											재도전 진단 목록
+										</caption>
+										<colgroup>
+											<col />
+											<col style="width:200px;" />
+											<col style="width:200px;" />
+											<col style="width:200px;" />
+											<col style="width:220px;" />
+											<col style="width:220px;" />
+										</colgroup>
+										<thead>
+											<tr>
+												<th scope="col">구분</th>
+												<th scope="col">진단일자</th>
+												<th scope="col">업종</th>
+												<th scope="col">기업명</th>
+												<th scope="col">상태</th>
+												<th scope="col">보고서</th>
+											</tr>
+										</thead>
+										<tbody>
+											<!-- [DESIGN SAMPLE] Figma 시안의 임시저장/완료 표시 예시. 사용자 저장 결과 아님 -->
+											<tr>
+												<td>이전사업 실패유형 자가진단</td>
+												<td>2026-09-28</td>
+												<td>운수업</td>
+												<td>배달</td>
+												<td>
+													<div class="rcdInquiryStatus">
+														<span>임시저장</span>
+														<a href="/startkosmes-preview/yh_rcd010_003.html" class="btn btnSmall line skyblue"><span>이어서 작성</span></a>
+													</div>
+												</td>
+												<td></td>
+											</tr>
+											<tr>
+												<td>현사업 준비 유형 자가진단</td>
+												<td>2026-09-30</td>
+												<td>운수업</td>
+												<td>배달</td>
+												<td>완료</td>
+												<td>
+													<button type="button" id="rcdReportView" class="btn btnSmall lightblue rcdReportButton" onclick="lfn_openReport();">
+														<span>
+															<i class="rcdReportIcon" aria-hidden="true"
+																><i class="rcdReportGlyph"><img src="/startkosmes-preview/images/contents/rcd_report_icon.svg" alt="" /></i
+															></i>
+															보기
+														</span>
+													</button>
+												</td>
+											</tr>
+										</tbody>
+									</table>
+								</div>
+							</div>
+						</div>
+						<!-- //contentzone -->
+					</div>
+				</div>
+			</div>
+			<!--  //contentsWrap  -->
+
+			<!-- 자가진단 결과 보고서 팝업 -->
+			<div class="lpContainer rptPop" style="display:none;">
+				<div class="lpWrap veryBig">
+					<div class="rptTop">
+						<p class="title">자가진단 결과 보고서</p>
+						<button type="button" id="rptPdfDown" class="btn btnSmall lightblue"><span>PDF 다운로드</span></button>
+					</div>
+					<button type="button" class="closeModal lpClose" onclick="javascript:lpClose('.rptPop');">닫기</button>
+
+					<div class="rptPages">
+						<!-- 표지 -->
+						<div class="rptPage rptCover">
+							<img class="band" src="/startkosmes-preview/images/contents/rcdReport/rpt_cover_band.svg" alt="" />
+							<img class="logo" src="/startkosmes-preview/images/contents/rcdReport/rpt_logo.svg" alt="재도전 통합지원 플랫폼" />
+							<p class="lead">기업의 더 나은 내일을 위한</p>
+							<p class="main">재도전 진단</p>
+							<p class="sub">자가진단 결과 보고서</p>
+							<p class="badge">이전사업 실패유형</p>
+							<img class="icons" src="/startkosmes-preview/images/contents/rcdReport/rpt_cover_icons.svg" alt="" />
+							<dl class="info">
+								<dt>기업명</dt><dd>에스온시스템</dd>
+								<dt>대표명</dt><dd>홍길동</dd>
+								<dt>평가기준일</dt><dd>2027. 01. 21</dd>
+							</dl>
+							<img class="illust" src="/startkosmes-preview/images/contents/rcdReport/rpt_cover_illust.svg" alt="" />
+							<img class="kosme" src="/startkosmes-preview/images/contents/rcdReport/rpt_kosme.png" alt="중소벤처기업진흥공단" />
+						</div>
+
+						<!-- 01 : 종합 요약 -->
+						<div class="rptPage">
+							<div class="rptHead">
+								<div class="mark">
+									<img src="/startkosmes-preview/images/contents/rcdReport/rpt_head_mark.svg" alt="" />
+									<p>자가진단 결과보고서<strong>재도전 자가진단 통합 결과보고서</strong></p>
+								</div>
+								<img class="icons" src="/startkosmes-preview/images/contents/rcdReport/rpt_head_icons.svg" alt="" />
+							</div>
+							<div class="rptBody">
+								<p class="pageTitle">재창업자 자가진단 종합 요약</p>
+								<p class="barTitle">요약본</p>
+								<table class="infoTable">
+									<caption>진단 정보</caption>
+									<colgroup><col style="width:150px" /><col /><col style="width:150px" /><col /><col style="width:150px" /><col /></colgroup>
+									<tbody>
+										<tr><th scope="row">진단자</th><td>홍길동</td><th scope="row">기업명</th><td>금복주</td><th scope="row">진단일</th><td>2026.11.17</td></tr>
+									</tbody>
+								</table>
+								<div class="sec">
+									<p class="secTitle"><em>01</em>사업 기본정보</p>
+									<table class="basicTable">
+										<caption>사업 기본정보</caption>
+										<colgroup><col style="width:200px" /><col /><col /></colgroup>
+										<thead><tr><th scope="col">사업 기본정보</th><th scope="col">이전 사업</th><th scope="col">현재사업</th></tr></thead>
+										<tbody>
+											<tr><th scope="row">사업명</th><td>소규모 상인을 위한 매장관리서비스</td><td>AI기반 매장관리서비스</td></tr>
+											<tr><th scope="row">사업단계</th><td>매출실현단계(5억원미만)</td><td>매출실현 1억원 미만</td></tr>
+											<tr><th scope="row">업종</th><td>서비스업</td><td>서비스업</td></tr>
+											<tr><th scope="row">업력</th><td>창업7년미만</td><td>2년</td></tr>
+											<tr><th scope="row">사업 연계</th><td colspan="2">동일사업의 피봇팅</td></tr>
+										</tbody>
+									</table>
+								</div>
+								<div class="sec">
+									<p class="secTitle"><em>02</em>진단 유형별 주요 결과 및 해석</p>
+									<div class="subs">
+										<div class="sub">
+											<p class="dotTitle">이전 사업아이템의 실패 유형</p>
+											<div class="typeCard">
+												<img src="/startkosmes-preview/images/contents/rcdReport/rpt_fail_market_research.png" alt="" />
+												<div>
+													<strong>시장 재탐색형</strong>
+													<p>이전 사업에 대한 응답에서는 창업자 역량이 중간 수준이며, 제품시장적합성은 낮게 나타납니다. 당시 목표 고객과 제공 가치가 실제 수요에 부합했는지 돌아보고, 재창업에서는 고객 탐색과 시장 검증을 보강해 보시기를 권합니다. 고객 인터뷰를 통해 실제 니즈를 확인하고, 목표 고객과 비즈니스 모델의 연결을 구체화하면 좋겠습니다.</p>
+												</div>
+											</div>
+										</div>
+										<div class="sub">
+											<p class="dotTitle">현재 사업 준비 유형</p>
+											<div class="typeCard on">
+												<img src="/startkosmes-preview/images/contents/rcdReport/rpt_ready_org_strengthen.png" alt="" />
+												<div>
+													<strong>조직강화형</strong>
+													<p>현재 사업에 대한 응답에서는 제품시장적합성은 높고, 창업자 역량은 중간 수준으로 나타납니다. 고객 수요를 충족하는 데 필요한 역할·전문성·운영 체계를 점검하고, 부족한 기능을 보완해 보시기를 권합니다. 역할 분담표와 인력 보강 계획을 마련해 실제 수요 증가를 감당할 수 있는지 점검하면 좋겠습니다.</p>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+							<p class="rptFoot"><span>재도전 통합지원 플랫폼</span><span>01</span><span>중소벤처기업진흥공단</span></p>
+						</div>
+
+						<!-- 02 : 심리적 상태 · 영역별 비교 -->
+						<div class="rptPage">
+							<p class="rptRunHead">이전사업 실패유형 자가진단 결과보고서</p>
+							<div class="rptBody">
+								<div class="sub">
+									<p class="dotTitle">심리적 상태</p>
+									<div class="typeCard">
+										<img src="/startkosmes-preview/images/contents/rcdReport/rpt_mind_avoid.png" alt="" />
+										<div>
+											<strong>실행 회피형</strong>
+											<p>실패 수용과 경험 학습 점수는 높으나(4~5점), 위험 감수성과 재기 자기효능감이 현저히 낮은(1~2점) 상태이고, 또 실패할지 모른다는 방어 기제(예방 초점)와 완벽주의에 갇혀 사업계획서 수정에만 매달리며 실제 시장 진입을 지연시킴<br />두려움을 낮추고 행동력을 끌어올리는 '스몰 윈(Small-win)' 기반 강제 실행 코칭을 진행함 완벽한 제품 개발이나 서류 보완을 중단시키고, 비용이 들지 않는 노코드(No-code) 툴이나 수동 테스트로 2주 내 초소형 시장 검증 착수하고, 사례로 창업자에게 주간 잠재 고객 인터뷰 3건 진행 등 실패 부담이 적은 단기 행동 마일스톤을 설정하고 코치가 매주 이행 여부 밀착 점검토록함</p>
+										</div>
+									</div>
+								</div>
+								<div class="sec">
+									<p class="secTitle orange">이전 사업과 현재 사업의 영역별 비교</p>
+									<p class="dotTitle">주요 영역별 이전 · 현재 점수 비교</p>
+									<table class="scoreTable">
+										<caption>주요 영역별 이전 · 현재 점수 비교</caption>
+										<thead><tr><th scope="col">진단영역</th><th scope="col">이전 사업</th><th scope="col">현재 사업</th><th scope="col">변화</th></tr></thead>
+										<tbody>
+											<tr><th scope="row">창업자 역량</th><td>3.00</td><td>3.80</td><td><span class="up">0.80</span></td></tr>
+											<tr><th scope="row">제품시장적합성</th><td>3.50</td><td>2.50</td><td><span class="down">1.00</span></td></tr>
+											<tr><th scope="row">재무관리</th><td>3.00</td><td>5.00</td><td><span class="up">2.00</span></td></tr>
+											<tr><th scope="row">생산·기술관리</th><td>2.67</td><td>3.33</td><td><span class="up">0.66</span></td></tr>
+											<tr><th scope="row">판매·유통관리</th><td>2.00</td><td>3.50</td><td><span class="up">1.50</span></td></tr>
+											<tr><th scope="row">조직·경영관리</th><td>2.75</td><td>4.00</td><td><span class="up">1.25</span></td></tr>
+											<tr><th scope="row">환경변화 대응력</th><td>3.70</td><td>3.80</td><td><span class="up">0.10</span></td></tr>
+										</tbody>
+									</table>
+								</div>
+								<div class="chartRow">
+									<div class="sub">
+										<p class="dotTitle">이전과 현사업아이템</p>
+										<div class="chartCard" style="width:638px;">
+											<p class="chartLegend"><span>이전 사업</span><span class="curr">현재 사업</span></p>
+											<canvas class="rptBarChart" width="534" height="506" data-bar="32" data-labels="창업자 역량|제품시장적합성" data-prev="3.00|3.50" data-curr="3.80|2.50"></canvas>
+										</div>
+									</div>
+									<div class="sub">
+										<p class="dotTitle">사업실행력 비교</p>
+										<div class="chartCard" style="width:770px;">
+											<p class="chartLegend"><span>이전 사업</span><span class="curr">현재 사업</span></p>
+											<canvas class="rptBarChart" width="670" height="506" data-bar="24" data-labels="재무관리|생산·기술관리|판매·유통관리|조직·경영관리|환경변화 대응력" data-prev="3.00|2.67|2.00|2.75|3.70" data-curr="5.00|3.33|3.50|4.00|3.80"></canvas>
+										</div>
+									</div>
+								</div>
+							</div>
+							<p class="rptFoot"><span>중소벤처기업진흥공단</span><span>02</span><span>자가진단 결과보고서</span></p>
+						</div>
+
+						<!-- 03 : 이전사업 실패유형 - 실패시 상황 분석 · 실패 유형 -->
+						<div class="rptPage">
+							<div class="rptHead">
+								<div class="mark">
+									<img src="/startkosmes-preview/images/contents/rcdReport/rpt_head_mark.svg" alt="" />
+									<p>자가진단 결과보고서<strong>이전사업 실패유형</strong></p>
+								</div>
+								<img class="icons" src="/startkosmes-preview/images/contents/rcdReport/rpt_head_icons.svg" alt="" />
+							</div>
+							<div class="rptBody">
+								<p class="pageTitle">‘ <em>에스온시스템</em> ‘ 자가진단 - 이전사업 실패유형 입니다.</p>
+								<div class="sec">
+									<p class="barTitle">요약본</p>
+									<div class="sec">
+										<p class="secTitle"><em>01</em>실패시 상황 분석</p>
+										<table class="txtTable lineTop">
+											<caption>실패시 상황 분석</caption>
+											<colgroup><col style="width:300px" /><col /></colgroup>
+											<tbody>
+												<tr><th scope="row">이전사업진행상태 유형</th><td>매출실현단계(5억원미만)</td></tr>
+												<tr><th scope="row">이전 사업업력 유형</th><td>창업7년미만</td></tr>
+												<tr><th scope="row">이전산업 유형</th><td>서비스업</td></tr>
+												<tr><th scope="row">이전과 현재 사업연계 유형</th><td>동일사업의 피봇팅</td></tr>
+											</tbody>
+										</table>
+									</div>
+								</div>
+								<div class="sec">
+									<p class="secTitle"><em>02</em>창업자의 이전사업 실패 유형</p>
+									<div class="secGroup">
+										<div class="sub">
+											<p class="dotTitle">이전 사업아이템의 실패 유형</p>
+											<div class="typeCard wide on">
+												<img src="/startkosmes-preview/images/contents/rcdReport/rpt_fail_market_research.png" alt="" />
+												<div>
+													<strong>시장 재탐색형 (Market Re-search)</strong>
+													<p>현재 아이템의 시장 적합성을 높이기 위해 사업의 기초를 다지는 단계로 잠시 돌아가, 잠재 고객과 시장에 대한 더욱 심층적인 이해를 바탕으로 사업을 재설계할 기회입니다. 이번 경험을 통해 얻은 소중한 인사이트를 활용하여, 고객의 실제 니즈를 정확히 파악하고 가장 적합한 사업 모델을 구축함으로써 미래의 성공을 위한 튼튼한 토대를 지금부터 만드실 수 있습니다.</p>
+												</div>
+											</div>
+										</div>
+										<div class="sec">
+											<p class="dotTitle">이전 사업실행력의 실패 유형</p>
+											<p class="typeChips"><span>재무관리 우수형</span><span>생산/기술 보강형</span><span>판매/유통 보강형</span><span>조직/경영 보강형</span><span>환경변화대응 우수형</span></p>
+											<table class="txtTable gridTable">
+												<caption>유형별 요약코멘트</caption>
+												<colgroup><col style="width:300px" /><col /></colgroup>
+												<thead><tr><th scope="col">유형</th><th scope="col">요약코멘트</th></tr></thead>
+												<tbody>
+													<tr><td class="c first">재무관리우수형</td><td>최고의 자금 운용 능력을 증명하셨습니다! 다음단계는 월별/분기별 현금 흐름 시스템(Cash Flow Forecasting)을 정교화하여 미래 자금 수요에 선제적으로 대응하고 더욱 안정적인 성장을 준비하세요. 핵심 활동에 자금이 효과적으로 투입되었으니, 이제 각 활동별 투자 대비 수익(ROI)을 분석하여 효율을 측정하세요. 특히 마케팅/ 개발 등 주요 항목의 예산 집행을 강화하여 낭비를 줄이고 효율을 한 단계 더 높여야 합니다</td></tr>
+													<tr><td class="c first">생산/기술보강형</td><td>이전창업의 경험을 바탕으로, 전문가의 지원을 받아 자원 낭비 요소를 제거하고 운영 프로세스를 전면 재설계하여 가장 효율적이고 안정적인 운영 시스템을 갖추는 데 집중해야 합니다. 사업의 성패를 가를 핵심 기술이 무엇인지 명확히 정의하고, 외부 전문가의 도움을 받아 기술 개발 계획을 전면적으로 수정하여 탄탄한 기술 경쟁력을 확보해야 합니다. 과거의 개발 경험을 분석하여, 왜 고객의 신뢰를 얻지 못했는지 근본적인 이유를 파악해야 합니다. '어떻게 만들 것인가'를 결정하기 전에 '무엇을, 누구를 위해 만들 것인가'를 명확히 정의하는 MVP(최소기능제품) 전략을 수립하는 것이 최우선 과제입니다.</td></tr>
+													<tr><td class="c first">판매/유통보강형</td><td>현재의 사업은 시장성에 대한 충분한 검토가 부족했습니다. 외부 전문가의 컨설팅을 통해 경쟁 환경, 고객 세그먼트, 시장 규모 등 사업의 성공을 좌우하는 가장 기초적인 정보를 다시 확보하는 데 집중해야 합니다. 현재의 마케팅 활동은 비용만 발생시키고 성과는 미미합니다. 외부 전문가의 도움을 받아 브랜드의 정체성을 명확히 하고, 마케팅 목표와 실행 계획을 처음부터 다시 설계하여 낭비 없는 효과적인 마케팅 시스템을 구축해야 합니다. 우리 제품을 가장 효율적으로 판매할 수 있는 핵심 채널을 정의하고, 전담 인력을 배치하는 등 판매 시스템의 기초부터 외부 전문가와 함께 구축해야 합니다.</td></tr>
+													<tr><td class="c first">조직/경영보강형</td><td>이전 창업에서 경영진 간 권한과 책임이 명확하지 않아 비효율이 발생하고 있습니다. 각 구성원의 전문성을 바탕으로 명확한 역할 분담을 하고, 정기적인 전략 회의를 통해 팀이 같은 목표를 바라보도록 재정비해야 합니다. 현재의 네트워크는 사업 성장에 실질적인 도움을 주기 어렵습니다. 기술 개발, 판매 채널, 투자 유치 등 가장 필요한 분야의 핵심 인사나 기업을 전략적으로 선정하고 실질적인 협력 관계를 구축하는 데 집중해야 합니다. 사업 경험이 성과로 이어지지 못하고 있습니다. 해당 분야에서 성공 경험이 풍부한 멘토를 찾아 핵심적인 사업 전략과 운영 노하우를 전수받아 경험의 한계를 빠르게 극복해야 합니다.</td></tr>
+												</tbody>
+											</table>
+										</div>
+									</div>
+								</div>
+							</div>
+							<p class="rptFoot"><span>재도전 통합지원 플랫폼</span><span>03</span><span>중소벤처기업진흥공단</span></p>
+						</div>
+
+						<!-- 04 : 사업실패원인 단계별 진단 결과 -->
+						<div class="rptPage">
+							<p class="rptRunHead">이전사업 실패유형 자가진단 결과보고서</p>
+							<div class="rptBody">
+								<table class="txtTable gridTable">
+									<caption>유형별 요약코멘트</caption>
+									<colgroup><col style="width:300px" /><col /></colgroup>
+									<thead><tr><th scope="col">유형</th><th scope="col">요약코멘트</th></tr></thead>
+									<tbody>
+										<tr><td class="c first">환경변화대응우수형</td><td>이전 창업에서 자금 조달 방식은 비용 대비 효율성이 낮을 위험이 있습니다. 투자자와의 소통 채널을 개선하고, 사업의 매력도를 높여 더 유리한 조건으로 자금 유치를 추진할 수 있도록 전략을 재정비해야 합니다. 기술 개발이 사업 성장에 실질적인 도움을 주지 못하고 있습니다. 시장 환경 변화를 객관적인 데이터로 분석하고 사업에 미치는 영향을 정확히 판단해야 합니다. 외부 경제 변화가 사업에 미치는 영향을 객관적으로 분석하고 이를 재무 계획에 반영하는 능력이 부족합니다. 전문가의 자문을 통해 '비용 절감 및 현금 확보' 계획 등 위기 대응 매뉴얼을 시급히 마련해야 합니다. 사업에 중요한 규제 준수가 미흡하여 법적 위험이 높습니다. 외부 전문가의 도움을 받아 핵심 규제 준수 매뉴얼을 만들고, 법적 위험을 최소화할 수 있는 운영 프로세스를 시급히 확립해야 합니다.</td></tr>
+									</tbody>
+								</table>
+								<div class="sec">
+									<p class="secTitle orange">사업실패원인 단계별 진단 결과</p>
+									<div class="secGroup">
+										<div class="sec">
+											<p class="stageTitle"><span>1단계</span>사업아이템 진단</p>
+											<table class="gridTable">
+												<caption>1단계 사업아이템 진단</caption>
+												<colgroup><col style="width:300px" /><col style="width:150px" /><col /></colgroup>
+												<thead><tr><th scope="col">진단범주</th><th scope="col">평균점수</th><th scope="col">창업자역량과 제품시장적합성 진단 결과</th></tr></thead>
+												<tbody>
+													<tr><td class="first">창업자역량</td><td>3.00</td><td rowspan="2">시장 재탐색형 (Market Re-search)</td></tr>
+													<tr><td class="first">제품시장적합성</td><td>2.50</td></tr>
+												</tbody>
+											</table>
+										</div>
+										<div class="sec">
+											<p class="stageTitle"><span>2단계</span>사업실행력 진단</p>
+											<table class="gridTable">
+												<caption>2단계 사업실행력 진단</caption>
+												<colgroup><col style="width:300px" /><col style="width:300px" /><col style="width:150px" /><col style="width:150px" /><col /></colgroup>
+												<thead><tr><th scope="col" colspan="2">진단범주</th><th scope="col">평균점수</th><th scope="col">순위</th><th scope="col">사업성 진단 결과</th></tr></thead>
+												<tbody>
+													<tr><td class="first" rowspan="4">사업성 (내부역량)</td><td class="sub">재무관리</td><td>3.00</td><td class="sub">2</td><td>재무관리우수형</td></tr>
+													<tr><td class="sub">생산관리</td><td>3.00</td><td class="sub">4</td><td>생산/기술보강형</td></tr>
+													<tr><td class="sub">판매관리</td><td>3.00</td><td class="sub">5</td><td>판매/유통보강형</td></tr>
+													<tr><td class="sub">조직관리</td><td>3.00</td><td class="sub">3</td><td>조직/경영보강형</td></tr>
+													<tr><td class="first">사업성 (외부환경/대응력)</td><td class="sub">환경변화 대응력</td><td>3.00</td><td class="sub">1</td><td>환경변화대응우수형</td></tr>
+												</tbody>
+											</table>
+										</div>
+									</div>
+								</div>
+								<div class="sec">
+									<p class="barTitle thin">진단 결과 설명</p>
+									<div class="explainRow">
+										<div class="sub stage">
+											<p class="stageTitle"><span>1단계</span>사업아이템 진단 결과</p>
+											<div class="typeCard col on">
+												<img src="/startkosmes-preview/images/contents/rcdReport/rpt_fail_market_research.png" alt="" />
+												<div>
+													<strong>시장 재탐색형 (Market Re-search)</strong>
+													<p>현재 아이템의 시장 적합성을 높이기 위해 사업의 기초를 다지는 단계로 잠시 돌아가, 잠재 고객과 시장에 대한 더욱 심층적인 이해를 바탕으로 사업을 재설계할 기회입니다. 이번 경험을 통해 얻은 소중한 인사이트를 활용하여, 고객의 실제 니즈를 정확히 파악하고 가장 적합한 사업 모델을 구축함으로써 미래의 성공을 위한 튼튼한 토대를 지금부터 만드실 수 있습니다.</p>
+												</div>
+											</div>
+										</div>
+										<div class="sub stage">
+											<p class="stageTitle"><span>2단계</span>사업실행력 진단 결과</p>
+											<div class="radarCard" style="height:600px;">
+												<canvas class="rptRadar" width="714" height="516" data-labels="재무관리|생산관리|판매관리|조직관리|환경변화~대응력" data-values="3.00|3.00|3.00|3.00|3.00"></canvas>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+							<p class="rptFoot"><span>중소벤처기업진흥공단</span><span>04</span><span>자가진단 결과보고서</span></p>
+						</div>
+
+						<!-- 05 : 사업실패원인 범주간 진단 결과 -->
+						<div class="rptPage">
+							<p class="rptRunHead">이전사업 실패유형 자가진단 결과보고서</p>
+							<div class="rptBody">
+								<div class="sec">
+									<p class="secTitle orange">사업실패원인 범주간 진단 결과</p>
+									<div class="secGroup">
+										<div class="sec">
+											<p class="plainTitle">범주간 진단결과</p>
+											<table class="gridTable">
+												<caption>범주간 진단결과</caption>
+												<colgroup><col /><col style="width:150px" /><col style="width:150px" /><col /><col style="width:214px" /><col style="width:150px" /></colgroup>
+												<thead><tr><th scope="col">진단범주</th><th scope="col">평균점수</th><th scope="col">레벨</th><th scope="col">대분류</th><th scope="col">세부분류</th><th scope="col">점수</th></tr></thead>
+												<tbody>
+													<tr><td class="first">창업자역량</td><td>3.00</td><td><span class="lvl">우수</span></td><td rowspan="2">아이템검증</td><td class="sub">창업자역량</td><td rowspan="2">2.75</td></tr>
+													<tr><td class="first">제품시장적합성</td><td>2.50</td><td><span class="lvl good">양호</span></td><td class="sub">제품시장적합성</td></tr>
+													<tr><td class="first">사업(내부역량)자금</td><td>3.00</td><td><span class="lvl">우수</span></td><td rowspan="4">사업(내부) 실행력</td><td class="sub">자금</td><td rowspan="4">2.60</td></tr>
+													<tr><td class="first">사업(내부역량)생산</td><td>2.50</td><td><span class="lvl bad">개선필요</span></td><td class="sub">생산</td></tr>
+													<tr><td class="first">사업(내부역량)판매</td><td>2.50</td><td><span class="lvl bad">개선필요</span></td><td class="sub">판매</td></tr>
+													<tr><td class="first">사업(내부역량)조직</td><td>2.50</td><td><span class="lvl good">양호</span></td><td class="sub">조직</td></tr>
+													<tr><td class="first">사업성(외부환경)</td><td>3.00</td><td><span class="lvl">우수</span></td><td>사업(외부) 실행력</td><td class="sub">환경변화대응</td><td>3.70</td></tr>
+												</tbody>
+											</table>
+										</div>
+										<div class="radarRow">
+											<div class="sub">
+												<p class="dotTitle">평균점수 분포도</p>
+												<div class="radarCard" style="height:520px;">
+													<canvas class="rptRadar" width="615" height="436" data-labels="창업자역량|사업성~(외부환경)|사업(내부역량)~조직|사업(내부역량)~판매|사업(내부역량)~생산|사업(내부역량)~자금|제품시장~적합성" data-values="3.00|3.00|2.50|2.50|2.50|3.00|2.50"></canvas>
+												</div>
+											</div>
+											<div class="sub">
+												<p class="dotTitle">대분류 평균점수 분포도</p>
+												<div class="radarCard" style="height:520px;">
+													<canvas class="rptRadar" width="615" height="436" data-labels="재무관리|판매관리|조직관리" data-values="3.00|3.00|3.00"></canvas>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="mentor">
+									<p class="barTitle thin">진단 범주간 관례 멘토링</p>
+									<div class="mentorBox">
+										<p>이전 사업에 대한 응답에서는 창업자 역량 영역이 보완이 필요했던 것으로 보입니다. 당시의 세부 응답과 실제 상황을 함께 확인하고, 재창업에서는 비전 수립과 문제 해결, 실행 관리 등 기본 역량의 공백을 구체화하고, 교육·멘토링·협업을 통해 우선순위에 따라 보완해 보시기를 권합니다. 전문 멘토링을 통해 비전 수립·문제해결·경영팀 관리의 우선 보완 과제를 정하면 좋겠습니다.</p>
+										<p>이전 사업에 대한 응답에서는 제품시장적합성 영역이 강점이었던 것으로 보입니다. 당시의 세부 응답과 실제 상황을 함께 확인하고, 재창업에서는 고객 수요와 차별화 근거를 실제 자료로 확인하고, 시장 진입 시기와 자원 여력을 함께 고려해 확장 가능성을 검토하면 좋겠습니다. 전국 또는 글로벌 시장 진출은 해당 시장의 고객 반응과 자금·인력 여력을 확인한 뒤 검토하면 좋겠습니다.</p>
+										<p>이전 사업에 대한 응답에서는 제품시장적합성 영역이 강점이었던 것으로 보입니다. 당시의 세부 응답과 실제 상황을 함께 확인하고, 재창업에서는 고객 수요와 차별화 근거를 실제 자료로 확인하고, 시장 진입 시기와 자원 여력을 함께 고려해 확장 가능성을 검토하면 좋겠습니다. 전국 또는 글로벌 시장 진출은 해당 시장의 고객 반응과 자금·인력 여력을 확인한 뒤 검토하면 좋겠습니다.</p>
+										<p>이전 사업에 대한 응답에서는 제품시장적합성 영역이 보완이 필요했던 것으로 보입니다. 당시의 세부 응답과 실제 상황을 함께 확인하고, 재창업에서는 목표 고객과 해결하려는 문제를 다시 확인하고, 작은 시장 실험을 통해 제품 가치와 사업 모델의 수정 방향을 검토하면 좋겠습니다. 고객 인터뷰와 최소기능제품(MVP) 실험으로 아이템·사업 모델의 가설을 확인하면 좋겠습니다.</p>
+										<p>이전 사업에 대한 응답에서는 자금관리 영역이 강점이었던 것으로 보입니다. 당시의 세부 응답과 실제 상황을 함께 확인하고, 재창업에서는 월별·분기별 현금흐름 예측과 예산 대비 집행 점검을 통해 자금 수요에 대응할 계획을 정교화하면 좋겠습니다. 월별·분기별 현금흐름 예측(Cash Flow Forecasting)을 관리 자료로 활용해 보시기를 권합니다.</p>
+										<p>이전 사업에 대한 응답에서는 자금관리 영역이 대체로 양호했던 것으로 보입니다. 당시의 세부 응답과 실제 상황을 함께 확인하고, 재창업에서는 핵심 활동별 예산과 지출을 비교하고, 자금 잔액·집행 기준·예비 자금 계획을 구체화해 보시기를 권합니다. 월별 자금 계획표에 예산·실제 지출·잔액을 함께 기록하면 점검이 수월하겠습니다.</p>
+										<p>이전 사업에 대한 응답에서는 자금관리 영역이 보완이 필요했던 것으로 보입니다. 당시의 세부 응답과 실제 상황을 함께 확인하고, 재창업에서는 지출 내역과 우선순위부터 정리하고, 필요하다면 전문가와 함께 자금 집행·승인 절차 및 현금 부족 위험을 점검해 보시기를 권합니다. 외부 CFO나 회계·재무 전문가와 함께 자금 집행 기준을 점검하는 방법도 도움이 되겠습니다.</p>
+									</div>
+								</div>
+							</div>
+							<p class="rptFoot"><span>중소벤처기업진흥공단</span><span>05</span><span>자가진단 결과보고서</span></p>
+						</div>
+
+						<!-- 06 : 범주별 사전결과 및 진단컨설팅 - 창업자 역량 · 제품시장적합성 -->
+						<div class="rptPage">
+							<p class="rptRunHead">이전사업 실패유형 자가진단 결과보고서</p>
+							<div class="rptBody">
+								<div class="sec">
+									<p class="secTitle orange">범주별 사전결과 및 진단컨설팅 내용</p>
+									<div class="secGroup">
+										<div class="sec">
+											<p class="secTitle"><em>01</em>창업자 역량</p>
+											<div class="scoreRow">
+												<ul class="scoreList">
+													<li><span>명확한 목표와 비전 (Clear goals and vision)</span><strong>3.00</strong></li>
+													<li><span>문제해결 능력 (Problem-solving skills)</span><strong>3.00</strong></li>
+													<li><span>실행력 (Execution skills)</span><strong>2.00</strong></li>
+													<li><span>소통 능력 (Communication skills)</span><strong>5.00</strong></li>
+													<li><span>사업수행 역량 (Business execution capabilities)</span><strong>2.00</strong></li>
+												</ul>
+												<div class="radarCard" style="height:420px;">
+													<canvas class="rptRadar" width="553" height="416" data-labels="명확한 목표와 비전|사업수행~역량|소통 능력|실행력|문제해결~능력" data-values="3.00|2.00|5.00|2.00|3.00"></canvas>
+												</div>
+											</div>
+										</div>
+										<div class="mentor">
+											<p class="barTitle thin">진단내용 및 멘토링 결과</p>
+											<div class="mentorBox">
+												<p>이전 사업 당시 목표와 비전의 명확성은 대체로 양호했던 것으로 보입니다. 당시의 구체적인 실행 사례와 결과를 돌아보고, 재창업에 적용할 때에는 비전을 연간·분기별 핵심성과지표(KPI)와 연결하고, 시장 변화에 따라 목표를 조정하는 기준을 마련하면 도움이 되겠습니다.</p>
+												<p>이전 사업 당시 문제해결 및 대안 수립 역량은 보통이었던 것으로 보입니다. 당시의 실행 과정과 결과를 돌아보고, 재창업에 적용할 때에는 5 Whys(왜?를 반복해 근본 원인을 찾는 방식)를 활용하여 표면적인 증상과 원인을 구분해 보시기를 권합니다. 확인한 원인별로 대안을 비교하고, 담당자·실행 기한·결과 확인 기준을 정하면 지속적인 개선에 도움이 되겠습니다.</p>
+												<p>이전 사업 당시 목표와 비전의 명확성은 보완 필요성이 컸던 것으로 보입니다. 당시의 구체적인 실행 사례와 결과를 돌아보고, 재창업에 적용할 때에는 사업을 추진하는 이유와 장기적으로 달성하려는 변화를 먼저 정리하고, 필요하다면 멘토와 함께 방향성과 목표를 구체화해 보시기를 권합니다.</p>
+												<p>이전 사업 당시 정보 공유 및 신뢰 형성 수준은 높았던 것으로 보입니다. 당시의 실행 과정과 결과를 돌아보고, 재창업에 적용할 때에는 정기적인 1:1 코칭과 피드백 세션으로 구성원이 필요한 정보를 충분히 얻는지 확인해 보시기를 권합니다. 정보 공개의 범위와 기준을 공유하면 투명한 소통과 팀 신뢰를 유지하는 데 도움이 되겠습니다.</p>
+												<p>이전 사업 당시 사업 운영에 필요한 수행 역량은 다소 미흡했던 것으로 보입니다. 당시의 실행 과정과 결과를 돌아보고, 재창업에 적용할 때에는 재무·마케팅·운영 중 가장 취약한 기능을 우선 보강 대상으로 정하세요. 특정 분야(예: 재무 관리)에 대한 역량이 실제 사업 운영에 필요한 최소한의 기준에 미달할 경우 심각한 리스크(예: 현금 흐름 악화, 법적 문제)를 초래할 수 있습니다. 그리고, 전문 인력 채용이나 코칭·교육의 실행 계획을 세워보시기를 권합니다. 보완 목표와 완료 시점을 정하면 준비 수준을 확인하는 데 도움이 되겠습니다.</p>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="secGroup">
+									<div class="sec">
+										<p class="secTitle"><em>02</em>제품시장적합성</p>
+										<div class="scoreRow">
+											<ul class="scoreList">
+												<li><span>가치전달 (Value Proposition / Value Delivery)</span><strong>3.00</strong></li>
+												<li><span>시장검증 (Market Validation)</span><strong>3.00</strong></li>
+												<li><span>경쟁력 (Competitiveness)</span><strong>2.00</strong></li>
+												<li><span>타이밍 (Timing)</span><strong>5.00</strong></li>
+											</ul>
+											<div class="radarCard" style="height:337px;">
+												<canvas class="rptRadar" width="553" height="333" data-labels="가치전달|타이밍|경쟁력|시장검증" data-values="3.00|5.00|2.00|3.00"></canvas>
+											</div>
+										</div>
+									</div>
+									<div class="mentor">
+										<p class="barTitle thin">진단내용 및 멘토링 결과</p>
+										<div class="mentorBox">
+											<p>이전 사업 당시 핵심 가치의 정의 및 전달 수준은 다소 미흡했던 것으로 보입니다. 우리가 전달한다고 믿는 가치와 고객이 실제로 얻는 ‘실질적인 핵심 가치’ 사이에는 차이가 있을 수 있습니다. 당시의 실행 과정과 결과를 돌아보고, 재창업에 적용할 때에는 직접 고객 인터뷰와 사용 데이터 분석을 통해 고객이 제품을 사용하는 이유를 확인해 보시기를 권합니다. 기업이 전달한다고 생각하는 가치와 고객이 경험하는 가치 사이의 차이를 바탕으로 메시지와 제품을 보완하면 좋겠습니다.</p>
+											<p>이전 사업 당시 잠재 고객 대상 시장 검증 수준은 보통이었던 것으로 보입니다. ‘제품이 좋아 보인다’는 긍정적인 피드백과 실제 구매 의사는 다를 수 있어 정량적인 근거를 함께 확인하면 좋겠습니다. 당시의 실행 과정과 결과를 돌아보고, 재창업에 적용할 때에는 좋아 보인다는 반응과 실제 구매 의사를 구분하기 위해 선주문이나 유료 베타 테스트 등을 검토해 보시기를 권합니다. 검증 목적에 맞는 고객군과 참여 규모를 정하고, 정성적 의견과 정량적 데이터를 함께 확인하면 도움이 되겠습니다.</p>
+										</div>
+									</div>
+								</div>
+							</div>
+							<p class="rptFoot"><span>중소벤처기업진흥공단</span><span>06</span><span>자가진단 결과보고서</span></p>
+						</div>
+
+						<!-- 07 : 범주별 - 사업성(내부역량) 자금/생산(서비스)관리 -->
+						<div class="rptPage">
+							<p class="rptRunHead">이전사업 실패유형 자가진단 결과보고서</p>
+							<div class="rptBody">
+								<div class="mentorBox">
+									<p>이전 사업 당시 경쟁사 파악 및 경쟁 우위 확보 수준은 다소 미흡했던 것으로 보입니다. 모든 것을 잘하려 하기보다 경쟁사가 쉽게 따라오기 어려운 핵심 강점에 집중하는 편이 효과적일 수 있습니다. 당시의 실행 과정과 결과를 돌아보고, 재창업에 적용할 때에는 경쟁사 대비 비교 우위 분석을 실시하고, 우선 확보할 차별점에 필요한 인력·개발·마케팅 자원을 정리해 보시기를 권합니다. 모든 요소를 개선하기보다 고객 선택에 영향을 주는 핵심 요인부터 보완하면 좋겠습니다.</p>
+									<p>이전 사업 당시 시장 진입 시기의 적절성은 보통이었던 것으로 보입니다. 높은 전환 비용이나 복잡한 사용법이 수요를 가로막는지, 진입 시점 자체가 이르거나 늦은지 구분하면 좋겠습니다. 당시의 실행 과정과 결과를 돌아보고, 재창업에 적용할 때에는 높은 전환 비용이나 복잡한 사용법처럼 고객의 도입을 막는 장애 요인을 확인해 보시기를 권합니다. 진입 시기가 너무 이른 경우와 경쟁이 포화된 경우를 구분하고, 가격·마케팅 실험으로 반응을 확인하면 도움이 되겠습니다.</p>
+								</div>
+								<div class="secGroup">
+									<div class="sec">
+										<p class="secTitle"><em>03</em>사업성(내부역량)-자금/생산(서비스)관리</p>
+										<div class="scoreRow">
+											<ul class="scoreList">
+												<li><span>자금 사용 (Use of Funds)</span><strong>3.00</strong></li>
+												<li><span>생산 및 운영 효율성 (Production &amp; Operational Efficiency)</span><strong>3.00</strong></li>
+												<li><span>생산기술 확보(Acquisition of Production Technology)</span><strong>2.00</strong></li>
+												<li><span>제품 (Product)</span><strong>5.00</strong></li>
+											</ul>
+											<div class="radarCard" style="height:337px;">
+												<canvas class="rptRadar" width="553" height="333" data-labels="자금 사용|제품|생산기술 확보|생산 및~운영 효율성" data-values="3.00|5.00|2.00|3.00"></canvas>
+											</div>
+										</div>
+									</div>
+									<div class="mentor">
+										<p class="barTitle thin">진단내용 및 멘토링 결과</p>
+										<div class="mentorBox">
+											<p>이전 사업 당시 자금 배분 및 관리 수준은 보통이었던 것으로 보입니다. ‘낭비하지 않았다’는 판단만으로 지출의 효율성을 설명하기는 어려우므로 핵심 사업과 직접 관련이 없는 운영 비용도 살펴보면 좋겠습니다. 당시의 실행 과정과 결과를 돌아보고, 재창업에 적용할 때에는 핵심 사업과 직접 관련이 적은 운영 비용이 과도한지 확인해 보시기를 권합니다. 고정 지출과 자금 소진 속도를 살펴보고, 비상 여유 자금을 얼마 동안 유지할지 기준을 정하면 도움이 되겠습니다.</p>
+											<p>이전 사업 당시 생산·운영의 비용 및 속도 경쟁력은 보통이었던 것으로 보입니다. 생산과 운영이 가능하더라도 경쟁 우위를 확보할 수준인지 확인하려면 경쟁사 벤치마킹이 도움이 될 수 있습니다. 당시의 실행 과정과 결과를 돌아보고, 재창업에 적용할 때에는 경쟁사 벤치마킹과 린(Lean) 원칙을 활용해 불필요한 시간·인력·재고를 확인해 보시기를 권합니다. 실제로 줄일 수 있는 비용과 고객 가치에 필요한 투입을 구분해 운영 구조를 개선하면 좋겠습니다.</p>
+											<p>이전 사업 당시 핵심 기술 및 노하우 확보 수준은 다소 미흡했던 것으로 보입니다. 핵심 기술의 차별성이 부족하면 모방 위험이 커질 수 있으므로 우선 투자할 기술 영역을 좁혀보면 좋겠습니다. 당시의 실행 과정과 결과를 돌아보고, 재창업에 적용할 때에는 우선 확보할 핵심 기술을 선정하고, 인력 충원·R&amp;D 예산·기술 제휴의 비용과 기간을 비교해 보시기를 권합니다. 전략적 M&amp;A 같은 수단은 사업 규모와 실행 가능성이 뒷받침되는 경우에 검토하면 좋겠습니다.</p>
+											<p>이전 사업 당시 고객 피드백의 제품 반영 수준은 다소 미흡했던 것으로 보입니다. 피드백 반영이 늦어지는 원인이 개발 방식인지 제품 관리(PM)팀과 개발팀의 소통 문제인지 구분하면 개선 방향이 명확해질 수 있습니다. 당시의 실행 과정과 결과를 돌아보고, 재창업에 적용할 때에는 애자일(Agile)·스크럼(Scrum) 등 짧은 개발·점검 주기를 팀 규모에 맞게 적용해 보시기를 권합니다. 제품 관리(PM)와 개발 담당자 간 피드백 전달 방식과 의사결정 기한을 정하면 반영 지연을 줄이는 데 도움이 되겠습니다.</p>
+										</div>
+									</div>
+								</div>
+							</div>
+							<p class="rptFoot"><span>중소벤처기업진흥공단</span><span>07</span><span>자가진단 결과보고서</span></p>
+						</div>
+
+						<!-- 08 : 범주별 - 사업성(내부역량) 판매관리 · 조직 -->
+						<div class="rptPage">
+							<p class="rptRunHead">이전사업 실패유형 자가진단 결과보고서</p>
+							<div class="rptBody">
+								<div class="secGroup">
+									<div class="sec">
+										<p class="secTitle"><em>03</em>사업성(내부역량)-판매관리</p>
+										<div class="scoreRow">
+											<ul class="scoreList">
+												<li><span>시장/고객 이해 능력 (Market &amp; Customer Insight)</span><strong>3.00</strong></li>
+												<li><span>브랜딩 및 마케팅 실행력 (Branding &amp; Marketing Execution)</span><strong>3.00</strong></li>
+												<li><span>영업 및 유통 채널 확보 (Sales &amp; Distribution Channel)</span><strong>2.00</strong></li>
+												<li><span>판매기술 확보(Acquisition of Marketing Technology)</span><strong>5.00</strong></li>
+											</ul>
+											<div class="radarCard" style="height:337px;">
+												<canvas class="rptRadar" width="553" height="333" data-labels="시장/고객 이해 능력|판매기술~확보|영업 및 유통 채널 확보|브랜딩 및~마케팅 실행력" data-values="3.00|5.00|2.00|3.00"></canvas>
+											</div>
+										</div>
+									</div>
+									<div class="mentor">
+										<p class="barTitle thin">진단내용 및 멘토링 결과</p>
+										<div class="mentorBox">
+											<p>이전 사업 당시 시장과 고객에 대한 이해 수준은 다소 미흡했던 것으로 보입니다. 고객을 이해했다고 생각한 뒤에도 가설을 실제 고객과의 대화로 확인하는 고객 탐색(Customer Discovery)이 필요해 보입니다. 당시의 실행 과정과 결과를 돌아보고, 재창업에 적용할 때에는 고객 탐색(Customer Discovery)을 통해 목표 고객에 대한 가설을 인터뷰와 관찰로 검증해 보시기를 권합니다. 정보의 출처와 수집 시점을 함께 확인하여 피상적이거나 오래된 판단을 보완하면 좋겠습니다.</p>
+											<p>이전 사업 당시 브랜드 일관성 및 고객 유치 비용 관리 수준은 다소 미흡했던 것으로 보입니다. 메시지가 분산되거나 고객획득비용(CAC)의 목표가 불명확하면 브랜딩 노력에 비해 성과가 낮아질 수 있습니다. 당시의 실행 과정과 결과를 돌아보고, 재창업에 적용할 때에는 브랜드의 핵심 차별화 메시지를 정리하고, 채널별 고객 확보 목표와 비용 한도를 설정해 보시기를 권합니다. 목표를 벗어나는 채널은 원인을 확인한 뒤 개선·축소 여부를 판단하면 좋겠습니다.</p>
+											<p>이전 사업 당시 영업·유통 채널 및 파트너 확보 수준은 다소 미흡했던 것으로 보입니다. 제품·서비스의 강점이 있어도 목표 고객에게 도달할 비용 효율적인 경로가 부족하면 성장이 정체될 수 있습니다. 당시의 실행 과정과 결과를 돌아보고, 재창업에 적용할 때에는 목표 고객에게 접근하기 좋은 핵심 채널 1~2개를 우선 선정해 보시기를 권합니다. 채널별 제휴 조건·영업 담당자·실행 일정을 구체화하면 실제 판매로 연결되는지 확인하는 데 도움이 되겠습니다.</p>
+											<p>이전 사업 당시 판매 촉진 기법의 활용 수준은 다소 미흡했던 것으로 보입니다. 리드 관리와 고객 응대 중 어느 과정이 수동적이고 비효율적인지 먼저 확인하면 기술 도입의 우선순위를 정하기 쉽겠습니다. 당시의 실행 과정과 결과를 돌아보고, 재창업에 적용할 때에는 리드 관리(잠재 고객 관리)나 고객 응대 중 개선이 시급한 활동을 선정해 보시기를 권합니다. 해당 활동에 맞는 CRM·마케팅 자동화 도구를 작은 규모로 도입하고, 활용 코칭과 함께 효과를 확인하면 좋겠습니다.</p>
+										</div>
+									</div>
+								</div>
+								<div class="secGroup">
+									<div class="sec">
+										<p class="secTitle"><em>03</em>사업성(내부역량)-조직</p>
+										<div class="scoreRow">
+											<ul class="scoreList">
+												<li><span>경영 팀 (Management Team)</span><strong>3.00</strong></li>
+												<li><span>법적 문제 (Litigation)</span><strong>3.00</strong></li>
+												<li><span>네트워크 (Network)</span><strong>2.00</strong></li>
+												<li><span>경험(Experience)</span><strong>5.00</strong></li>
+											</ul>
+											<div class="radarCard" style="height:337px;">
+												<canvas class="rptRadar" width="553" height="333" data-labels="경영 팀|경험|네트워크|법적문제" data-values="3.00|5.00|2.00|3.00"></canvas>
+											</div>
+										</div>
+									</div>
+									<div class="mentor">
+										<p class="barTitle thin">진단내용 및 멘토링 결과</p>
+										<div class="mentorBox">
+											<p>이전 사업 당시 사업 운영상 법적 위험 대비 수준은 대체로 양호했던 것으로 보입니다. 특허·계약·노동 등 핵심 분야에 대비했더라도 법규가 바뀌면 계약서와 내부 규정의 업데이트가 필요할 수 있습니다. 당시의 실행 과정과 결과를 돌아보고, 재창업에 적용할 때에는 주요 계약서와 내부 규정의 점검 주기를 정하고, 사업 변화에 맞춰 전문가 검토를 받아보시기를 권합니다. 분기·반기 등 적절한 자문 주기를 정하면 일회성 검토의 한계를 보완하는 데 도움이 되겠습니다.</p>
+											<p>이전 사업 당시 사업 운영상 법적 위험 대비 수준은 보통이었던 것으로 보입니다. 법적 문제가 드러나지 않았다는 사실만으로 잠재적 위험에 충분히 대비했다고 보기는 어렵습니다. 당시의 실행 과정과 결과를 돌아보고, 재창업에 적용할 때에는 문제가 발생하지 않았다는 사실과 사전 대비 수준을 구분해 살펴보시기를 권합니다. 특허 침해 가능성·개인정보 보호·스톡옵션 부여 조건 등 관련 분야의 잠재적 위험을 전문가와 확인하고, 계약 검토 절차와 내부 교육에 반영하면 좋겠습니다.</p>
+											<p>이전 사업 당시 핵심 네트워크 구축 및 활용 수준은 보통이었던 것으로 보입니다. 네트워크가 단순히 ‘아는 사람’에 머물러 있다면 중요한 순간에 필요한 도움을 구하기 어려울 수 있습니다. 당시의 실행 과정과 결과를 돌아보고, 재창업에 적용할 때에는 단순히 아는 관계를 넘어 투자·제휴·멘토링 등 협력 목표를 정해 보시기를 권합니다. 유용한 정보를 공유하고 구체적인 도움을 요청하는 방식으로 상호 교류를 이어가면 좋겠습니다.</p>
+										</div>
+									</div>
+								</div>
+							</div>
+							<p class="rptFoot"><span>중소벤처기업진흥공단</span><span>08</span><span>자가진단 결과보고서</span></p>
+						</div>
+
+						<!-- 09 : 범주별 - 사업성(외부환경) -->
+						<div class="rptPage">
+							<p class="rptRunHead">이전사업 실패유형 자가진단 결과보고서</p>
+							<div class="rptBody">
+								<div class="mentorBox">
+									<p>이전 사업 당시 관련 경험 및 전문성의 사업 적용 수준은 보통이었던 것으로 보입니다. 이전 창업 아이템의 경험이 현재 비즈니스 모델의 핵심 성공 요인과 직접 연결되는지 확인할 필요가 있습니다. 당시의 실행 과정과 결과를 돌아보고, 재창업에 적용할 때에는 경험이 비즈니스 모델과 시장의 핵심 과제에 어떻게 연결되는지 구체적으로 점검해 보시기를 권합니다. 경험이 없는 영역에서는 탐색과 작은 실험을 병행하여 과거 방식에 대한 과도한 의존을 줄이면 좋겠습니다.</p>
+								</div>
+								<div class="secGroup">
+									<div class="sec">
+										<p class="secTitle"><em>04</em>사업성(외부환경)</p>
+										<div class="scoreRow">
+											<ul class="scoreList">
+												<li><span>자금 조달 (Source of Funds)</span><strong>3.00</strong></li>
+												<li><span>기술혁신(Technology Innovation)</span><strong>3.00</strong></li>
+												<li><span>시장 (Market)</span><strong>2.00</strong></li>
+												<li><span>거시 경제 (Macro-economy)</span><strong>5.00</strong></li>
+												<li><span>규제 (Regulation)</span><strong>2.00</strong></li>
+											</ul>
+											<div class="radarCard" style="height:420px;">
+												<canvas class="rptRadar" width="553" height="416" data-labels="자금 조달|규제|거시 경제|시장|기술혁신" data-values="3.00|2.00|5.00|2.00|3.00"></canvas>
+											</div>
+										</div>
+									</div>
+									<div class="mentor">
+										<p class="barTitle thin">진단내용 및 멘토링 결과</p>
+										<div class="mentorBox">
+											<p>이전 사업 당시 자금 조달을 위한 설명 및 설득 준비 수준은 다소 미흡했던 것으로 보입니다. 자료의 논리적 모순이나 비현실적인 재무 가정은 사업의 강점을 설명하더라도 신뢰를 낮출 수 있습니다. 당시의 실행 과정과 결과를 돌아보고, 재창업에 적용할 때에는 외부 투자·사업계획 전문가의 피드백을 받아 IR 덱과 사업계획서의 논리적 모순·비현실적인 가정을 점검해 보시기를 권합니다. 투자자나 평가자별로 예상 질문과 근거 자료를 준비하면 좋겠습니다.</p>
+											<p>이전 사업 당시 기술 변화 예측 및 개발 로드맵 수립 수준은 대체로 양호했던 것으로 보입니다. 기술 로드맵이 있어도 경쟁사의 파괴적인 기술이나 비관적인 변화 시나리오에 대응할 대안이 필요할 수 있습니다. 당시의 실행 과정과 결과를 돌아보고, 재창업에 적용할 때에는 기술 로드맵이 예상과 다른 변화에도 대응할 수 있도록 Plan B를 마련해 보시기를 권합니다. 신규 기술 동향에 대한 외부 전문가 자문을 정기적으로 활용하고, 필요한 미래 기술 역량을 점검하면 좋겠습니다.</p>
+											<p>이전 사업 당시 고객 반응에 따른 사업 모델 조정 역량은 보통이었던 것으로 보입니다. 변화가 성과 없는 미세 조정에 그치지 않도록 피벗의 가설·실험·실패 지표를 명확히 하면 좋겠습니다. 당시의 실행 과정과 결과를 돌아보고, 재창업에 적용할 때에는 가설·실험·판단 지표를 정해 피벗(Pivot)이 필요한 경우와 단순 개선으로 충분한 경우를 구분해 보시기를 권합니다. 고객의 부정적인 반응도 원인을 확인한 뒤 사업 모델 수정의 근거로 활용하면 좋겠습니다.</p>
+											<p>이전 사업 당시 경제 변화에 대한 재무 대응 역량은 높았던 것으로 보입니다. 비용 구조의 유연성이 실제 대응으로 이어지려면 경제 변화의 징후와 조치 실행 기준을 함께 정해두면 좋겠습니다. 당시의 실행 과정과 결과를 돌아보고, 재창업에 적용할 때에는 경제 시나리오별 재무 예측 모델을 만들고, 변화 징후에 따라 비용과 자금 계획을 조정할 기준을 정해 보시기를 권합니다. 비핵심 비용을 정기적으로 검토하면서 현금흐름과 대응 여력을 함께 관리하면 좋겠습니다.</p>
+											<p>이전 사업 당시 규제 위험 예측 및 전문가 조언 활용 수준은 대체로 양호했던 것으로 보입니다. 전문가의 조언이 일회성에 그치면 신규 규제나 기존 규제 강화에 대한 대응이 늦어질 수 있습니다. 당시의 실행 과정과 결과를 돌아보고, 재창업에 적용할 때에는 전문가 조언을 일회성 자문에 그치지 않도록 정기적인 관리 프로세스로 정리해 보시기를 권합니다. 신규 규제 도입·기존 규제 강화의 시나리오별 사업 영향 분석을 통해 대응 계획을 점검하면 좋겠습니다. 규제 변화 시나리오별 스트레스 테스트로 비용·운영 제약과 대응 여력을 점검하면 좋겠습니다.</p>
+										</div>
+									</div>
+								</div>
+							</div>
+							<p class="rptFoot"><span>중소벤처기업진흥공단</span><span>09</span><span>자가진단 결과보고서</span></p>
+						</div>
+					</div>
+				</div>
+			</div>
+			<!-- //자가진단 결과 보고서 팝업 -->
+			<script src="/startkosmes-preview/js/html2canvas.min.js"></script>
+			<script src="/startkosmes-preview/js/jspdf.min.js"></script>
+			<script src="/startkosmes-preview/js/libs/chart.umd.min.js"></script>
+			<script>
+				// 자가진단 결과 보고서 팝업 : 쪽(1588×2246)을 팝업 폭에 맞춰 축소해서 보여주고, PDF 는 원래 크기로 캡처
+				var rptCharts = [];
+
+				function lfn_openReport() {
+					lpOpen(".rptPop");
+					lfn_fitReport();
+					if (!rptCharts.length) lfn_drawReportCharts();
+				}
+
+				function lfn_fitReport() {
+					var $pages = $(".rptPop .rptPages");
+					$pages.css("zoom", $pages.width() / 1588);
+				}
+				$(window).on("resize", function () {
+					if ($(".rptPop").hasClass("on")) lfn_fitReport();
+				});
+
+				// 막대 차트 : canvas 의 data-labels · data-prev · data-curr 값(| 구분)으로 그림
+				function lfn_drawReportCharts() {
+					$(".rptPop .rptBarChart").each(function () {
+						var $c = $(this);
+						var labels = String($c.data("labels")).split("|");
+						var num = function (v) { return String(v).split("|").map(Number); };
+						var bars = { borderRadius: { topLeft: 8, topRight: 8 }, borderSkipped: "bottom", barThickness: Number($c.data("bar")) };
+						rptCharts.push(
+							new Chart(this, {
+								type: "bar",
+								data: {
+									labels: labels,
+									datasets: [
+										$.extend({ label: "이전 사업", data: num($c.data("prev")), backgroundColor: "#9a9a9a" }, bars),
+										$.extend({ label: "현재 사업", data: num($c.data("curr")), backgroundColor: "#f47a00" }, bars),
+									],
+								},
+								options: {
+									responsive: false,
+									animation: false,
+									devicePixelRatio: 2,
+									layout: { padding: { top: 13 } },
+									plugins: { legend: { display: false }, tooltip: { enabled: false } },
+									scales: {
+										y: { min: 0, max: 6, ticks: { stepSize: 1, padding: 20, color: "#666", font: { family: "Pretendard", size: 17 } }, grid: { color: "#d9d9d9", drawTicks: false }, border: { display: false } },
+										x: { ticks: { padding: 13, color: "#666", font: { family: "Pretendard", size: 17, weight: 700 } }, grid: { display: false }, border: { color: "#d9d9d9" } },
+									},
+								},
+								// 한 범주 안 두 막대 사이 12px (시안) : 막대를 좌우로 6px 씩 벌림
+								plugins: [{ id: "rptBarGap", afterDatasetsUpdate: function (chart) { $.each(chart.getDatasetMeta(0).data, function () { this.x -= 6; }); $.each(chart.getDatasetMeta(1).data, function () { this.x += 6; }); } }],
+							})
+						);
+					});
+
+					// 레이더 차트 : data-labels(| 구분, ~ 는 줄바꿈) · data-values, 꼭짓점마다 점수 상자 (시안)
+					$(".rptPop .rptRadar").each(function () {
+						var $c = $(this);
+						var labels = $.map(String($c.data("labels")).split("|"), function (v) { return [v.split("~")]; });
+						var values = String($c.data("values")).split("|").map(Number);
+						rptCharts.push(
+							new Chart(this, {
+								type: "radar",
+								data: {
+									labels: labels,
+									datasets: [{ data: values, backgroundColor: "rgba(252, 191, 44, 0.3)", borderColor: "#ff6a00", borderWidth: 2, pointRadius: 5, pointBackgroundColor: "#ff6a00", pointBorderWidth: 0 }],
+								},
+								options: {
+									responsive: false,
+									animation: false,
+									devicePixelRatio: 2,
+									plugins: { legend: { display: false }, tooltip: { enabled: false } },
+									scales: {
+										r: {
+											min: 0,
+											max: 5,
+											ticks: { stepSize: 1, color: "#9a9a9a", font: { family: "Pretendard", size: 13 }, showLabelBackdrop: false },
+											grid: { color: "#c8c8c8" },
+											angleLines: { display: false },
+											pointLabels: { padding: 10, color: "#1f1f1f", font: { family: "Pretendard", size: 20, weight: 700 } },
+										},
+									},
+								},
+								plugins: [{ id: "rptRadarValue", afterDatasetsDraw: function (chart) {
+									var ctx = chart.ctx;
+									var cy = chart.scales.r.yCenter;
+									ctx.save();
+									ctx.font = "15px Pretendard";
+									ctx.textAlign = "center";
+									ctx.textBaseline = "middle";
+									$.each(chart.getDatasetMeta(0).data, function (i) {
+										var text = values[i].toFixed(2);
+										var w = ctx.measureText(text).width + 24;
+										var top = this.y > cy + 10 ? this.y - 9 - 31 : this.y + 9; // 가운데보다 아래 꼭짓점은 상자를 위로
+										ctx.fillStyle = "rgba(0, 0, 0, 0.6)";
+										ctx.beginPath();
+										ctx.roundRect(this.x - w / 2, top, w, 31, 5);
+										ctx.fill();
+										ctx.fillStyle = "#fff";
+										ctx.fillText(text, this.x, top + 15.5);
+									});
+									ctx.restore();
+								} }],
+							})
+						);
+					});
+				}
+
+				// PDF 다운로드 :쪽마다 원래 크기(zoom 1)로 캡처해서 A4 한 장씩, 캡처 중에는 안내 화면으로 가림
+				$("#rptPdfDown").on("click", function () {
+					var $btn = $(this).prop("disabled", true);
+					var $pages = $(".rptPop .rptPages");
+					var $cover = $('<div class="rptSaving">PDF 생성 중입니다.</div>').appendTo("body");
+					var pages = $pages.find(".rptPage").get();
+					var doc = new jsPDF("p", "mm", "a4");
+					var i = 0;
+					$pages.css("zoom", 1);
+					(function next() {
+						if (i === pages.length) {
+							doc.save("자가진단_결과보고서.pdf");
+							lfn_fitReport();
+							$cover.remove();
+							$btn.prop("disabled", false);
+							return;
+						}
+						html2canvas(pages[i], { scale: 1, backgroundColor: "#fff" }).then(function (canvas) {
+							if (i > 0) doc.addPage();
+							doc.addImage(canvas.toDataURL("image/jpeg", 0.92), "JPEG", 0, 0, 210, 297);
+							i++;
+							next();
+						});
+					})();
+				});
+			</script>
+
+			<!-- footer -->
+
+			<script>
+
+				//history.pushState(null, null, '');
+				//window.onpopstate = function(event) {  //뒤로가기 이벤트를 캐치합니다.
+				//    history.back();
+				//    //console.log('뒤로가기 체크');
+				//};
+
+				function goBack() {
+					history.go(-1);
+
+				}
+			</script>
+			<div class="footerWrap">
+				<a href="javascript:goBack();" data-rel="back" class="historyBack onMobile"><span class="findent">이전 페이지</span></a>
+
+				<div class="siteMenu">
+					<div class="innerFix">
+						<div class="siteGroup">
+							<ul class="insite">
+								<li><a class="personalLink" href="https://kosmes.or.kr/nsh/SH/IFS/SHIFS007M0.do" target="_blank">개인정보처리방침</a></li>
+								<li><a href="/startkosmes-preview/yh_ifu020_001.html">회원이용약관</a></li>
+								<li><a href="/startkosmes-preview/yh_ifu040_001.html">저작권정책</a></li>
+								<li><a href="/startkosmes-preview/yh_ifu030_001.html">이메일무단수집거부</a></li>
+								<!-- <li><a href="/startkosmes-preview/yh_ysi060_001.html">오시는길</a></li> -->
+								<li><a href="/startkosmes-preview/yh_ysi080_001.html">문의처</a></li>
+								<li><a href="/startkosmes-preview/yh_ifu001_001.html">홈페이지 이용안내</a></li>
+							</ul>
+						</div>
+						<div class="familyGroup">
+							<div class="linkList slideUp">
+								<button type="button" name="w3c_fix_id_10" id="w3c_fix_id_10" aria-expanded="false" class="toggleBtn">소속기관 홈페이지</button>
+								<ul class="list">
+									<li><a href="http://hp.kosmes.or.kr" title="새창열림" target="_blank">중소벤처기업진흥공단</a></li>
+									<li><a href="http://ssup.kosmes.or.kr" title="새창열림" target="_blank">중소벤처기업연수원</a></li>
+									<li><a href="https://www.sbcplan.or.kr" title="새창열림" target="_blank">내일채움공제사업</a></li>
+									<li><a href="https://www.exportvoucher.com" title="새창열림" target="_blank">수출바우처사업</a></li>
+									<li><a href="http://nara.kosmes.or.kr/newshome/mtnmain.php" title="새창열림" target="_blank">기업나라</a></li>
+									<li><a href="https://cyber.kosmes.or.kr/cyber_new/index_new.jsp" title="새창열림" target="_blank">이러닝연수</a></li>
+									<li><a href="https://kr.gobizkorea.com/kruser/main.do" title="새창열림" target="_blank">고비즈코리아</a></li>
+									<li><a href="https://bigdata.kosmes.or.kr" title="새창열림" target="_blank">비즈패스파인더</a></li>
+								</ul>
+							</div>
+
+							<div class="linkList slideUp">
+								<button type="button" name="w3c_fix_id_11" id="w3c_fix_id_11" aria-expanded="false" class="toggleBtn">유관기관 홈페이지</button>
+								<ul class="list">
+									<li><a href="https://www.mss.go.kr" title="새창열림" target="_blank">중소벤처기업부</a></li>
+									<li><a href="https://www.k-startup.go.kr" title="새창열림" target="_blank">K-스타트업</a></li>
+									<li><a href="https://www.tipa.or.kr" title="새창열림" target="_blank">중소기업기술정보진흥원</a></li>
+								</ul>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="footer">
+					<div class="innerFix">
+						<div class="footerImgBox">
+							<a href="/startkosmes-preview/" class="logo">재도전 통합지원 플랫폼</a>
+							<a class="awardLogo" href="https://www.i-award.or.kr/web/prize/2024/Awarded01.aspx" target="_blank">
+								<img src="/startkosmes-preview/images/common/webAwardLogo.png" alt="WEB AWARD 24 WINNER" />
+							</a>
+						</div>
+						<div class="address">
+							<p>15432 경기도 안산시 단원구 연수원로87 중소벤처기업연수원 內 (원곡동 931)</p>
+							<p class="copyright">COPYRIGHTS© 2024 KOSME. ALL RIGHTS RESERVED.</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<!-- //#wrapper -->
+	</body>
+</html>
