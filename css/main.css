@@ -1,0 +1,999 @@
+.headerWrap.transparent .header {
+  background: none;
+}
+
+/* 2026.12.01 메인 - Figma 메인 (PC 946:7752 · 탭2 946:8900 · 탭3 946:10048 · MO 1304:8998) */
+#mainPage {
+  overflow: hidden;
+  isolation: isolate;
+  padding-bottom: 150px;
+}
+.mainInner {
+  position: relative;
+  max-width: 1320px;
+  margin-inline: auto;
+}
+.mainTitle {
+  font-size: 35px;
+  font-weight: 400;
+  line-height: 1.3;
+  color: #000;
+  text-align: center;
+}
+.mainTitle strong {
+  font-weight: 600;
+}
+:is(.mainLinked, .mainNews) .tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 15px;
+  background: #ededed;
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+}
+
+/* 비주얼 */
+.mainVisual {
+  height: 700px;
+}
+.mainVisual .mainInner {
+  height: 100%;
+}
+.mainVisual .mvText {
+  position: relative;
+  z-index: 2;
+  padding-top: 174px;
+}
+.mainVisual .mvCopy {
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #000;
+}
+.mainVisual .mvCopy em {
+  font-style: normal;
+  font-weight: 700;
+  color: #f47a00;
+}
+.mainVisual .mvTab {
+  display: inline-flex;
+  margin-top: 18px;
+  border-radius: 23px;
+  background: #f0f0f0;
+}
+.mainVisual .mvTab button {
+  width: 160px;
+  height: 45px;
+  border-radius: 36px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #666;
+}
+.mainVisual .mvTab li.on button {
+  background: #000;
+  color: #fff;
+}
+.mainVisual .mvSlider {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+.mainVisual .swiper-wrapper .mvPanel {
+  display: block;
+  padding-top: 310px;
+  transition-property: opacity; /* ui.css 공통 슬라이드의 transform 지정 때문에 페이드 전환이 끝나지 않음 */
+}
+/* 슬라이드 전환 시 이미지 · 문구가 밀려 들어옴 */
+.mainVisual .mvPanel :is(.mvImage img, .mvTitle, .mvDesc, .mvQuickWrap) {
+  transition: transform 1s, opacity 1s;
+}
+.mainVisual .mvPanel:not(.swiper-slide-active) .mvImage img {
+  transform: translateX(60px);
+  opacity: 0;
+}
+.mainVisual .mvPanel:not(.swiper-slide-active) :is(.mvTitle, .mvDesc, .mvQuickWrap) {
+  transform: translateY(20px);
+  opacity: 0;
+}
+.mainVisual .mvTitle {
+  position: relative;
+  z-index: 2;
+  margin-top: 60px;
+  font-size: 42px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #000;
+}
+.mainVisual .mvDesc {
+  position: relative;
+  z-index: 2;
+  margin-top: 14px;
+  font-size: 18px;
+  line-height: 1.5;
+  color: #555;
+}
+.mainVisual .mvQuickWrap {
+  position: relative;
+  z-index: 2;
+}
+.mainVisual .mvQuick {
+  display: inline-flex;
+  margin-top: 31px;
+  border: 1px solid #fff;
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 4px 15px rgba(121, 89, 0, 0.1);
+}
+.mainVisual .mvQuick a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 120px;
+  padding: 18px 10px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #333;
+  white-space: nowrap;
+}
+.mainVisual .mvQuick a:hover,
+.mainVisual .mvQuick a:focus-visible {
+  border-color: #ef6e1a;
+  background: linear-gradient(180deg, #fff, #fff4e4);
+}
+.mainVisual .mvQuick img {
+  width: 42px;
+  height: 42px;
+}
+.mainVisual .mvImage img {
+  position: absolute;
+  z-index: 1;
+}
+/* 배경 도형 (노랑 · 베이지) : 슬라이드와 상관없이 고정, 인물만 전환 */
+.mainVisual .mvBg img {
+  position: absolute;
+}
+.mainVisual .mvBg .mvMain { right: 209px; top: 221px; width: 441px; }
+.mainVisual .mvBg .mvSub { right: -74px; top: 171px; width: 242px; }
+#mvPanel1 .mvMain { right: 209px; top: 221px; width: 441px; }
+#mvPanel1 .mvSub { right: -74px; top: 164px; width: 242px; }
+#mvPanel2 .mvMain { right: 209px; top: 193px; width: 441px; }
+#mvPanel2 .mvSub { right: -74px; top: 163px; width: 268px; }
+#mvPanel3 .mvMain { right: 181px; top: 178px; width: 469px; }
+#mvPanel3 .mvSub { right: -74px; top: 171px; width: 255px; }
+.mainVisual .mvDeco {
+  position: absolute;
+  z-index: 3;
+  transition: opacity 1s;
+}
+/* 슬라이드 전환이 시작되면 바로 숨겼다가 인물 이미지와 같은 타이밍(1s)으로 나타남 */
+.mainVisual.mvChange .mvDeco {
+  opacity: 0;
+  transition: none;
+}
+.mainVisual .mvDeco.green {
+  right: 589px;
+  top: 176px;
+  width: 52px;
+}
+.mainVisual:has(#mvPanel1.swiper-slide-active) .mvDeco.green {
+  right: 686px;
+  top: 196px;
+}
+.mainVisual .mvDeco.pink {
+  right: 25px;
+  top: 564px;
+  width: 86px;
+}
+
+/* 우리 기업에 맞는 지원사업 찾기 */
+.mainFinder {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 120px;
+  margin-top: 56px;
+  padding: 26px 40px;
+  border-radius: 15px;
+  background: linear-gradient(90deg, #ef6e1b, #ffa500);
+}
+.mainFinder::before {
+  content: "";
+  position: absolute;
+  right: 211px;
+  top: -127px;
+  width: 209px;
+  height: 209px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+}
+.mainFinder strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 32px;
+  color: #fff;
+}
+.mainFinder strong::after {
+  content: "";
+  width: 26px;
+  height: 26px;
+  background: url(/startkosmes-preview/images/main2026/ico_arrow_circle.svg) no-repeat 0 0 / 100%;
+}
+.mainFinder span {
+  font-size: 18px;
+  line-height: 32px;
+  color: rgba(255, 255, 255, 0.7);
+}
+.mainFinder img {
+  position: absolute;
+  right: -5px;
+  top: -57px;
+  width: 224px;
+}
+
+/* 기업 우수사례 */
+.mainStory {
+  position: relative;
+  margin-top: 120px;
+  padding-bottom: 110px;
+}
+/* 상단 배경 : 우수사례 섹션 하단에서 끊김 (Figma 946:8576) */
+.mainStory::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+  height: 1437px;
+  background: linear-gradient(180deg, rgba(255, 247, 229, 0) 0, rgba(255, 247, 229, 0.05) 21%, rgba(255, 247, 229, 0.21) 43%, rgba(255, 247, 229, 0.45) 63%, rgba(255, 247, 229, 0.86) 86%, #fff7e5 100%);
+}
+.mainStory .storySwiper {
+  margin-top: 40px;
+  padding-bottom: 30px;
+}
+.mainStory .swiper-wrapper .swiper-slide {
+  display: block;
+  width: 360px;
+  height: auto;
+}
+.mainStory .swiper-slide:nth-child(odd) {
+  padding-top: 30px;
+}
+.mainStory .storyCard {
+  display: flex;
+  flex-direction: column;
+  height: 316px;
+  padding: 30px;
+  border: 1px solid #ccc;
+  border-radius: 15px;
+  background: #fff;
+}
+/* 2px 테두리는 inset 그림자로 1px을 더함 (두께 · 여백을 바꾸면 1px씩 흔들림) */
+.mainStory .storyCard:hover {
+  border-color: #ef6e1a;
+  box-shadow: inset 0 0 0 1px #ef6e1a, 0 0 1px rgba(0, 0, 0, 0.08), 0 16px 12px rgba(0, 0, 0, 0.12);
+}
+.mainStory .storyHead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+.mainStory .storyName {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #000;
+}
+.mainStory .storyName span {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #666;
+}
+.mainStory .storyHead img {
+  width: 65px;
+  height: 65px;
+}
+.mainStory .storyText {
+  display: -webkit-box;
+  overflow: hidden;
+  margin-top: 30px;
+  font-size: 17px;
+  line-height: 1.5;
+  color: #333;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+.mainStory .storyDate {
+  margin-top: auto;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #888;
+}
+
+/* 연계지원사업 */
+.mainLinked {
+  margin-top: 110px;
+}
+.mainLinked .linkedWrap {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  margin-top: 40px;
+}
+.mainLinked .linkedTabWrap {
+  position: relative;
+  flex: none;
+}
+.mainVisual :is(.mvQuickPrev, .mvQuickNext),
+.mainLinked :is(.linkedTabPrev, .linkedTabNext) {
+  display: none;
+}
+.mainLinked .linkedTab {
+  width: 168px;
+  border: 1px solid #cdcdcd;
+  border-radius: 15px;
+  background: #fff;
+}
+.mainLinked .linkedTab li + li {
+  border-top: 1px dashed #d7d7d7;
+}
+.mainLinked .linkedTab li.on,
+.mainLinked .linkedTab li.on + li {
+  border-top-color: transparent;
+}
+.mainLinked .linkedTab button {
+  width: 100%;
+  padding: 12px 20px;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #555;
+}
+.mainLinked .linkedTab li:first-child button {
+  border-radius: 14px 14px 0 0;
+}
+.mainLinked .linkedTab li:last-child button {
+  border-radius: 0 0 14px 14px;
+}
+.mainLinked .linkedTab li.on button {
+  background: #ef6e1a;
+  color: #fff;
+}
+.mainLinked .linkedPanel {
+  display: flex;
+  flex: 1 1 0;
+  gap: 98px;
+  min-width: 0;
+  padding: 50px 40px;
+  border-radius: 15px;
+  background: #f4f4f4;
+}
+.mainLinked .linkedIntro {
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  width: 146px;
+}
+.mainLinked .linkedTitle {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #000;
+}
+.mainLinked .linkedDesc {
+  margin-top: 18px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #333;
+}
+.mainLinked .linkedNav {
+  display: flex;
+  gap: 4px;
+  margin-top: auto;
+}
+.mainLinked .linkedNav > * {
+  width: 32px;
+  height: 32px;
+  background: url(/startkosmes-preview/images/main2026/btn_prev.svg) no-repeat 0 0 / 100%;
+}
+.mainLinked .linkedNext {
+  transform: scaleX(-1);
+}
+.mainLinked .linkedNav .linkedMore {
+  background-image: url(/startkosmes-preview/images/main2026/btn_more.svg);
+}
+.mainLinked .linkedNav .swiper-button-disabled {
+  opacity: 0.5;
+}
+/* 호버 테두리 · 그림자가 잘리지 않게 사방 10px 여유 (음수 마진으로 카드 위치는 그대로) */
+.mainLinked .linkedSwiper {
+  flex: 1 1 0;
+  min-width: 0;
+  margin: -10px -10px -10px;
+  padding: 10px 10px 18px;
+}
+.mainLinked .swiper-wrapper .swiper-slide {
+  display: block;
+  width: 253px;
+  height: auto;
+}
+.mainLinked .linkedCard {
+  display: flex;
+  flex-direction: column;
+  height: 308px;
+  padding: 20px;
+  border: 1px solid transparent;
+  border-radius: 15px;
+  background: #fff;
+  color: #000;
+}
+.mainLinked .linkedCard:hover,
+.mainLinked .linkedCard:focus-visible {
+  border-color: #f36a00;
+  background: linear-gradient(180deg, #fff, #fffdfa 43%, #fff4e4);
+  box-shadow: 0 0 1px rgba(0, 0, 0, 0.08), 0 8px 8px rgba(0, 0, 0, 0.12);
+  color: #ea5200;
+}
+.mainLinked .linkedTags {
+  display: flex;
+  gap: 8px;
+}
+.mainLinked .tag {
+  min-width: 64px;
+  font-size: 16px;
+  background: #f4f4f4;
+}
+.mainLinked .tag.ing {
+  background: #ef6e1a;
+  color: #fff;
+}
+.mainLinked .tag.end {
+  background: #999;
+  color: #fff;
+}
+.mainLinked .linkedCard strong {
+  display: -webkit-box;
+  overflow: hidden;
+  margin-top: 24px;
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.5;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.mainLinked .linkedText {
+  display: -webkit-box;
+  overflow: hidden;
+  margin-top: 12px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #333;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.mainLinked .linkedDate {
+  margin-top: auto;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #666;
+}
+.mainLinked .linkedCard:is(:hover, :focus-visible) :is(.linkedText, .linkedDate) {
+  color: #ea5200;
+}
+
+/* 주요 소식 */
+.mainNews {
+  margin-top: 110px;
+}
+.mainNews .mainTitle {
+  text-align: left;
+}
+.mainNews .newsWrap {
+  display: flex;
+  gap: 30px;
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid #000;
+}
+.mainNews .newsPick {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+  flex: none;
+  width: 367px;
+  padding: 40px 32px;
+  border-radius: 20px;
+  background: #f3faff;
+}
+.mainNews .newsPick .tag {
+  align-self: flex-start;
+  border-radius: 23px;
+  background: rgba(43, 96, 226, 0.12);
+  font-size: 16px;
+  font-weight: 600;
+  color: #1a3c90;
+}
+.mainNews .newsPick strong {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #000;
+}
+.mainNews .newsText {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #333;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.mainNews .newsDate {
+  flex: none;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #666;
+}
+.mainNews .newsPick .newsDate {
+  font-size: 14px;
+  font-weight: 500;
+  color: #888;
+}
+.mainNews .newsList {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.mainNews .newsList a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 23px 13px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+}
+.mainNews .newsList li + li a {
+  border-top: 1px dashed #c8c8c8;
+}
+.mainNews .newsList strong {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #000;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.mainNews .newsList a:hover,
+.mainNews .newsList a:focus-visible {
+  border: 1px solid #f47b1c;
+  background: linear-gradient(90deg, #fff7ee, #fff);
+}
+.mainNews .newsList li:hover + li a {
+  border-top-color: transparent;
+}
+.mainNews .newsList a:is(:hover, :focus-visible) .tag {
+  background: #ef6e1a;
+  color: #fff;
+}
+.mainNews .newsList a:is(:hover, :focus-visible) :is(strong, .newsDate) {
+  color: #ea5200;
+}
+
+/* 챗봇 말풍선 (메인) */
+.chatbotBubble {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  width: 116px;
+  height: 71px;
+  padding-top: 11px;
+  transform: translateX(-50%);
+  background: url(/startkosmes-preview/images/main2026/chatbot_bubble.svg) no-repeat 0 0 / 100%;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #fff;
+  text-align: center;
+}
+
+/* 1440 이하 : 좌우 여백 40, 1200 이하는 작은 그림을 빼고 큰 그림을 오른쪽 끝으로 */
+@media (min-width: 769px) and (max-width: 1440px) {
+  .mainInner {
+    margin-inline: 40px;
+  }
+}
+@media (min-width: 769px) and (max-width: 1200px) {
+  .mainVisual :is(.mvImage .mvSub, .mvBg .mvSub, .mvDeco.green) {
+    display: none;
+  }
+  .mainVisual :is(.mvBg, #mvPanel1, #mvPanel2) .mvMain {
+    right: 0;
+  }
+  .mainVisual #mvPanel3 .mvMain {
+    right: -28px;
+  }
+  .mainLinked .linkedPanel {
+    gap: 40px;
+  }
+}
+
+/* 모바일 */
+@media (max-width: 768px) {
+  #mainPage {
+    padding-bottom: 60px;
+  }
+  .mainInner {
+    margin-inline: 20px;
+  }
+  .mainTitle {
+    font-size: 24px;
+    text-align: left;
+  }
+  :is(.mainLinked, .mainNews) .tag {
+    height: 26px;
+    padding: 0 8px;
+    font-size: 13px;
+  }
+  .mainVisual {
+    height: auto;
+  }
+  .mainVisual .mvText {
+    padding-top: 84px;
+  }
+  .mainVisual .mvCopy {
+    font-size: 22px;
+  }
+  .mainVisual .mvTab {
+    display: flex;
+    margin-top: 14px;
+    border-radius: 43px;
+  }
+  .mainVisual .mvTab li {
+    flex: 1 1 0;
+  }
+  .mainVisual .mvTab button {
+    width: 100%;
+    height: 54px;
+    padding: 8px;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+  .mainVisual .mvSlider {
+    position: relative;
+    inset: auto;
+  }
+  .mainVisual .swiper-wrapper .mvPanel {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+  }
+  .mainVisual .mvImage {
+    position: relative;
+    height: 328px;
+    margin: 0 -20px;
+  }
+  /* 큰 그림 3장은 PC처럼 아래 · 오른쪽 끝을 맞춤 (PC 대비 0.617배) */
+  .mainVisual :is(#mvPanel1, #mvPanel2, #mvPanel3) .mvMain {
+    left: 50%;
+    right: auto;
+    top: auto;
+    bottom: 20px;
+    width: 272px;
+    margin-left: -136px;
+  }
+  .mainVisual #mvPanel3 .mvMain {
+    width: 289px;
+  }
+  .mainVisual .mvBg .mvMain {
+    left: 50%;
+    right: auto;
+    top: 35.4px;
+    width: 272px;
+    margin-left: -136px;
+  }
+  .mainVisual :is(.mvImage, .mvBg) .mvSub {
+    display: none;
+  }
+  .mainVisual .mvTitle {
+    margin-top: 0;
+    font-size: 26px;
+  }
+  .mainVisual .mvDesc {
+    margin-top: 10px;
+    font-size: 16px;
+  }
+  /* 바로가기 메뉴 : Swiper 가로 슬라이드 + 좌우 화살표 (화살표는 분류 탭과 같이 씀) */
+  .mainVisual .mvQuickWrap {
+    position: relative;
+    margin-top: 24px;
+  }
+  .mainVisual .mvQuickSwiper {
+    overflow: hidden;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 4px 30px rgba(121, 89, 0, 0.1);
+  }
+  .mainVisual .mvQuick {
+    display: flex;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .mainVisual .mvQuickItem {
+    flex: none;
+  }
+  .mainVisual .mvQuick a {
+    justify-content: center;
+    gap: 1px;
+    width: 88px;
+    height: 82px;
+    padding: 0 10px;
+    border-radius: 10px;
+    font-size: 14px;
+  }
+  .mainVisual .mvQuick img {
+    width: 34px;
+    height: 34px;
+  }
+  .mainVisual .mvDeco.green,
+  .mainVisual:has(#mvPanel1.swiper-slide-active) .mvDeco.green {
+    left: 55px;
+    top: 227px;
+    width: 31px;
+  }
+  .mainVisual .mvDeco.pink {
+    left: auto;
+    right: -5px;
+    top: 466px;
+    width: 52px;
+  }
+  .mainFinder {
+    justify-content: center;
+    height: 64px;
+    margin-top: 40px;
+    padding: 0 20px;
+    border-radius: 10px;
+  }
+  .mainFinder::before {
+    left: auto;
+    right: 7px;
+    top: -44px;
+    width: 95px;
+    height: 95px;
+  }
+  .mainFinder strong {
+    font-size: 18px;
+    line-height: 23px;
+  }
+  .mainFinder strong::after,
+  .mainFinder span {
+    display: none;
+  }
+  .mainFinder img {
+    left: auto;
+    right: -20px;
+    top: -38px;
+    width: 116px;
+  }
+  .mainStory {
+    margin-top: 50px;
+    padding-bottom: 50px;
+  }
+  .mainStory::before {
+    height: 1250px;
+  }
+  .mainStory .mainTitle {
+    margin: 0 20px;
+  }
+  .mainStory .storySwiper {
+    margin-top: 24px;
+    padding: 0 20px;
+  }
+  .mainStory .swiper-wrapper .swiper-slide {
+    width: 290px;
+    padding-bottom: 0;
+  }
+  .mainStory .swiper-slide:nth-child(odd) {
+    padding-top: 0;
+  }
+  .mainStory .storyCard {
+    height: 255px;
+    padding: 21px;
+  }
+  .mainStory .storyCard:hover {
+    border-color: #ccc;
+    box-shadow: none;
+  }
+  .mainStory .storyName {
+    gap: 4px;
+    font-size: 20px;
+  }
+  .mainStory .storyName span {
+    font-size: 14px;
+  }
+  .mainStory .storyText {
+    margin-top: 30px;
+    font-size: 16px;
+  }
+  .mainLinked {
+    margin-top: 40px;
+  }
+  .mainLinked .linkedWrap {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+    margin-top: 24px;
+  }
+  /* 분류 탭 : Swiper 가로 슬라이드 + 좌우 화살표 */
+  .mainLinked .linkedTabSwiper {
+    overflow: hidden;
+    border: 1px solid #cdcdcd;
+    border-radius: 10px;
+    background: #fff;
+  }
+  .mainLinked .linkedTab {
+    display: flex;
+    width: auto;
+    border: 0;
+    border-radius: 0;
+  }
+  .mainVisual :is(.mvQuickPrev, .mvQuickNext),
+  .mainLinked :is(.linkedTabPrev, .linkedTabNext) {
+    display: block;
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+    width: 26px;
+    height: 26px;
+    margin-top: -13px;
+    border-radius: 50%;
+    background: url(/startkosmes-preview/images/main2026/btn_arrow_gray.svg) no-repeat 0 0 / 100%;
+  }
+  .mainVisual .mvQuickPrev,
+  .mainLinked .linkedTabPrev {
+    left: -12px;
+    transform: scaleX(-1);
+  }
+  .mainVisual .mvQuickNext,
+  .mainLinked .linkedTabNext {
+    right: -12px;
+  }
+  .mainVisual :is(.mvQuickPrev, .mvQuickNext):is(.swiper-button-disabled, .swiper-button-lock),
+  .mainLinked :is(.linkedTabPrev, .linkedTabNext):is(.swiper-button-disabled, .swiper-button-lock) {
+    display: none;
+  }
+  .mainLinked .linkedTab li {
+    flex: none;
+    width: 95px;
+  }
+  .mainLinked .linkedTab li + li {
+    border-top: 0;
+    border-left: 1px dashed #d7d7d7;
+  }
+  .mainLinked .linkedTab li.on,
+  .mainLinked .linkedTab li.on + li {
+    border-left-color: transparent;
+  }
+  .mainLinked .linkedTab button,
+  .mainLinked .linkedTab li:first-child button,
+  .mainLinked .linkedTab li:last-child button {
+    height: 54px;
+    padding: 8px 6px;
+    border-radius: 10px;
+    font-size: 14px;
+    line-height: 1.3;
+  }
+  .mainLinked .linkedPanel {
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+  }
+  .mainLinked .linkedIntro {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    width: auto;
+  }
+  .mainLinked .linkedTitle {
+    font-size: 20px;
+    line-height: 1.3;
+  }
+  .mainLinked .linkedDesc {
+    display: none;
+  }
+  .mainLinked .linkedNav {
+    gap: 6px;
+    margin-top: 0;
+  }
+  .mainLinked .linkedNav > * {
+    width: 26px;
+    height: 26px;
+  }
+  .mainLinked .linkedSwiper {
+    flex: none;
+    width: auto;
+  }
+  .mainLinked .swiper-wrapper .swiper-slide {
+    width: 195px;
+    padding-bottom: 0;
+  }
+  .mainLinked .linkedCard {
+    height: 238px;
+  }
+  .mainLinked .tag {
+    min-width: 58px;
+  }
+  .mainLinked .linkedCard strong {
+    margin-top: 14px;
+    font-size: 17px;
+    font-weight: 600;
+  }
+  .mainLinked .linkedText {
+    margin-top: 8px;
+    font-size: 13px;
+  }
+  .mainLinked .linkedDate {
+    font-size: 13px;
+  }
+  .mainNews {
+    margin-top: 40px;
+  }
+  .mainNews .newsWrap {
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 24px;
+    padding-top: 14px;
+  }
+  .mainNews .newsPick {
+    gap: 8px;
+    width: auto;
+    padding: 14px;
+  }
+  .mainNews .newsPick .tag {
+    font-size: 13px;
+  }
+  .mainNews .newsPick strong {
+    font-size: 17px;
+    line-height: 1.5;
+  }
+  .mainNews .newsText {
+    display: none;
+  }
+  .mainNews .newsDate,
+  .mainNews .newsPick .newsDate {
+    font-size: 13px;
+  }
+  .mainNews .newsList a {
+    height: 62px;
+    padding: 7px;
+  }
+  .mainNews .newsList strong {
+    font-size: 15px;
+  }
+  .chatbotBubble {
+    display: none;
+  }
+}

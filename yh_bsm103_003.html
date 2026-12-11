@@ -1,0 +1,4225 @@
+<!doctype html>
+<html lang="ko">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+		<meta name="apple-mobile-web-app-title" content="" />
+		<meta name="apple-mobile-web-app-capable" content="yes" />
+		<meta name="apple-touch-fullscreen" content="yes" />
+		<meta name="format-detection" content="telephone=yes" />
+		<meta name="title" content="청년창업사관학교, 글로벌창업사관학교, 청창사, 글창사" />
+		<meta name="keywords" content="청년창업사관학교, 글로벌창업사관학교, 청창사, 글창사" />
+		<meta name="description" content="청년창업사관학교, 글로벌창업사관학교, 청창사, 글창사" />
+		<meta name="naver-site-verification" content="청년창업사관학교, 글로벌창업사관학교, 청창사, 글창사 " />
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content="청년창업사관학교, 글로벌창업사관학교, 청창사, 글창사" />
+		<link rel="canonical" href="https://start.kosmes.or.kr" />
+
+		<title>지급요청정보 입력 &lt; 사업비 지급 요청 &lt; 사업비 &lt; 사업관리 | KOSME 청년창업사관학교, 글로벌창업사관학교</title>
+
+		<!-- 공통스타일  -->
+		<link href="/startkosmes-preview/css/basic.css" rel="stylesheet" type="text/css" />
+		<link href="/startkosmes-preview/css/swiper.min.css" rel="stylesheet" type="text/css" />
+		<link href="/startkosmes-preview/css/layout.css" rel="stylesheet" type="text/css" />
+		<link href="/startkosmes-preview/css/ui.css" rel="stylesheet" type="text/css" />
+		<link href="/startkosmes-preview/css/contents.css" rel="stylesheet" type="text/css" />
+
+		<!-- 공통 jquery plugins  -->
+		<script src="/startkosmes-preview/js/libs/jquery-3.5.1.min.js"></script><script src="/startkosmes-preview/__preview/pages.js"></script>
+		<script src="/startkosmes-preview/js/libs/jquery-ui.min.js"></script>
+		<script src="/startkosmes-preview/js/libs/swiper.min.js"></script>
+		<script src="/startkosmes-preview/js/common.js"></script>
+		<script src="/startkosmes-preview/js/contents.js"></script>
+
+		<!-- kakao talk 공유 -->
+		<script src="/startkosmes-preview/js/libs/kakao.min.js"></script>
+
+		<!-- 개발공통 -->
+		<script src="/startkosmes-preview/js/libs/jquery.validate.min.js"></script>
+		<script src="/startkosmes-preview/js/libs/jquery.form.js"></script>
+		<script src="/startkosmes-preview/js/commUtil.js"></script>
+
+		<script>
+			// pc,mobile 분기체크
+			function isMobile(){
+			    var UserAgent = navigator.userAgent;
+			    if (UserAgent.match(/iPhone|iPad|iPod|Android|Windows CE|BlackBerry|Symbian|Windows Phone|webOS|Opera Mini|Opera Mobi|POLARIS|IEMobile|lgtelecom|nokia|SonyEricsson|Mobile|Tablet/i) != null || UserAgent.match(/LG|SAMSUNG|Samsung/) != null)
+			    {
+			        return true;
+			    }else{
+			        return false;
+			    }
+			}
+
+
+			$(document).ready(function() {
+				/* 2026.11.04 수정(UI 미러) - 로그인 토큰 갱신 타이머 삭제 (9분마다 /login/refreshTokenReal.do 호출) */
+
+
+
+					 $('.quickBtn').show();
+				     $('.menu_setting').show();
+				     $('.quickBtn').css('display', 'flex');
+
+
+				 $('.menu_setting').hide();
+			});
+
+
+			function alertPopup(){
+
+				alert("서비스 준비 중입니다.");
+			}
+		</script>
+	</head>
+
+	<body>
+		<input type="hidden" id="resultMsg" value="" />
+		<input type="hidden" id="actionUrl" value="/startkosmes-preview/yh_bsm103_003.html" />
+
+		<!-- SkipNav -->
+		<div class="skipNav">
+			<a href="#content" class="roboto">본문으로 바로가기</a>
+		</div>
+		<!-- // SkipNav -->
+
+		<div id="wrapper">
+			<!-- header -->
+
+			<script>
+				//<-timer start
+				/* 2026.11.04 수정(UI 미러) - 세션 만료 카운트다운 · 강제 로그아웃 삭제, 남은 시간은 고정 표시 */
+				function counter_init(){
+					if(document.getElementById("counter")) document.getElementById("counter").innerText = "59:59";
+					if(document.getElementById("counterMo")) document.getElementById("counterMo").innerText = "59:59";
+				}
+				//<-timer end
+
+
+				/* 2026.11.04 수정(UI 미러) - ajax 401 응답 시 로그인 페이지 이동 삭제 */
+
+
+
+				$(document).ajaxSend(function(event, request, setting){
+
+					//console.log("::::::::::::::::: ajaxSend :::::::::::::::::::::");
+
+				});
+
+				var countAlert = true;
+
+				$(document).ajaxStart(function(){
+
+					//console.log("::::::::::::::::: countAlert :" + countAlert);
+					//console.log("::::::::::::::::: ajaxStart :::::::::::::::::::::");
+				/*
+					var xhr = $.ajax({
+					        type:"post",
+					        url:"/startkosmes-preview/checkAjaxSession.do",
+					        dataType:'json',
+					        async:false,
+					        error : function(xhr, status, error){
+					        	console.log("ajaxPrehandle 실패 : " + status + "//" + xhr.message + "//" + xhr.responseText + "//" + error);
+					        	//alert(xhr.status);
+
+					        	if(xhr.status == 901 ){
+
+					            	if(countAlert == true ){
+					            		//alert(text);
+
+					            		countAlert = false;
+					            		location.href="/startkosmes-preview/login/loginPage.html";
+					            		return false;
+					            	}
+					            	return false;
+					            }
+					        },
+					    });
+					//kill.abort
+					xhr.abort();
+				*/
+				});
+
+				$(document).ready(function(){
+					//모바일 화면 제어
+					$('.moOneDepth li').first().addClass('on');
+					$('.level2Content').first().addClass('on');
+					$('.moTwoDepth').show();
+
+					$('.level1Btn').on('click', function(){
+						var menuid = $(this).data('menuid');
+
+						$('.level2Content').hide();
+						$('.level2Content[data-menuid="' + menuid + '"]').show();
+
+						$('.levelBtn').removeClass('on');
+						$(this).parent().siblings('li').removeClass('on');
+						$(this).parent().addClass('on');
+
+					})
+				});
+
+
+
+
+				   // menu link
+				   function fn_main_headPageMove(menuId, url){
+				    document.goLink.menuId.value=menuId;
+				    document.goLink.action = url;
+				    document.goLink.submit();
+				   }
+
+				    $(document).ready(function(){
+				        var serNm = "start.kosmes.or.kr";
+				        //alert(serNm);
+
+				    });
+
+				    function goLogOut() {
+				    	document.location.href="/startkosmes-preview/yh_mai001_001.html"; /* 2026.11.04 수정(UI 미러) - 로그아웃 처리(/startkosmes-preview/login/actionLogout.do) 대신 메인으로 이동 */
+				    }
+
+				    function goLogIn() {
+				    	document.location.href="/startkosmes-preview/login/loginPage.html";
+				    }
+
+				    function goSignUp(){
+				    	document.location.href="/startkosmes-preview/yh_meb010_001.html";
+				    }
+
+				    function goMyPage(){
+				    	document.location.href="/startkosmes-preview/yh_myp010_001.html";
+				    }
+
+				    function actionMtacPedLogin(searchAcssAuthDvCd, searchYmFdtnMtacPed){
+				    	$("#searchYmFdtnMtacPed").val(searchYmFdtnMtacPed);
+				    	$("#searchAcssAuthDvCd").val(searchAcssAuthDvCd);
+				    	$("#loginFrm").attr("action", "/startkosmes-preview/login/actionMtacPedLogin.do");
+				    	/* 2026.11.04 수정(UI 미러) - 권한 전환 로그인(/startkosmes-preview/login/actionMtacPedLogin.do) 전송 안 함 */
+				    }
+
+
+				    function actionAcssAuthDvCdLogin(searchAcssAuthDvCd){
+				        $("#searchYmFdtnMtacPed").val("");
+				        $("#searchAcssAuthDvCd").val(searchAcssAuthDvCd);
+				        $("#loginFrm").attr("action", "/startkosmes-preview/login/actionMtacPedLogin.do");
+				        /* 2026.11.04 수정(UI 미러) - 권한 전환 로그인(/startkosmes-preview/login/actionMtacPedLogin.do) 전송 안 함 */
+				    }
+
+				    function topMenuClick(topUrl) {
+						alert("topClick");
+				    	document.location.href=topUrl;
+				    }
+
+
+				    function goLogInForward() {
+				    	var url = "/startkosmes-preview/login/loginPage.html";
+				    	//alert(url);
+				        document.location.href= url;
+				    }
+
+				    //중기 통합회원 로그인
+				    function goSSOLogin(){
+				    	//location.href = "/startkosmes-preview/login/onePassSsoLoginDev.do";
+				    	return; /* 2026.11.04 수정(UI 미러) - 통합회원(onePass) 연동 안 함 : /login/onePassSsoLoginReal.do */
+				    }
+
+				    //중기 통합회원 로그아웃
+				    function goSSOLogout(){
+				    	//location.href = "/startkosmes-preview/login/onePassSsoLogoutDev.do";
+				    	return; /* 2026.11.04 수정(UI 미러) - 통합회원(onePass) 연동 안 함 : /login/onePassSsoLogoutReal.do */
+				    }
+
+				    //중기 통합회원 마이페이지
+				    function goOnepassMypage(){
+				    	//location.href = "/startkosmes-preview/login/onePassMypageDev.do";
+				    	return; /* 2026.11.04 수정(UI 미러) - 통합회원(onePass) 연동 안 함 : /login/onePassMypageReal.do */
+				    }
+
+				  //중기 통합회원 전환
+				    function goOnepassConversion(){
+				    	//location.href = "/startkosmes-preview/login/onePassConversionDev.do";
+				    	return; /* 2026.11.04 수정(UI 미러) - 통합회원(onePass) 연동 안 함 : /login/onePassConversionReal.do */
+				    }
+			</script>
+
+			<!-- topmenu start -->
+			<form name="goLink" method="post">
+				<input name="menuId" type="hidden" />
+			</form>
+
+			<div class="headerWrap">
+				<div class="tMenuWrap">
+					<ul class="tMenu">
+						<li>
+							<a href="javascript:goOnepassConversion();" class="onIntegLoginBtn"><img src="/startkosmes-preview/images/common/icon_integLogin.png" alt="" height="17px" />통합회원 전환</a>
+						</li>
+						<li>
+							<a href="javascript:goSSOLogin();" class="onIntegLoginBtn"><img src="/startkosmes-preview/images/common/icon_integLogin.png" alt="" height="17px" />통합회원 로그인</a>
+						</li>
+
+						<li>
+							<span class="loginTimer" id="counter"></span>
+							<button class="onLoginBtn" onclick="goLogOut();" name="w3c_fix_id_8" id="w3c_fix_id_8">
+								<span>로그아웃</span>
+							</button>
+						</li>
+					</ul>
+				</div>
+				<div class="realGnbBg">
+					<img class="realGnbImg" src="/startkosmes-preview/images/common/pcGnbImg01.svg" alt="image" />
+				</div>
+				<div class="header" id="gnbHead" aria-expanded="false" role="menu">
+					<div class="logoArea">
+						<h1 class="KOSMElogo findent"><a href="/startkosmes-preview/">KOSME 청년창업사관학교</a></h1>
+
+						<!-- 모바일 전용 
+			<a href="/startkosmes-preview/yh_mai001_001.html" title="메인페이지로 이동" class="btn_home"></a>
+			-->
+						<!-- //모바일 전용 -->
+
+						<button type="button" name="w3c_fix_id_0" id="w3c_fix_id_0" aria-haspopup="true" aria-controls="gnbHead" class="mobileGnbHandle onMobile"><span class="findent">메뉴 열림</span></button>
+					</div>
+
+					<!-- //logoArea -->
+					<div class="headerin">
+						<div class="gnbArea">
+							<ul class="fakegnb  onPC" role="menu">
+								<li>
+									<button type="button" name="w3c_fix_id_1_1" id="w3c_fix_id_1_1" aria-haspopup="true" aria-controls="gnbtrue" title="메뉴열림">사업소개</button>
+									<div id="gnbpc_700_1">
+										<ul></ul>
+									</div>
+								</li>
+								<li>
+									<button type="button" name="w3c_fix_id_1_2" id="w3c_fix_id_1_2" aria-haspopup="true" aria-controls="gnbtrue" title="메뉴열림">사업신청</button>
+									<div id="gnbpc_700_2">
+										<ul></ul>
+									</div>
+								</li>
+								<li>
+									<button type="button" name="w3c_fix_id_1_3" id="w3c_fix_id_1_3" aria-haspopup="true" aria-controls="gnbtrue" title="메뉴열림">사업관리</button>
+									<div id="gnbpc_700_3">
+										<ul></ul>
+									</div>
+								</li>
+								<li>
+									<button type="button" name="w3c_fix_id_1_4" id="w3c_fix_id_1_4" aria-haspopup="true" aria-controls="gnbtrue" title="메뉴열림">위탁기관</button>
+									<div id="gnbpc_700_4">
+										<ul></ul>
+									</div>
+								</li>
+								<li>
+									<button type="button" name="w3c_fix_id_1_5" id="w3c_fix_id_1_5" aria-haspopup="true" aria-controls="gnbtrue" title="메뉴열림">성실경영평가</button>
+									<div id="gnbpc_700_5">
+										<ul></ul>
+									</div>
+								</li>
+								<li>
+									<button type="button" name="w3c_fix_id_1_6" id="w3c_fix_id_1_6" aria-haspopup="true" aria-controls="gnbtrue" title="메뉴열림">재도전진단</button>
+									<div id="gnbpc_700_6">
+										<ul></ul>
+									</div>
+								</li>
+								<li>
+									<button type="button" name="w3c_fix_id_1_7" id="w3c_fix_id_1_7" aria-haspopup="true" aria-controls="gnbtrue" title="메뉴열림">디자인팩토리</button>
+									<div id="gnbpc_700_7">
+										<ul></ul>
+									</div>
+								</li>
+								<li>
+									<button type="button" name="w3c_fix_id_1_8" id="w3c_fix_id_1_8" aria-haspopup="true" aria-controls="gnbtrue" title="메뉴열림">알림마당</button>
+									<div id="gnbpc_700_8">
+										<ul></ul>
+									</div>
+								</li>
+							</ul>
+							<!-- //fakegnb -->
+							<!-- 이전 메뉴 주석처리2021-01-22(이태호) -->
+
+							<!-- 호버 메뉴 -->
+							<div class="realgnbWrap" id="gnbtrue" aria-expanded="false" role="menu">
+								<div class="innerFix">
+									<ul class="gnbMenu" role="menu">
+										<ul class="depthIn" aria-expanded="false">
+											<li class="depthFirst">
+												<button type="button" name="w3c_fix_id_2_1" id="w3c_fix_id_2_1"><span>사업소개</span></button>
+												<h2 class="onPC">
+													<a href="/startkosmes-preview/yh_int010_001.html"><span>사업소개</span></a>
+												</h2>
+											</li>
+											<li>
+												<a href="/startkosmes-preview/yh_int010_001.html"><span>도전성공학교란?</span></a>
+											</li>
+											<li>
+												<a href="/startkosmes-preview/yh_int020_001.html"><span>도전성공패키지란?</span></a>
+											</li>
+											<li>
+												<a href="/startkosmes-preview/yh_int030_001.html"><span>도전응원프로젝트란?</span></a>
+											</li>
+										</ul>
+										<ul class="depthIn" aria-expanded="false">
+											<li class="depthFirst">
+												<button type="button" name="w3c_fix_id_2_2" id="w3c_fix_id_2_2"><span>사업신청</span></button>
+												<h2 class="onPC">
+													<a href="/startkosmes-preview/yh_app010_001.html"><span>사업신청</span></a>
+												</h2>
+											</li>
+											<li>
+												<button type="button" name="w3c_fix_id_3_1" id="w3c_fix_id_3_1" class="subtoggle"><span>수요기업 신청</span></button>
+												<a href="/startkosmes-preview/yh_app010_001.html"><span>수요기업 신청</span></a>
+												<ul class="depthLast" aria-expanded="false">
+													<li>
+														<a href="/startkosmes-preview/yh_app010_001.html"><span>도전성공학교 신청하기</span></a>
+													</li>
+													<li>
+														<a href="/startkosmes-preview/yh_app010_002.html"><span>도전성공학교 신청조회</span></a>
+													</li>
+													<li>
+														<a href="/startkosmes-preview/yh_app020_001.html"><span>도전성공패키지 신청하기</span></a>
+													</li>
+													<li>
+														<a href="/startkosmes-preview/yh_app020_002.html"><span>도전성공패키지 신청조회</span></a>
+													</li>
+													<li>
+														<a href="/startkosmes-preview/yh_app030_001.html"><span>도전응원프로젝트 신청하기</span></a>
+													</li>
+													<li>
+														<a href="/startkosmes-preview/yh_app030_002.html"><span>도전응원프로젝트 신청조회</span></a>
+													</li>
+												</ul>
+											</li>
+											<li>
+												<button type="button" name="w3c_fix_id_3_3" id="w3c_fix_id_3_3" class="subtoggle"><span>협약관리</span></button>
+												<a href="/startkosmes-preview/yh_apm100_001.html"><span>협약관리</span></a>
+												<ul class="depthLast" aria-expanded="false">
+													<li>
+														<a href="/startkosmes-preview/yh_apm100_001.html"><span>협약신청</span></a>
+													</li>
+													<li>
+														<a href="/startkosmes-preview/yh_bsm100_001.html"><span>과제변경요청</span></a>
+													</li>
+												</ul>
+											</li>
+										</ul>
+										<ul class="depthIn" aria-expanded="false">
+											<li class="depthFirst">
+												<button type="button" name="w3c_fix_id_2_3" id="w3c_fix_id_2_3"><span>사업관리</span></button>
+												<h2 class="onPC">
+													<a href="/startkosmes-preview/yh_bsm204_001.html"><span>사업관리</span></a>
+												</h2>
+											</li>
+											<li>
+												<button type="button" name="w3c_fix_id_3_4" id="w3c_fix_id_3_4" class="subtoggle"><span>교육코칭</span></button>
+												<a href="/startkosmes-preview/yh_bsm204_001.html"><span>교육코칭</span></a>
+												<ul class="depthLast" aria-expanded="false">
+													<li>
+														<a href="/startkosmes-preview/yh_bsm204_001.html"><span>내 강의실</span></a>
+													</li>
+													<li>
+														<a href="/startkosmes-preview/yh_bsm201_001.html"><span>내부교육 신청</span></a>
+													</li>
+													<li>
+														<a href="/startkosmes-preview/yh_bsm205_001.html"><span>외부교육 신청</span></a>
+													</li>
+													<li>
+														<a href="/startkosmes-preview/yh_bsm203_001.html"><span>코칭 신청</span></a>
+													</li>
+													<li>
+														<a href="/startkosmes-preview/yh_bsm202_001.html"><span>학점 이수 현황</span></a>
+													</li>
+												</ul>
+											</li>
+											<li>
+												<button type="button" name="w3c_fix_id_3_5" id="w3c_fix_id_3_5" class="subtoggle"><span>사업비 정산</span></button>
+												<a href="/startkosmes-preview/yh_bsm101_001.html"><span>사업비 정산</span></a>
+												<ul class="depthLast" aria-expanded="false">
+													<li>
+														<a href="/startkosmes-preview/yh_bsm101_001.html"><span>사업비 집행계획 승인요청</span></a>
+													</li>
+													<li>
+														<a href="/startkosmes-preview/yh_bsm104_001.html"><span>구매/계약 승인요청</span></a>
+													</li>
+													<li>
+														<a href="/startkosmes-preview/yh_bsm103_001.html"><span>사업비 지급 요청</span></a>
+													</li>
+													<li>
+														<a href="/startkosmes-preview/yh_bsm105_001.html"><span>사업비 집행현황</span></a>
+													</li>
+													<li>
+														<a href="/startkosmes-preview/yh_bsm109_001.html"><span>사업비 반납요청</span></a>
+													</li>
+													<li>
+														<a href="/startkosmes-preview/yh_bsm700_001.html"><span>사후증빙제출</span></a>
+													</li>
+												</ul>
+											</li>
+											<li>
+												<button type="button" name="w3c_fix_id_3_6" id="w3c_fix_id_3_6" class="subtoggle"><span>기자재</span></button>
+												<a href="/startkosmes-preview/yh_bsm102_001.html"><span>기자재</span></a>
+												<ul class="depthLast" aria-expanded="false">
+													<li>
+														<a href="/startkosmes-preview/yh_bsm102_001.html"><span>기자재 등록</span></a>
+													</li>
+												</ul>
+											</li>
+											<li>
+												<button type="button" name="w3c_fix_id_3_7" id="w3c_fix_id_3_7" class="subtoggle"><span>보고서 제출</span></button>
+												<a href="/startkosmes-preview/yh_bsm500_001.html"><span>보고서 제출</span></a>
+												<ul class="depthLast" aria-expanded="false">
+													<li>
+														<a href="/startkosmes-preview/yh_bsm500_001.html"><span>월간창업보고서 제출</span></a>
+													</li>
+													<li>
+														<a href="/startkosmes-preview/yh_bsm501_001.html"><span>평가보고서 제출</span></a>
+													</li>
+												</ul>
+											</li>
+											<li>
+												<button type="button" name="w3c_fix_id_3_8" id="w3c_fix_id_3_8" class="subtoggle"><span>바우처 관리</span></button>
+												<a href="/startkosmes-preview/yh_vch010_001.html"><span>바우처 관리</span></a>
+												<ul class="depthLast" aria-expanded="false">
+													<li>
+														<a href="/startkosmes-preview/yh_vch010_001.html"><span>바우처 (사전)승인요청</span></a>
+													</li>
+													<li>
+														<a href="/startkosmes-preview/yh_vch020_001.html"><span>바우처 정산요청</span></a>
+													</li>
+												</ul>
+											</li>
+											<li>
+												<button type="button" name="w3c_fix_id_3_9" id="w3c_fix_id_3_9" class="subtoggle"><span>공통</span></button>
+												<a href="/startkosmes-preview/yh_bsm206_001.html"><span>공통</span></a>
+												<ul class="depthLast" aria-expanded="false">
+													<li>
+														<a href="/startkosmes-preview/yh_bsm206_001.html"><span>설문응답</span></a>
+													</li>
+													<li>
+														<a href="/startkosmes-preview/yh_bsm110_001.html"><span>월간 일정</span></a>
+													</li>
+													<li>
+														<a href="/startkosmes-preview/yh_bsm107_001.html"><span>출퇴근 현황</span></a>
+													</li>
+													<li>
+														<a href="/startkosmes-preview/yh_bsm108_001.html"><span>출장신청</span></a>
+													</li>
+													<li>
+														<a href="/startkosmes-preview/yh_bsm300_001.html"><span>시설(장비) 이용 신청</span></a>
+													</li>
+													<li>
+														<a href="/startkosmes-preview/yh_bsm502_001.html"><span>기숙사 이용 신청</span></a>
+													</li>
+													<li>
+														<a href="/startkosmes-preview/yh_bsm503_001.html"><span>기숙사 비용 결제</span></a>
+													</li>
+												</ul>
+											</li>
+											<li>
+												<button type="button" name="w3c_fix_id_3_10" id="w3c_fix_id_3_10" class="subtoggle"><span>사후관리</span></button>
+												<a href="/startkosmes-preview/yh_bsm600_001.html"><span>사후관리</span></a>
+												<ul class="depthLast" aria-expanded="false">
+													<li>
+														<a href="/startkosmes-preview/yh_bsm600_001.html"><span>사후관리 조사</span></a>
+													</li>
+													<li>
+														<a href="/startkosmes-preview/yh_bsm600_019.html"><span>사후관리 결과확인</span></a>
+													</li>
+												</ul>
+											</li>
+										</ul>
+										<ul class="depthIn" aria-expanded="false">
+											<li class="depthFirst">
+												<button type="button" name="w3c_fix_id_2_4" id="w3c_fix_id_2_4"><span>위탁기관</span></button>
+												<h2 class="onPC">
+													<a href="/startkosmes-preview/yh_bsm400_024.html"><span>위탁기관</span></a>
+												</h2>
+											</li>
+											<li>
+												<a href="/startkosmes-preview/yh_bsm400_024.html"><span>위탁기관 등록 안내</span></a>
+											</li>
+											<li>
+												<a href="/startkosmes-preview/yh_bsm400_001.html"><span>위탁기관 검색</span></a>
+											</li>
+											<li>
+												<button type="button" name="w3c_fix_id_3_11" id="w3c_fix_id_3_11" class="subtoggle"><span>위탁기관 등록</span></button>
+												<a href="/startkosmes-preview/yh_bsm400_011.html"><span>위탁기관 등록</span></a>
+												<ul class="depthLast" aria-expanded="false">
+													<li>
+														<a href="/startkosmes-preview/yh_bsm400_011.html"><span>위탁기관 등록 신청</span></a>
+													</li>
+													<li>
+														<a href="/startkosmes-preview/yh_bsm400_026.html"><span>위탁기관 등록 여부 확인</span></a>
+													</li>
+												</ul>
+											</li>
+											<li>
+												<a href="/startkosmes-preview/yh_bsm400_016.html"><span>위탁기관 등록요청(입교자용)</span></a>
+											</li>
+											<li>
+												<a href="/startkosmes-preview/yh_bsm400_016_agency.html"><span>위탁기관 관리</span></a>
+											</li>
+											<li>
+												<a href="/startkosmes-preview/yh_bsm400_006.html"><span>견적서 요청</span></a>
+											</li>
+											<li>
+												<a href="/startkosmes-preview/yh_bsm400_008.html"><span>견적서 제출</span></a>
+											</li>
+										</ul>
+										<ul class="depthIn" aria-expanded="false">
+											<li class="depthFirst">
+												<button type="button" name="w3c_fix_id_2_5" id="w3c_fix_id_2_5"><span>성실경영평가</span></button>
+												<h2 class="onPC">
+													<a href="/startkosmes-preview/yh_sme001_001.html"><span>성실경영평가</span></a>
+												</h2>
+											</li>
+											<li>
+												<a href="/startkosmes-preview/yh_sme001_001.html"><span>신청하기</span></a>
+											</li>
+											<li>
+												<a href="/startkosmes-preview/yh_sme010_001.html"><span>결과확인</span></a>
+											</li>
+										</ul>
+										<ul class="depthIn" aria-expanded="false">
+											<li class="depthFirst">
+												<button type="button" name="w3c_fix_id_2_6" id="w3c_fix_id_2_6"><span>재도전진단</span></button>
+												<h2 class="onPC">
+													<a href="/startkosmes-preview/yh_rcd010_001.html"><span>재도전진단</span></a>
+												</h2>
+											</li>
+											<li>
+												<a href="/startkosmes-preview/yh_rcd010_001.html"><span>재도전 진단</span></a>
+											</li>
+											<li>
+												<a href="/startkosmes-preview/yh_rcd020_001.html"><span>진단결과 조회</span></a>
+											</li>
+											<li>
+												<a href="/startkosmes-preview/yh_rcd030_001.html"><span>재도전 진단 관리</span></a>
+											</li>
+										</ul>
+										<ul class="depthIn" aria-expanded="false">
+											<li class="depthFirst">
+												<button type="button" name="w3c_fix_id_2_7" id="w3c_fix_id_2_7"><span>디자인팩토리</span></button>
+												<h2 class="onPC">
+													<a href="/startkosmes-preview/yh_dfi060_001.html"><span>디자인팩토리</span></a>
+												</h2>
+											</li>
+											<li>
+												<button type="button" name="w3c_fix_id_3_12" id="w3c_fix_id_3_12" class="subtoggle"><span>디자인팩토리</span></button>
+												<a href="/startkosmes-preview/yh_dfi060_001.html"><span>디자인팩토리</span></a>
+												<ul class="depthLast" aria-expanded="false">
+													<li>
+														<a href="/startkosmes-preview/yh_dfi060_001.html"><span>디자인팩토리 소개</span></a>
+													</li>
+													<li>
+														<a href="/startkosmes-preview/yh_dfi010_001.html"><span>디자인랩</span></a>
+													</li>
+													<li>
+														<a href="/startkosmes-preview/yh_dfi020_001.html"><span>MVP스테이션</span></a>
+													</li>
+													<li>
+														<a href="/startkosmes-preview/yh_dfi030_001.html"><span>스타트업스튜디오</span></a>
+													</li>
+													<li>
+														<a href="/startkosmes-preview/yh_dfi040_001.html"><span>디자인톡</span></a>
+													</li>
+													<li>
+														<a href="/startkosmes-preview/yh_dfi050_001.html"><span>3D프린팅룸</span></a>
+													</li>
+												</ul>
+											</li>
+											<li>
+												<button type="button" name="w3c_fix_id_3_13" id="w3c_fix_id_3_13" class="subtoggle"><span>제품개발지원</span></button>
+												<a href="/startkosmes-preview/yh_dfi001_001.html"><span>제품개발지원</span></a>
+												<ul class="depthLast" aria-expanded="false">
+													<li>
+														<a href="/startkosmes-preview/yh_dfi001_001.html"><span>제품개발지원</span></a>
+													</li>
+													<li>
+														<a href="/startkosmes-preview/yh_dfi002_001.html"><span>견적서 수수료 관리</span></a>
+													</li>
+													<li>
+														<a href="/startkosmes-preview/yh_dfi002_002.html"><span>견적서 단가 관리</span></a>
+													</li>
+													<li>
+														<a href="/startkosmes-preview/yh_dfi003_001.html"><span>목표관리</span></a>
+													</li>
+												</ul>
+											</li>
+										</ul>
+										<ul class="depthIn" aria-expanded="false">
+											<li class="depthFirst">
+												<button type="button" name="w3c_fix_id_2_8" id="w3c_fix_id_2_8"><span>알림마당</span></button>
+												<h2 class="onPC">
+													<a href="/startkosmes-preview/yh_bsm080_001.html"><span>알림마당</span></a>
+												</h2>
+											</li>
+											<li>
+												<a href="/startkosmes-preview/yh_bsm080_001.html"><span>공지사항</span></a>
+											</li>
+											<li>
+												<a href="/startkosmes-preview/yh_cus010_001.html"><span>자주하는 질문</span></a>
+											</li>
+											<li>
+												<a href="/startkosmes-preview/yh_cus500_001.html"><span>온라인 매뉴얼</span></a>
+											</li>
+											<li>
+												<a href="/startkosmes-preview/yh_bsm081_001.html"><span>자료실</span></a>
+											</li>
+											<li>
+												<a href="/startkosmes-preview/yh_cus200_001.html"><span>청렴신고센터</span></a>
+											</li>
+											<li>
+												<a href="/startkosmes-preview/yh_not002_046.html"
+													><span>Post-Care(후속<br />연계지원)</span></a
+												>
+											</li>
+											<li>
+												<a href="/startkosmes-preview/yh_stu010_003.html"><span>타기관지원사업</span></a>
+											</li>
+											<li>
+												<a href="/startkosmes-preview/yh_not020_001.html"><span>행사.보도</span></a>
+											</li>
+											<li>
+												<a href="/startkosmes-preview/yh_ysi080_001.html"><span>문의처</span></a>
+											</li>
+											<li>
+												<a href="/startkosmes-preview/yh_cus100_001.html"><span>증명서 진위확인</span></a>
+											</li>
+											<li>
+												<a href="/startkosmes-preview/yh_cus300_001.html"><span>사전코칭센터</span></a>
+											</li>
+										</ul>
+										<!-- //2026.11.03 수정 - 메뉴 -->
+									</ul>
+								</div>
+							</div>
+
+							<!-- //realgnbWrap -->
+						</div>
+					</div>
+
+					<div class="onHeaderR">
+						<!-- 
+					<spsn class="loginTimer" id = "counter"></spsn>
+					<button class="onLoginBtn" onclick="goLogOut();" name="w3c_fix_id_8" id="w3c_fix_id_8" >
+						<span>로그아웃</span>
+					</button>
+					 -->
+
+						<div class="qrBtn onMobile">
+							<a href="/startkosmes-preview/yh_mhp001_001.html" class="btn skyblue line"><span>QR코드 생성</span></a>
+						</div>
+
+						<button class="onSignup" onclick="goMyPage();">
+							<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28" fill="none">
+								<path
+									d="M20.0217 10.5455C20.0217 13.8714 17.3257 16.5676 14 16.5676C10.6743 16.5676 7.97826 13.8714 7.97826 10.5455C7.97826 7.21954 10.6743 4.52335 14 4.52335C17.3257 4.52335 20.0217 7.21954 20.0217 10.5455Z"
+									stroke="black"
+									stroke-width="2"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+								/>
+								<path
+									d="M4.5 23.4766C4.69428 21.6051 5.76908 19.8585 7.5132 18.5801C9.25731 17.3017 11.5446 16.5839 13.9257 16.5678C16.3067 16.5518 18.6093 17.2385 20.3809 18.4932C22.1525 19.7478 23.2651 21.4796 23.5 23.3483"
+									stroke="black"
+									stroke-width="2"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+								/>
+							</svg>
+						</button>
+						<button class="onMenu mobileGnbHandle"></button>
+					</div>
+
+					<div class="memberInfoBox">
+						<div class="memberInfoIn">
+							<!--  기수  toggle -->
+
+							<div class="personal">
+								<span>테스트</span>
+
+								<div class="numSelect">
+									<span>13기</span>
+								</div>
+							</div>
+
+							<!--  권한  toggle -->
+
+							<div class="position select">
+								<button type="button" class="">입교자</button>
+								<ul class="selectList">
+									<li>
+										<button type="button" onclick="actionAcssAuthDvCdLogin('02');" name="w3c_fix_id_6_1" id="w3c_fix_id_6_1">입교자</button>
+									</li>
+
+									<li>
+										<button type="button" onclick="actionAcssAuthDvCdLogin('06');" name="w3c_fix_id_6_2" id="w3c_fix_id_6_2">내부직원</button>
+									</li>
+								</ul>
+							</div>
+
+							<!-- 주요메뉴  toggle -->
+							<div class="position select last">
+								<button type="button" class="">사업관리</button>
+								<ul class="selectList">
+									<li>
+										<button type="button" onclick="location.href='/startkosmes-preview/yh_bsm103_001.html';">사업관리</button>
+									</li>
+
+									<li>
+										<button type="button" onclick="location.href='/startkosmes-preview/yh_bsm080_001.html';">알림마당</button>
+									</li>
+								</ul>
+							</div>
+						</div>
+					</div>
+
+					<!-- //gnbArea -->
+				</div>
+
+				<div class="onMobileGnb">
+					<div class="moGnbTop">
+						<div class="moGnbIcons">
+							<a href="/startkosmes-preview/yh_mai001_001.html" title="메인페이지로 이동" class="btn_home"></a>
+							<button type="button" name="w3c_fix_id_9" id="w3c_fix_id_9" class="mobileGnbClose onMobile allMenuClose"><span class="findent">모바일 메뉴 닫기</span></button>
+						</div>
+						<div class="moGnbLogin">
+							<!-- 로그인 후 -->
+							<div class="moLoginBox on">
+								<p class="login">테스트</p>
+								<button type="button" class="signup" onclick="">통합회원 전환</button>
+								<button type="button" class="signup" onclick="goLogOut();">로그아웃</button>
+								<span class="loginTimer" id="counterMo" style="filter:brightness(0) invert(1);"></span>
+							</div>
+							<div class="moMemberInfoBox">
+								<div class="memberInfoIn">
+									<!--  권한  toggle -->
+
+									<div class="position select first">
+										<button type="button" class="">입교자</button>
+										<ul class="selectList">
+											<li>
+												<button type="button" onclick="actionAcssAuthDvCdLogin('02');" name="w3c_fix_id_6_1" id="w3c_fix_id_6_1">입교자</button>
+											</li>
+
+											<li>
+												<button type="button" onclick="actionAcssAuthDvCdLogin('06');" name="w3c_fix_id_6_2" id="w3c_fix_id_6_2">내부직원</button>
+											</li>
+										</ul>
+									</div>
+
+									<!--  기수  toggle -->
+
+									<div class="position middle">
+										<span>13기</span>
+									</div>
+
+									<!-- 주요메뉴  toggle -->
+									<div class="position select last">
+										<button type="button" class="">사업관리</button>
+										<ul class="selectList">
+											<li>
+												<button type="button" onclick="location.href='/startkosmes-preview/yh_bsm103_001.html';">사업관리</button>
+											</li>
+
+											<li>
+												<button type="button" onclick="location.href='/startkosmes-preview/yh_bsm080_001.html';">알림마당</button>
+											</li>
+										</ul>
+									</div>
+								</div>
+							</div>
+						</div>
+						<ul class="moGnbBtns">
+							<li>
+								<a href="/startkosmes-preview/yh_mhp001_001.html">
+									<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="29" height="29" viewBox="0 0 29 29" fill="none">
+										<rect x="6.08167" width="23.4979" height="23.4979" transform="rotate(15 6.08167 0)" fill="url(#pattern0_14696_2)"></rect>
+										<defs>
+											<pattern id="pattern0_14696_2" patternContentUnits="objectBoundingBox" width="1" height="1">
+												<use xlink:href="#image0_14696_2" transform="scale(0.0108696)"></use>
+											</pattern>
+											<image
+												id="image0_14696_2"
+												width="92"
+												height="92"
+												xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFwAAABcCAYAAADj79JYAAAACXBIWXMAABYlAAAWJQFJUiTwAAASF0lEQVR4nO2df5QW1XnHPwLLglJANEqCwY0ioSKwICpalaUxakoSbaun1tOTYxsxTZrkmJ4msaZJ+sOTmJymTXOSpj/zo401TZN0bUVBQtwKERBUimJAhIUKhYIxIEJ2Efj2j+877Oy89847885rDJrvOXN2d+bOM3eeufe5z8+7J0ji5whiDDAdmAOMBj7eCqIn/Jzhx9AOTAYuBuZiRr8BGAFsBS4E9lR9yLCqBI5jtAOnAxcB82o/z8UMzmICMBXoqfrQ1xrDTwPeDFyFR/JM4OQC97UBl9AChr/aRUoihzuBa4EO4Kwmaf0AuLRqh15tI7wdOBOLh6sZLIerYnKN9rYqRF4NDJ8IzAC6akdMDlfFWCyCXnMMH4o1hvmUk8NF8WLt56jM+TbgrUB3FeLHI8OHAZ/GqlsrsB/YCCytHY8BnwJuCbSdDZwIHGz2Yccjw/uxtlCF4WuAR4BltZ87gZ+kri8lzPA34YX3qWYffDwyHOC/Srb/X+DB2n3LgO2YwUci7R+KnH8d8Eu8Bhm+CXgGmBS5vh8z+AngHuBpLJtjDM7iOWA5YTXwAuDvy3Q2jZ8WwxOzuQsYD/wpFg0x/AK2/qYBrwfen7m+HVhPmOH/Dbwd2A0carK/R4B1hBk+lypyXNLLcbRLmijpekn/KGm9pJ/IOCjp3MA9b5R0m6QHJO2W1F9rv1PS+ED72xTGjyL0yx5XR+i/KGl2s3RbyeSJki6T9DlJSyU9H+mwJN1Q4gVfql3Ltp8pf7wQfrVgn8dKuknS7weunSZpb4T++wrSbynDx8gM/rDM4B2RzoVwd4DeaEn7Iu3vCLR/naRNkfZfi/R5rKQuSX8pqTfVfpOkEzNth0paFqH/QIR+SxneLmmapFsk3SVpswbERFmskxmcpj9M0r9F2j8e6dPdJeiPUJyB/ZIuDdD/aKR9r/zBSzN8SI54b8dm8/XAXwMPY531b4EbsROoWRN6EnB25txhvFCF0EF4gbynBP0+YFWk/XDsDcyiJ9J+AtZWSiPL8NOAy4A7gPuAtcC3gPcCs2idj2IkdpFmEWPgKGzlZbGOwQZLmn5X4Py9OX16W+Dc48C+wPk2KjB8OvCBWmdWYKX/Y8AvU91HsZ+4+jcncO4ZrPJlMQx7/7LYjHXtEEKW6AZgV6T9FDyj0zgMLIy0f2vkfC6GYB33C9gZ1KyvOI01WAT9Jp7WfxdpNxU4I3OuD3gg0v4i6h1K/XgUFqWfGDQJjtaeuQ0z9nCm/VFsmYYwGXsmy0HSgsjCUBQ7JH2jRuccSaMyC0VM3ZOkeYGF5V2Rtj+W1BloH6N/MEL/DyU9K6lb0s2S5gTapI/xEfqHJF3b4N6glnKubGgUxQuS7pENjymyejg05yFnSNoeoXVboH1HzrNvbQH9dtVrMHlHm6RtEfpfKkHnmJayDdiRMwn2YzHxGeBKrDFcD9yJZeI+8n0Ue7AZHsLVWBtKYxewMtI+tHDuwbK/KP1+4IVI+xDy5Pgl2MwvjCHAAazyhbADOB+4HLgNWAI8TzkfRT92JIUwjXo5eyjQH+EXnxahvyhCfxL28DWDU/G730JcI5mAB2BhJGrhEuClCMEhhFWvMngoQmMccE7mXLJQHcHMX4y1pnk4lBZCTL+eAJxXsI8n4kX+d4B/woNkDfA3hGcWDLhriyMlN2Ny/CMF5dNYeRG5SbYas3I2ZoZ/OUDrVNnyG1Pw2Xn0Px+5p032/1wl6QuSVsqOqbL4VsE+IumYe3Yr9hmHpt8MPMqPBq51YX23iwFDYxee4ml9dzseLSFrcRaWs2l9Pau+NUKeu/biGv2jOG1iEvAreGSeh429KphBGXdtivu3R77gXnllz36t+3K+eleg/YcibWPu2rJHHv07JH1H0pacPjeDPklPSppatJ/pAMRaLMfbMt9kTO0rPpI5/wBhcxjgGur9ED1Yjo/MnB+Jo/BNh60K0P9YRdoJ+hnQinpqxxNYkSiENMNXY62kI9BuHvUMX4MXteGB9rOx36UvdS4xwy8MtL8K+FqRDudgM2ZESJOpgj2YL4ux62M9cTW0MTJDfmFk6ixT/UJ4ouIL1X55IcvS/3qk/SY16e4sSL8M+uQI1VflQMkkSSNb0DekevdsTMGfhlW4NA5SP+r78AK2NEKnO3J+AvXqYTO4v4l7+nGfF2Ov6OV4hv428E08mouoxVlRHEQ2iLwaMzJrPY3B2kTWwFiMA7bLsIhZhGVxzJLbiOVd9uONxC8aM8CKYl2EfhbbMSNX4Y9USg7XMAJ7GDvxmrUSW+P5yAz5kyRtjEy1L0k6IdP+ZJXzS7RL6onQ71ZYGypzxOjvk6NGd0q6piYmytIeIdsr18q2w+OyQy3BqiJ0siP8AE6WmRz4NtNxXl/ahfnjkqMiL2tqKrYDQv7wMvTXYl97skh3M7DQlbWYO2pHYmtMwWkeIbwJu2vzta3AV7gxMgKlcLpCkeNESWdLeo+k7+XQD0Xnyx5nS7pQ0rgKNN4u6d/l2GXRuO0hmXelRjh4hOwhbHW+k3hAIY02nMDzizgR/tLaCDipwX0XE3dEFcXm2lEFo/G75sV8s2jD1uu/5DUKMfwpbOqHGN4JnIC9d9mHJWbzNVjXvojGDM5iLvVmfisxAouE/cCPctotxEZg1rXbCFfQwMyPpbqtJuySnA/cig2eU3FFwOza+fPwKK6CxF1bdYSmMR7L3kQOd+DMgztz7tmHU+ZCRloeTqNBdm2M4QuBBdTrlhOBP6oRnUkxMVEU/XhkTKAaw8fi/s3BFmwnZno642AOjWfSg8QZvhEXZ4WenZtdGyuq6sBGTbPO+6LYgzNhlwHfB7ZQ3mwegfs7BYuzztrveSkdz2B3RZ5GdCnWqIZi7+VjWGd/BEfJvkk42XMhtk2CiI3wrcTdtVXwAmbqWmw0rcF+imYCHKcD78Nhvyl4dBXFJCwC8xj+BPBZ7KTbgt3N6UjXMsIMn0qeHM9RYT5cUB3KQ5+kZyR9V9Lvyupaq/wSE+Toe7P4k4rPvypC95DC7umoWphgNWF3bSMkZnMPTbgvS2AH8CT1MdGiOJt4YKUIevDiOiZzvg0rEj2hmxoxPOauTaMV7stEXevEiT1FS/MWEc7ICqEfF7cuxT6bDeW6WIeXcFRqfuDatcCfh27KY/gBvNp2ZM73M9hsblYOd2DZmxSxdmCmLwD+oSCNtbX+FNWXF2B53Aokwe4Qwyfj9a9+M4QGcmqBLIeflbRIrZPDl8hOspDZ/A3lJxalj3Gy71qSDkj6oaTFtT6HUNZ10KZ6h136mJKivVdO436PpNNj9zWq8bkH+CHQS36yUFk8j83nkOo2D+cQhrJWQ3S+glMqluP14xAWh6E8yWto7DoYg426K7BO/QmstYXwDPah9+CZ8xL1VvhgVByp6SPtvryuQPsHI6NQki6o2JfvZujtl3S/nMIRGnnDJL1Ddrs+ocHpEh9vIY8qV7F1EHZfbgS+3eDe+wnncINH4uoK/fpPLEMfxevMBmy8ZLNjExzGlXWdgWvT8VoXu7cUyjJ8LGbqHMzkTurNZvB0ngj8Tw6ttdQHoQ/W7jmCLbyidZVZ/DNwN4OD2I2wkDDDr8SGTBLFquRcK8rwN2KrawqNzeaE7nzgyzltHsPMHY5HYGI2J1ZdFRyuHZNwUGAdcTmcYHntnixPRgM3YIZfjWOv5dLb0igoe85X+TSwfy1Ad6oc1BjeIhk5TtJcSZ+Q9H1ZuzqqYmV+4+Wa0BDS2tRLChdghfpyYfbdio7wbVhTKZoYCQ4KN0IsjbkoRmKX7iw89adjyzOrl78TV2XkYRdee0IhtPSMHobroLKpeCPxjJqJDZ834yDMldhWOXZzETyHLcCiDN+AZfQb8MYCzSBh5m4Gi4MxOOPrSvxyZ+Fpn4eZtfsaqZrdFNulYi7eQiTBKFwjNTPQl5mkGF5mur47R3zskQ2O22WjppnY50g5mn6DpK/IUfF9qi9yPav2vDI4XFAMXKpiMcw+Dc7sHaZ4Dei96WeU0VJ6sLl/EtYmHmNA7Qq5L4tgEh6h87AIOod6l/AsPGoSLWE7nkFlNvwain3UoYzcRPwkEf/naOwQa8OzL6F3GI/wmLv2mJlfhuHbcaLLZqxN7GJgu6KiGFfr6IW4LPG8WmfyfCFJkWtSrXYIO8nKMLwXx2KhPmAxA/gccBd+nx7gtyJ0tmD7oBtb4GnEqukG73lYYJpVOUbKK/W7ZOtvveJ+jjx8KEO3q0H7F+X6/z+Tq9ROlf0i75a0QoMTeCTpiynaN+fQPV/xd21XfDOE25N2LweDEzn8FxqQw1XRnXnOeMUry74tVza0Bfr3kcg9vak2nar/IAk+EKCZHENk51UIy5N2rdigJpkyyXai59B8UCCGpMg1CYk9j42ZbOVw0p/dhGuWHiacYj0eW88rsRzfTjhk10k8aHG01qcbA9eO7XlYJtElwTgsgz+IrcOVwH/gKrd5tJ7ZUJ9de4h4hu4U4kGTxLrNYjiDVd5HI/cnZn4M3ZHzY7F6WCqzCBy4vQ9Xpf0VNnVDhkZZ7MYOp08S3sF4JJ49aTxCOFA7FjM9hIOEja0hwFtSf99L2Fk1nPzA+hbCHzTZ87A0w1/EzK3K4AM4LeIzOL2tE/j12t+xnI5skWvs5cDaRwzdtZ8HsXr5deD3GFyWshy/6wGc0vxFbGxdQH6kv2ERbVkZnhTRdjZxXy+OKS7BqtVzhEfoIsLWXlLkmrxwUrEcGs3TqS95SfAQDhqsqdEKOcp2ATdjeb4z0s8QhNW/9wauTQA6mlk0lxDOysriSZzbsgR/pG0Ui+KsIlwclRS5pkfYauCm2u/7as9YgUfZ0Aj9LbjYtRG+U6BNCLE9D0cApzTD8KeBvYRl2RqckfQDHH7aR1hbyMMmHM4L1VxmQ2Tfw37vh7AY6MWzKQ/t2JDazMuTNJrUmM5g8BarjwL7mtW3l0f0zbtq+mhVfb47Qn+VyldJtMsFXlfLIbRVcu3mrS3o51DZDZsuCDtB0gzZ51MXbG/2QZ+MMGSvyvu2QwxsZRHtV+W9DLN4sIn3HirvBzNF0h/IGQY75D1YCtFo1vCJZWWNwQtqtrotjXOxkfEO7Ji6C7g906aHeJHrdMoV0T5LuMiqs+D9o3Aa8gW4ZPwi6jNnuxjsro2jia+MPIV6I6Pwo4H2J0v6rAZKOI6k2i+TI/7p9qPlrfBCCO15mHdcJ0dpQugKtB9We7/rJH1a0mp5U548ZN210aOK/Hog8vBlqk/kaXURbZnKubwNKP840P5GNWZwFkckzS/Sn2ZM+wTdkfPTgFMy52IWHnjKdgXOx4pcJ1C/J2EeXsD6dAghff95vNlwGQyhWEixEsOfImwQJEW0WXTn0Aq9eFLkmkVsz8M8xHZm66LeSbWBxhH+LPooWJ5SheGriZu5lzPg8E+wjnjAYjb1W+Tl7UkY2vMwjeF4obwCL2a/ltO2K/P3Lopl1vZiA+uDmNmFsniruGfzimgvo76IdgP2fSR7/W3FuYtr8ejPfowk5BUrok27a8Ej/0xsHF2CPZdFREMXg2dfsmVqloF7sbcx2Wl/HcUs58EosfiEjrw9D0OB5PfLBkdHQfpl9jyc13BpC6M38Nw5chDiUXl77ivkoEZVflVmeN6eh7/Rgg7m7UmYLRk5Q81Hl87M0BohW4pVa/9bqqWAnUVbI9fmUi/HyyDJLdyZQz/trt1N+V2FEjk8NnO+Dzu5Wu5rqRpiO0CxItoiGIrl8BkUk8PZItpD2LGVt6DuxXJ4BS6ReRr4v4L9awla8c/vrsVbXofctVOwxyyGUTgdbBY29WcTLjiN4W0M9h5ezuB/OdOHR/0qvNitwgx+uUrLG6IVQeS1xN211+Cs2wTDsZ6e5JMnfomyhkaafprhj+OS7fWY8SvwKH7FGJxFKxi+lXgR7SxsdU7CI/gSPIqbZXCIfjor60UsUsrkhf9U0ar/43Mf4Zzp+Xiav75Fz4EBObwWV1mkR6/4GWY2tI7hDxN2146i3oIsiz6sTazA4uMVl8NV0CqGr6dYEW1R9OLFbjH2jf9MyeEqaBXD9xAuoi2KnTg5chGOxDdnNh8HaOX/YuvGEZEiSNS1HuyGfZr8AqxXDVrJ8LWE9zwEM3gnlsPdHOdyuApa+V+/T8LaQ+I9fNXK4Spo5Qg/gBNsTuEVMpuPB/w/SG4V2L0N9xQAAAAASUVORK5CYII="
+											></image>
+										</defs>
+									</svg>
+									QR코드 생성
+								</a>
+							</li>
+							<li>
+								<a href="/startkosmes-preview/yh_myp010_001.html"> <img src="/startkosmes-preview/images/common/icon_moMypage.svg" alt="image" />마이페이지 </a>
+							</li>
+						</ul>
+					</div>
+					<div class="moGnbBtm">
+						<div class="moGnbBtmL">
+							<ul class="moOneDepth">
+								<li class=""><button type="button" class="level1Btn " data-menuid="TMP_GNB1">사업소개</button></li>
+
+								<li class=""><button type="button" class="level1Btn " data-menuid="TMP_GNB2">사업신청</button></li>
+
+								<li class=""><button type="button" class="level1Btn " data-menuid="YHMN000019">사업관리</button></li>
+
+								<li class=""><button type="button" class="level1Btn " data-menuid="YHMN000173">위탁기관</button></li>
+
+								<li class=""><button type="button" class="level1Btn " data-menuid="TMP_GNB5">성실경영평가</button></li>
+
+								<li class=""><button type="button" class="level1Btn " data-menuid="TMP_GNB6">재도전진단</button></li>
+
+								<li class=""><button type="button" class="level1Btn " data-menuid="YHMN000017">디자인팩토리</button></li>
+
+								<li class=""><button type="button" class="level1Btn " data-menuid="YHMN000129">알림마당</button></li>
+							</ul>
+						</div>
+						<div class="moGnbBtmR">
+							<div class="level2Content" data-menuid="TMP_GNB1" style="">
+								<ul class="moTwoDepth">
+									<li class="">
+										<a href="/startkosmes-preview/yh_int010_001.html" class="moTwoTitle">
+											<span>도전성공학교란?</span>
+										</a>
+
+										<ul class="moThreeDepth"></ul>
+									</li>
+
+									<li class="">
+										<a href="/startkosmes-preview/yh_int020_001.html" class="moTwoTitle">
+											<span>도전성공패키지란?</span>
+										</a>
+
+										<ul class="moThreeDepth"></ul>
+									</li>
+
+									<li class="">
+										<a href="/startkosmes-preview/yh_int030_001.html" class="moTwoTitle">
+											<span>도전응원프로젝트란?</span>
+										</a>
+
+										<ul class="moThreeDepth"></ul>
+									</li>
+								</ul>
+							</div>
+
+							<div class="level2Content" data-menuid="TMP_GNB2" style="">
+								<ul class="moTwoDepth">
+									<li class="">
+										<!-- three depth 있으면 해당 아이콘 추가 -->
+										<a href="javascript:void(0)" class="moTwoTitle">
+											<span>수요기업 신청</span>
+											<svg xmlns="http://www.w3.org/2000/svg" width="12" height="7" viewBox="0 0 12 7" fill="none">
+												<path d="M11.0859 1L6.31665 5.76929L1.54736 1" stroke="#888888" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+											</svg>
+										</a>
+
+										<ul class="moThreeDepth">
+											<li><a href="/startkosmes-preview/yh_app010_001.html">도전성공학교 신청하기</a></li>
+
+											<li><a href="/startkosmes-preview/yh_app010_002.html">도전성공학교 신청조회</a></li>
+
+											<li><a href="/startkosmes-preview/yh_app020_001.html">도전성공패키지 신청하기</a></li>
+
+											<li><a href="/startkosmes-preview/yh_app020_002.html">도전성공패키지 신청조회</a></li>
+
+											<li><a href="/startkosmes-preview/yh_app030_001.html">도전응원프로젝트 신청하기</a></li>
+
+											<li><a href="/startkosmes-preview/yh_app030_002.html">도전응원프로젝트 신청조회</a></li>
+										</ul>
+									</li>
+
+									<li class="">
+										<!-- three depth 있으면 해당 아이콘 추가 -->
+										<a href="javascript:void(0)" class="moTwoTitle">
+											<span>협약관리</span>
+											<svg xmlns="http://www.w3.org/2000/svg" width="12" height="7" viewBox="0 0 12 7" fill="none">
+												<path d="M11.0859 1L6.31665 5.76929L1.54736 1" stroke="#888888" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+											</svg>
+										</a>
+
+										<ul class="moThreeDepth">
+											<li><a href="/startkosmes-preview/yh_apm100_001.html">협약신청</a></li>
+
+											<li><a href="/startkosmes-preview/yh_bsm100_001.html">과제변경요청</a></li>
+										</ul>
+									</li>
+								</ul>
+							</div>
+
+							<div class="level2Content" data-menuid="YHMN000019" style="">
+								<ul class="moTwoDepth">
+									<li class="">
+										<!-- three depth 있으면 해당 아이콘 추가 -->
+										<a href="javascript:void(0)" class="moTwoTitle">
+											<span>교육코칭</span>
+											<svg xmlns="http://www.w3.org/2000/svg" width="12" height="7" viewBox="0 0 12 7" fill="none">
+												<path d="M11.0859 1L6.31665 5.76929L1.54736 1" stroke="#888888" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+											</svg>
+										</a>
+
+										<ul class="moThreeDepth">
+											<li><a href="/startkosmes-preview/yh_bsm204_001.html">내 강의실</a></li>
+
+											<li><a href="/startkosmes-preview/yh_bsm201_001.html">내부교육 신청</a></li>
+
+											<li><a href="/startkosmes-preview/yh_bsm205_001.html">외부교육 신청</a></li>
+
+											<li><a href="/startkosmes-preview/yh_bsm203_001.html">코칭 신청</a></li>
+
+											<li><a href="/startkosmes-preview/yh_bsm202_001.html">학점 이수 현황</a></li>
+										</ul>
+									</li>
+
+									<li class="">
+										<!-- three depth 있으면 해당 아이콘 추가 -->
+										<a href="javascript:void(0)" class="moTwoTitle">
+											<span>사업비 정산</span>
+											<svg xmlns="http://www.w3.org/2000/svg" width="12" height="7" viewBox="0 0 12 7" fill="none">
+												<path d="M11.0859 1L6.31665 5.76929L1.54736 1" stroke="#888888" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+											</svg>
+										</a>
+
+										<ul class="moThreeDepth">
+											<li><a href="/startkosmes-preview/yh_bsm101_001.html">사업비 집행계획 승인요청</a></li>
+
+											<li><a href="/startkosmes-preview/yh_bsm104_001.html">구매/계약 승인요청</a></li>
+
+											<li><a href="/startkosmes-preview/yh_bsm103_001.html">사업비 지급 요청</a></li>
+
+											<li><a href="/startkosmes-preview/yh_bsm105_001.html">사업비 집행현황</a></li>
+
+											<li><a href="/startkosmes-preview/yh_bsm109_001.html">사업비 반납요청</a></li>
+
+											<li><a href="/startkosmes-preview/yh_bsm700_001.html">사후증빙제출</a></li>
+										</ul>
+									</li>
+
+									<li class="">
+										<!-- three depth 있으면 해당 아이콘 추가 -->
+										<a href="javascript:void(0)" class="moTwoTitle">
+											<span>기자재</span>
+											<svg xmlns="http://www.w3.org/2000/svg" width="12" height="7" viewBox="0 0 12 7" fill="none">
+												<path d="M11.0859 1L6.31665 5.76929L1.54736 1" stroke="#888888" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+											</svg>
+										</a>
+
+										<ul class="moThreeDepth">
+											<li><a href="/startkosmes-preview/yh_bsm102_001.html">기자재 등록</a></li>
+										</ul>
+									</li>
+
+									<li class="">
+										<!-- three depth 있으면 해당 아이콘 추가 -->
+										<a href="javascript:void(0)" class="moTwoTitle">
+											<span>보고서 제출</span>
+											<svg xmlns="http://www.w3.org/2000/svg" width="12" height="7" viewBox="0 0 12 7" fill="none">
+												<path d="M11.0859 1L6.31665 5.76929L1.54736 1" stroke="#888888" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+											</svg>
+										</a>
+
+										<ul class="moThreeDepth">
+											<li><a href="/startkosmes-preview/yh_bsm500_001.html">월간창업보고서 제출</a></li>
+
+											<li><a href="/startkosmes-preview/yh_bsm501_001.html">평가보고서 제출</a></li>
+										</ul>
+									</li>
+
+									<li class="">
+										<!-- three depth 있으면 해당 아이콘 추가 -->
+										<a href="javascript:void(0)" class="moTwoTitle">
+											<span>바우처 관리</span>
+											<svg xmlns="http://www.w3.org/2000/svg" width="12" height="7" viewBox="0 0 12 7" fill="none">
+												<path d="M11.0859 1L6.31665 5.76929L1.54736 1" stroke="#888888" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+											</svg>
+										</a>
+
+										<ul class="moThreeDepth">
+											<li><a href="/startkosmes-preview/yh_vch010_001.html">바우처 (사전)승인요청</a></li>
+
+											<li><a href="/startkosmes-preview/yh_vch020_001.html">바우처 정산요청</a></li>
+										</ul>
+									</li>
+
+									<li class="">
+										<!-- three depth 있으면 해당 아이콘 추가 -->
+										<a href="javascript:void(0)" class="moTwoTitle">
+											<span>공통</span>
+											<svg xmlns="http://www.w3.org/2000/svg" width="12" height="7" viewBox="0 0 12 7" fill="none">
+												<path d="M11.0859 1L6.31665 5.76929L1.54736 1" stroke="#888888" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+											</svg>
+										</a>
+
+										<ul class="moThreeDepth">
+											<li><a href="/startkosmes-preview/yh_bsm206_001.html">설문응답</a></li>
+
+											<li><a href="/startkosmes-preview/yh_bsm110_001.html">월간 일정</a></li>
+
+											<li><a href="/startkosmes-preview/yh_bsm107_001.html">출퇴근 현황</a></li>
+
+											<li><a href="/startkosmes-preview/yh_bsm108_001.html">출장신청</a></li>
+
+											<li><a href="/startkosmes-preview/yh_bsm300_001.html">시설(장비) 이용 신청</a></li>
+
+											<li><a href="/startkosmes-preview/yh_bsm502_001.html">기숙사 이용 신청</a></li>
+
+											<li><a href="/startkosmes-preview/yh_bsm503_001.html">기숙사 비용 결제</a></li>
+										</ul>
+									</li>
+
+									<li class="">
+										<!-- three depth 있으면 해당 아이콘 추가 -->
+										<a href="javascript:void(0)" class="moTwoTitle">
+											<span>사후관리</span>
+											<svg xmlns="http://www.w3.org/2000/svg" width="12" height="7" viewBox="0 0 12 7" fill="none">
+												<path d="M11.0859 1L6.31665 5.76929L1.54736 1" stroke="#888888" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+											</svg>
+										</a>
+
+										<ul class="moThreeDepth">
+											<li><a href="/startkosmes-preview/yh_bsm600_001.html">사후관리 조사</a></li>
+
+											<li><a href="/startkosmes-preview/yh_bsm600_019.html">사후관리 결과확인</a></li>
+										</ul>
+									</li>
+								</ul>
+							</div>
+
+							<div class="level2Content" data-menuid="YHMN000173" style="">
+								<ul class="moTwoDepth">
+									<li class="">
+										<a href="/startkosmes-preview/yh_bsm400_024.html" class="moTwoTitle">
+											<span>위탁기관 등록 안내</span>
+										</a>
+
+										<ul class="moThreeDepth"></ul>
+									</li>
+
+									<li class="">
+										<a href="/startkosmes-preview/yh_bsm400_001.html" class="moTwoTitle">
+											<span>위탁기관 검색</span>
+										</a>
+
+										<ul class="moThreeDepth"></ul>
+									</li>
+
+									<li class="">
+										<!-- three depth 있으면 해당 아이콘 추가 -->
+										<a href="javascript:void(0)" class="moTwoTitle">
+											<span>위탁기관 등록</span>
+											<svg xmlns="http://www.w3.org/2000/svg" width="12" height="7" viewBox="0 0 12 7" fill="none">
+												<path d="M11.0859 1L6.31665 5.76929L1.54736 1" stroke="#888888" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+											</svg>
+										</a>
+
+										<ul class="moThreeDepth">
+											<li><a href="/startkosmes-preview/yh_bsm400_011.html">위탁기관 등록 신청</a></li>
+
+											<li><a href="/startkosmes-preview/yh_bsm400_026.html">위탁기관 등록 여부 확인</a></li>
+										</ul>
+									</li>
+
+									<li class="">
+										<a href="/startkosmes-preview/yh_bsm400_016.html" class="moTwoTitle">
+											<span>위탁기관 등록요청(입교자용)</span>
+										</a>
+
+										<ul class="moThreeDepth"></ul>
+									</li>
+
+									<li class="">
+										<a href="/startkosmes-preview/yh_bsm400_016_agency.html" class="moTwoTitle">
+											<span>위탁기관 관리</span>
+										</a>
+
+										<ul class="moThreeDepth"></ul>
+									</li>
+
+									<li class="">
+										<a href="/startkosmes-preview/yh_bsm400_006.html" class="moTwoTitle">
+											<span>견적서 요청</span>
+										</a>
+
+										<ul class="moThreeDepth"></ul>
+									</li>
+
+									<li class="">
+										<a href="/startkosmes-preview/yh_bsm400_008.html" class="moTwoTitle">
+											<span>견적서 제출</span>
+										</a>
+
+										<ul class="moThreeDepth"></ul>
+									</li>
+								</ul>
+							</div>
+
+							<div class="level2Content" data-menuid="TMP_GNB5" style="">
+								<ul class="moTwoDepth">
+									<li class="">
+										<a href="/startkosmes-preview/yh_sme001_001.html" class="moTwoTitle">
+											<span>신청하기</span>
+										</a>
+
+										<ul class="moThreeDepth"></ul>
+									</li>
+
+									<li class="">
+										<a href="/startkosmes-preview/yh_sme010_001.html" class="moTwoTitle">
+											<span>결과확인</span>
+										</a>
+
+										<ul class="moThreeDepth"></ul>
+									</li>
+								</ul>
+							</div>
+
+							<div class="level2Content" data-menuid="TMP_GNB6" style="">
+								<ul class="moTwoDepth">
+									<li class="">
+										<a href="/startkosmes-preview/yh_rcd010_001.html" class="moTwoTitle">
+											<span>재도전 진단</span>
+										</a>
+
+										<ul class="moThreeDepth"></ul>
+									</li>
+
+									<li class="">
+										<a href="/startkosmes-preview/yh_rcd020_001.html" class="moTwoTitle">
+											<span>진단결과 조회</span>
+										</a>
+
+										<ul class="moThreeDepth"></ul>
+									</li>
+
+									<li class="">
+										<a href="/startkosmes-preview/yh_rcd030_001.html" class="moTwoTitle">
+											<span>재도전 진단 관리</span>
+										</a>
+
+										<ul class="moThreeDepth"></ul>
+									</li>
+								</ul>
+							</div>
+
+							<div class="level2Content" data-menuid="YHMN000017" style="">
+								<ul class="moTwoDepth">
+									<li class="">
+										<!-- three depth 있으면 해당 아이콘 추가 -->
+										<a href="javascript:void(0)" class="moTwoTitle">
+											<span>디자인팩토리</span>
+											<svg xmlns="http://www.w3.org/2000/svg" width="12" height="7" viewBox="0 0 12 7" fill="none">
+												<path d="M11.0859 1L6.31665 5.76929L1.54736 1" stroke="#888888" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+											</svg>
+										</a>
+
+										<ul class="moThreeDepth">
+											<li><a href="/startkosmes-preview/yh_dfi060_001.html">디자인팩토리 소개</a></li>
+
+											<li><a href="/startkosmes-preview/yh_dfi010_001.html">디자인랩</a></li>
+
+											<li><a href="/startkosmes-preview/yh_dfi020_001.html">MVP스테이션</a></li>
+
+											<li><a href="/startkosmes-preview/yh_dfi030_001.html">스타트업스튜디오</a></li>
+
+											<li><a href="/startkosmes-preview/yh_dfi040_001.html">디자인톡</a></li>
+
+											<li><a href="/startkosmes-preview/yh_dfi050_001.html">3D프린팅룸</a></li>
+										</ul>
+									</li>
+
+									<li class="">
+										<!-- three depth 있으면 해당 아이콘 추가 -->
+										<a href="javascript:void(0)" class="moTwoTitle">
+											<span>제품개발지원</span>
+											<svg xmlns="http://www.w3.org/2000/svg" width="12" height="7" viewBox="0 0 12 7" fill="none">
+												<path d="M11.0859 1L6.31665 5.76929L1.54736 1" stroke="#888888" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+											</svg>
+										</a>
+
+										<ul class="moThreeDepth">
+											<li><a href="/startkosmes-preview/yh_dfi001_001.html">제품개발지원</a></li>
+
+											<li><a href="/startkosmes-preview/yh_dfi002_001.html">견적서 수수료 관리</a></li>
+
+											<li><a href="/startkosmes-preview/yh_dfi002_002.html">견적서 단가 관리</a></li>
+
+											<li><a href="/startkosmes-preview/yh_dfi003_001.html">목표관리</a></li>
+										</ul>
+									</li>
+								</ul>
+							</div>
+
+							<div class="level2Content" data-menuid="YHMN000129" style="">
+								<ul class="moTwoDepth">
+									<li class="">
+										<a href="/startkosmes-preview/yh_bsm080_001.html" class="moTwoTitle">
+											<span>공지사항</span>
+										</a>
+
+										<ul class="moThreeDepth"></ul>
+									</li>
+
+									<li class="">
+										<a href="/startkosmes-preview/yh_cus010_001.html" class="moTwoTitle">
+											<span>자주하는 질문</span>
+										</a>
+
+										<ul class="moThreeDepth"></ul>
+									</li>
+
+									<li class="">
+										<a href="/startkosmes-preview/yh_cus500_001.html" class="moTwoTitle">
+											<span>온라인 매뉴얼</span>
+										</a>
+
+										<ul class="moThreeDepth"></ul>
+									</li>
+
+									<li class="">
+										<a href="/startkosmes-preview/yh_bsm081_001.html" class="moTwoTitle">
+											<span>자료실</span>
+										</a>
+
+										<ul class="moThreeDepth"></ul>
+									</li>
+
+									<li class="">
+										<a href="/startkosmes-preview/yh_cus200_001.html" class="moTwoTitle">
+											<span>청렴신고센터</span>
+										</a>
+
+										<ul class="moThreeDepth"></ul>
+									</li>
+
+									<li class="">
+										<a href="/startkosmes-preview/yh_not002_046.html" class="moTwoTitle">
+											<span>Post-Care(후속연계지원)</span>
+										</a>
+
+										<ul class="moThreeDepth"></ul>
+									</li>
+
+									<li class="">
+										<a href="/startkosmes-preview/yh_stu010_003.html" class="moTwoTitle">
+											<span>타기관지원사업</span>
+										</a>
+
+										<ul class="moThreeDepth"></ul>
+									</li>
+
+									<li class="">
+										<a href="/startkosmes-preview/yh_not020_001.html" class="moTwoTitle">
+											<span>행사.보도</span>
+										</a>
+
+										<ul class="moThreeDepth"></ul>
+									</li>
+
+									<li class="">
+										<a href="/startkosmes-preview/yh_ysi080_001.html" class="moTwoTitle">
+											<span>문의처</span>
+										</a>
+
+										<ul class="moThreeDepth"></ul>
+									</li>
+
+									<li class="">
+										<a href="/startkosmes-preview/yh_cus100_001.html" class="moTwoTitle">
+											<span>증명서 진위확인</span>
+										</a>
+
+										<ul class="moThreeDepth"></ul>
+									</li>
+
+									<li class="">
+										<a href="/startkosmes-preview/yh_cus300_001.html" class="moTwoTitle">
+											<span>사전코칭센터</span>
+										</a>
+
+										<ul class="moThreeDepth"></ul>
+									</li>
+								</ul>
+							</div>
+
+							<div class="level2Content" data-menuid="YHMN000081" style="">
+								<ul class="moTwoDepth">
+									<li class="">
+										<a href="/startkosmes-preview/yh_myp010_001.html" class="moTwoTitle">
+											<span>대시보드</span>
+										</a>
+
+										<ul class="moThreeDepth"></ul>
+									</li>
+
+									<li class="">
+										<!-- three depth 있으면 해당 아이콘 추가 -->
+										<a href="javascript:void(0)" class="moTwoTitle">
+											<span>기업정보관리</span>
+											<svg xmlns="http://www.w3.org/2000/svg" width="12" height="7" viewBox="0 0 12 7" fill="none">
+												<path d="M11.0859 1L6.31665 5.76929L1.54736 1" stroke="#888888" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+											</svg>
+										</a>
+
+										<ul class="moThreeDepth">
+											<li><a href="/startkosmes-preview/yh_meb080_001.html">기업정보 변경</a></li>
+
+											<li><a href="/startkosmes-preview/yh_not040_003.html">홍보자료 등록</a></li>
+
+											<li><a href="/startkosmes-preview/yh_meb090_001.html">직원관리</a></li>
+										</ul>
+									</li>
+
+									<li class="">
+										<a href="/startkosmes-preview/yh_myp030_001.html" class="moTwoTitle">
+											<span>Post-Care(후속연계지원) 신청관리</span>
+										</a>
+
+										<ul class="moThreeDepth"></ul>
+									</li>
+
+									<li class="">
+										<!-- three depth 있으면 해당 아이콘 추가 -->
+										<a href="javascript:void(0)" class="moTwoTitle">
+											<span>회원정보 관리</span>
+											<svg xmlns="http://www.w3.org/2000/svg" width="12" height="7" viewBox="0 0 12 7" fill="none">
+												<path d="M11.0859 1L6.31665 5.76929L1.54736 1" stroke="#888888" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+											</svg>
+										</a>
+
+										<ul class="moThreeDepth">
+											<li><a href="/startkosmes-preview/yh_meb020_001.do">회원정보수정</a></li>
+
+											<li><a href="/startkosmes-preview/yh_meb040_005.html">비밀번호 변경</a></li>
+
+											<li><a href="/startkosmes-preview/yh_meb050_001.do">회원탈퇴</a></li>
+										</ul>
+									</li>
+
+									<li class="">
+										<a href="/startkosmes-preview/yh_meb080_001.html" class="moTwoTitle">
+											<span>제품개발지원 신청</span>
+										</a>
+
+										<ul class="moThreeDepth"></ul>
+									</li>
+
+									<li class="">
+										<a href="/startkosmes-preview/yh_meb091_001.html" class="moTwoTitle">
+											<span>증명서 발급 신청</span>
+										</a>
+
+										<ul class="moThreeDepth"></ul>
+									</li>
+
+									<li class="">
+										<a href="/startkosmes-preview/yh_myp020_001.html" class="moTwoTitle">
+											<span>즐겨찾기 설정</span>
+										</a>
+
+										<ul class="moThreeDepth"></ul>
+									</li>
+
+									<li class="">
+										<a href="/startkosmes-preview/yh_not030_001.html" class="moTwoTitle">
+											<span>스크랩</span>
+										</a>
+
+										<ul class="moThreeDepth"></ul>
+									</li>
+
+									<li class="">
+										<a href="/startkosmes-preview/yh_myp010_031.html" class="moTwoTitle">
+											<span>문의하기 이력</span>
+										</a>
+
+										<ul class="moThreeDepth"></ul>
+									</li>
+								</ul>
+							</div>
+
+							<div class="level2Content" data-menuid="YHMN000084" style="">
+								<ul class="moTwoDepth">
+									<li class="">
+										<a href="/startkosmes-preview/yh_ifu001_001.html" class="moTwoTitle">
+											<span>홈페이지이용안내</span>
+										</a>
+
+										<ul class="moThreeDepth"></ul>
+									</li>
+
+									<li class="">
+										<a href="/startkosmes-preview/yh_ifu010_002.html" class="moTwoTitle">
+											<span>개인정보처리방침</span>
+										</a>
+
+										<ul class="moThreeDepth"></ul>
+									</li>
+
+									<li class="">
+										<a href="/startkosmes-preview/yh_ifu020_001.html" class="moTwoTitle">
+											<span>회원이용약관</span>
+										</a>
+
+										<ul class="moThreeDepth"></ul>
+									</li>
+
+									<li class="">
+										<a href="/startkosmes-preview/yh_ifu040_001.html" class="moTwoTitle">
+											<span>저작권정책</span>
+										</a>
+
+										<ul class="moThreeDepth"></ul>
+									</li>
+
+									<li class="">
+										<a href="/startkosmes-preview/yh_ifu030_001.html" class="moTwoTitle">
+											<span>이메일무단수집거부</span>
+										</a>
+
+										<ul class="moThreeDepth"></ul>
+									</li>
+								</ul>
+							</div>
+						</div>
+					</div>
+				</div>
+				<!-- header -->
+
+				<div class="onAllMenu" tabindex="0">
+					<img src="/startkosmes-preview/images/common/allMenuImg01.png" class="allMenuImg01" alt="image" />
+					<img src="/startkosmes-preview/images/common/allMenuImg01.png" class="allMenuImg02" alt="image" />
+					<div class="innerFix">
+						<ul class="allMenuList">
+							<li>
+								<div class="allOneTitle">사업소개</div>
+								<ul class="allDepthList">
+									<li>
+										<div class="allTwoTitle"><a href="/startkosmes-preview/yh_int010_001.html">도전성공학교란?</a></div>
+									</li>
+
+									<li>
+										<div class="allTwoTitle"><a href="/startkosmes-preview/yh_int020_001.html">도전성공패키지란?</a></div>
+									</li>
+
+									<li>
+										<div class="allTwoTitle"><a href="/startkosmes-preview/yh_int030_001.html">도전응원프로젝트란?</a></div>
+									</li>
+								</ul>
+							</li>
+
+							<li>
+								<div class="allOneTitle">사업신청</div>
+								<ul class="allDepthList">
+									<li>
+										<div class="allTwoTitle"><a href="#none">수요기업 신청</a></div>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_app010_001.html">도전성공학교 신청하기</a></li>
+										</ul>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_app010_002.html">도전성공학교 신청조회</a></li>
+										</ul>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_app020_001.html">도전성공패키지 신청하기</a></li>
+										</ul>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_app020_002.html">도전성공패키지 신청조회</a></li>
+										</ul>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_app030_001.html">도전응원프로젝트 신청하기</a></li>
+										</ul>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_app030_002.html">도전응원프로젝트 신청조회</a></li>
+										</ul>
+									</li>
+
+									<li>
+										<div class="allTwoTitle"><a href="#none">협약관리</a></div>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_apm100_001.html">협약신청</a></li>
+										</ul>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_bsm100_001.html">과제변경요청</a></li>
+										</ul>
+									</li>
+								</ul>
+							</li>
+
+							<li>
+								<div class="allOneTitle">사업관리</div>
+								<ul class="allDepthList">
+									<li>
+										<div class="allTwoTitle"><a href="#none">교육코칭</a></div>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_bsm204_001.html">내 강의실</a></li>
+										</ul>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_bsm201_001.html">내부교육 신청</a></li>
+										</ul>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_bsm205_001.html">외부교육 신청</a></li>
+										</ul>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_bsm203_001.html">코칭 신청</a></li>
+										</ul>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_bsm202_001.html">학점 이수 현황</a></li>
+										</ul>
+									</li>
+
+									<li>
+										<div class="allTwoTitle"><a href="#none">사업비 정산</a></div>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_bsm101_001.html">사업비 집행계획 승인요청</a></li>
+										</ul>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_bsm104_001.html">구매/계약 승인요청</a></li>
+										</ul>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_bsm103_001.html">사업비 지급 요청</a></li>
+										</ul>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_bsm105_001.html">사업비 집행현황</a></li>
+										</ul>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_bsm109_001.html">사업비 반납요청</a></li>
+										</ul>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_bsm700_001.html">사후증빙제출</a></li>
+										</ul>
+									</li>
+
+									<li>
+										<div class="allTwoTitle"><a href="#none">기자재</a></div>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_bsm102_001.html">기자재 등록</a></li>
+										</ul>
+									</li>
+
+									<li>
+										<div class="allTwoTitle"><a href="#none">보고서 제출</a></div>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_bsm500_001.html">월간창업보고서 제출</a></li>
+										</ul>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_bsm501_001.html">평가보고서 제출</a></li>
+										</ul>
+									</li>
+
+									<li>
+										<div class="allTwoTitle"><a href="#none">바우처 관리</a></div>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_vch010_001.html">바우처 (사전)승인요청</a></li>
+										</ul>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_vch020_001.html">바우처 정산요청</a></li>
+										</ul>
+									</li>
+
+									<li>
+										<div class="allTwoTitle"><a href="#none">공통</a></div>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_bsm206_001.html">설문응답</a></li>
+										</ul>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_bsm110_001.html">월간 일정</a></li>
+										</ul>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_bsm107_001.html">출퇴근 현황</a></li>
+										</ul>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_bsm108_001.html">출장신청</a></li>
+										</ul>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_bsm300_001.html">시설(장비) 이용 신청</a></li>
+										</ul>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_bsm502_001.html">기숙사 이용 신청</a></li>
+										</ul>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_bsm503_001.html">기숙사 비용 결제</a></li>
+										</ul>
+									</li>
+
+									<li>
+										<div class="allTwoTitle"><a href="#none">사후관리</a></div>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_bsm600_001.html">사후관리 조사</a></li>
+										</ul>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_bsm600_019.html">사후관리 결과확인</a></li>
+										</ul>
+									</li>
+								</ul>
+							</li>
+
+							<li>
+								<div class="allOneTitle">위탁기관</div>
+								<ul class="allDepthList">
+									<li>
+										<div class="allTwoTitle"><a href="/startkosmes-preview/yh_bsm400_024.html">위탁기관 등록 안내</a></div>
+									</li>
+
+									<li>
+										<div class="allTwoTitle"><a href="/startkosmes-preview/yh_bsm400_001.html">위탁기관 검색</a></div>
+									</li>
+
+									<li>
+										<div class="allTwoTitle"><a href="#none">위탁기관 등록</a></div>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_bsm400_011.html">위탁기관 등록 신청</a></li>
+										</ul>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_bsm400_026.html">위탁기관 등록 여부 확인</a></li>
+										</ul>
+									</li>
+
+									<li>
+										<div class="allTwoTitle"><a href="/startkosmes-preview/yh_bsm400_016.html">위탁기관 등록요청(입교자용)</a></div>
+									</li>
+
+									<li>
+										<div class="allTwoTitle"><a href="/startkosmes-preview/yh_bsm400_016_agency.html">위탁기관 관리</a></div>
+									</li>
+
+									<li>
+										<div class="allTwoTitle"><a href="/startkosmes-preview/yh_bsm400_006.html">견적서 요청</a></div>
+									</li>
+
+									<li>
+										<div class="allTwoTitle"><a href="/startkosmes-preview/yh_bsm400_008.html">견적서 제출</a></div>
+									</li>
+								</ul>
+							</li>
+
+							<li>
+								<div class="allOneTitle">성실경영평가</div>
+								<ul class="allDepthList">
+									<li>
+										<div class="allTwoTitle"><a href="/startkosmes-preview/yh_sme001_001.html">신청하기</a></div>
+									</li>
+
+									<li>
+										<div class="allTwoTitle"><a href="/startkosmes-preview/yh_sme010_001.html">결과확인</a></div>
+									</li>
+								</ul>
+							</li>
+
+							<li>
+								<div class="allOneTitle">재도전진단</div>
+								<ul class="allDepthList">
+									<li>
+										<div class="allTwoTitle"><a href="/startkosmes-preview/yh_rcd010_001.html">재도전 진단</a></div>
+									</li>
+
+									<li>
+										<div class="allTwoTitle"><a href="/startkosmes-preview/yh_rcd020_001.html">진단결과 조회</a></div>
+									</li>
+
+									<li>
+										<div class="allTwoTitle"><a href="/startkosmes-preview/yh_rcd030_001.html">재도전 진단 관리</a></div>
+									</li>
+								</ul>
+							</li>
+
+							<li>
+								<div class="allOneTitle">디자인팩토리</div>
+								<ul class="allDepthList">
+									<li>
+										<div class="allTwoTitle"><a href="#none">디자인팩토리</a></div>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_dfi060_001.html">디자인팩토리 소개</a></li>
+										</ul>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_dfi010_001.html">디자인랩</a></li>
+										</ul>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_dfi020_001.html">MVP스테이션</a></li>
+										</ul>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_dfi030_001.html">스타트업스튜디오</a></li>
+										</ul>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_dfi040_001.html">디자인톡</a></li>
+										</ul>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_dfi050_001.html">3D프린팅룸</a></li>
+										</ul>
+									</li>
+
+									<li>
+										<div class="allTwoTitle"><a href="#none">제품개발지원</a></div>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_dfi001_001.html">제품개발지원</a></li>
+										</ul>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_dfi002_001.html">견적서 수수료 관리</a></li>
+										</ul>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_dfi002_002.html">견적서 단가 관리</a></li>
+										</ul>
+
+										<ul class="allThreeList">
+											<li><a href="/startkosmes-preview/yh_dfi003_001.html">목표관리</a></li>
+										</ul>
+									</li>
+								</ul>
+							</li>
+
+							<li>
+								<div class="allOneTitle">알림마당</div>
+								<ul class="allDepthList">
+									<li>
+										<div class="allTwoTitle"><a href="/startkosmes-preview/yh_bsm080_001.html">공지사항</a></div>
+									</li>
+
+									<li>
+										<div class="allTwoTitle"><a href="/startkosmes-preview/yh_cus010_001.html">자주하는 질문</a></div>
+									</li>
+
+									<li>
+										<div class="allTwoTitle"><a href="/startkosmes-preview/yh_cus500_001.html">온라인 매뉴얼</a></div>
+									</li>
+
+									<li>
+										<div class="allTwoTitle"><a href="/startkosmes-preview/yh_bsm081_001.html">자료실</a></div>
+									</li>
+
+									<li>
+										<div class="allTwoTitle"><a href="/startkosmes-preview/yh_cus200_001.html">청렴신고센터</a></div>
+									</li>
+
+									<li>
+										<div class="allTwoTitle"><a href="/startkosmes-preview/yh_not002_046.html">Post-Care(후속연계지원)</a></div>
+									</li>
+
+									<li>
+										<div class="allTwoTitle"><a href="/startkosmes-preview/yh_stu010_003.html">타기관지원사업</a></div>
+									</li>
+
+									<li>
+										<div class="allTwoTitle"><a href="/startkosmes-preview/yh_not020_001.html">행사.보도</a></div>
+									</li>
+
+									<li>
+										<div class="allTwoTitle"><a href="/startkosmes-preview/yh_ysi080_001.html">문의처</a></div>
+									</li>
+
+									<li>
+										<div class="allTwoTitle"><a href="/startkosmes-preview/yh_cus100_001.html">증명서 진위확인</a></div>
+									</li>
+
+									<li>
+										<div class="allTwoTitle"><a href="/startkosmes-preview/yh_cus300_001.html">사전코칭센터</a></div>
+									</li>
+								</ul>
+							</li>
+						</ul>
+						<div class="allMenuTop">
+							<span>전체메뉴</span>
+							<button type="button" class="allMenuClose"></button>
+						</div>
+					</div>
+
+					<div class="allBookmarkList">
+						<div class="innerFix">
+							<div class="bookmarkSetting">
+								즐겨찾는 메뉴
+
+								<a href="/startkosmes-preview/yh_myp020_001.html" class="bookmarkSetBtn">설정</a>
+							</div>
+
+							<ul class="allBookmarkLink"></ul>
+						</div>
+					</div>
+				</div>
+			</div>
+			<!-- //header -->
+
+			<form id="loginFrm" name="loginFrm" method="post">
+				<input type="hidden" name="searchYmFdtnMtacPed" id="searchYmFdtnMtacPed" value="" />
+				<input type="hidden" name="searchAcssAuthDvCd" id="searchAcssAuthDvCd" value="" />
+			</form>
+
+			<!-- 동의 확인창 -->
+			<div class="lpContainer alertPop" style="display:none;">
+				<div class="lpWrap small">
+					<div class="lpContent">
+						<div class="cellin align_c">
+							<i class="icoSymbol ico_info"></i>
+							<p id="alertMsg"></p>
+							<!-- <p>기존 비밀번호는 사용할 수 없습니다.<br>새로운 비밀번호를 입력하세요.</p>
+                <p>연속된 숫자, 전화번호는 비밀번호로<br>사용할 수 없습니다. 새로운 비밀번호를<br>입력하세요.</p>
+                <p>비밀번호는 영문 대문자, 소문자, 숫자,<br>특수문자 조합 3종류, 8~20자리로 생성하세요.</p> -->
+						</div>
+					</div>
+					<div class="btnWrap center">
+						<button class="btn lightblue" onclick="lpClose('.alertPop');return false"><span>확인</span></button>
+					</div>
+				</div>
+			</div>
+			<!-- //동의 확인창 -->
+
+			<!-- 동의 확인창 -->
+			<div class="lpContainer alertPopBack" style="display:none;">
+				<div class="lpWrap small">
+					<div class="lpContent">
+						<div class="cellin align_c">
+							<i class="icoSymbol ico_info"></i>
+							<p id="alertMsgBack"></p>
+							<!-- <p>기존 비밀번호는 사용할 수 없습니다.<br>새로운 비밀번호를 입력하세요.</p>
+                <p>연속된 숫자, 전화번호는 비밀번호로<br>사용할 수 없습니다. 새로운 비밀번호를<br>입력하세요.</p>
+                <p>비밀번호는 영문 대문자, 소문자, 숫자,<br>특수문자 조합 3종류, 8~20자리로 생성하세요.</p> -->
+						</div>
+					</div>
+					<div class="btnWrap center">
+						<button class="btn lightblue" onclick="lpClose('.alertPopBack');history.back();"><span>확인</span></button>
+					</div>
+				</div>
+			</div>
+			<!-- //동의 확인창 -->
+
+			<!-- //confirm 창 -->
+			<div class="lpContainer confirmMsgPop">
+				<div class="lpWrap small">
+					<div class="lpContent">
+						<div class="cellin align_c">
+							<i class="icoSymbol ico_info"></i>
+							<p id="confirmMsg"></p>
+						</div>
+					</div>
+					<div class="btnWrap">
+						<button type="button" name="idConfirmMsgCancel" id="idConfirmMsgCancel" class="btn lightblue line lpClose" onclick="javascript:lpClose('.confirmMsgPop');"><span>취소</span></button>
+						<button type="button" name="idConfirmMsg" id="idConfirmMsg" class="btn lightblue" onclick=""><span>확인</span></button>
+					</div>
+				</div>
+			</div>
+			<!-- //confirm 창 -->
+
+			<!-- //confirm 창 -->
+			<div class="lpContainer confirmMsgPop">
+				<div class="lpWrap small">
+					<div class="lpContent">
+						<div class="cellin align_c">
+							<i class="icoSymbol ico_info"></i>
+							<p id="confirmMsgforBoard"></p>
+						</div>
+					</div>
+					<div class="btnWrap">
+						<button type="button" name="idConfirmMsgforBoard" id="idConfirmMsgforBoard" class="btn lightblue" onclick="javascript:lpClose('.confirmMsgPop');"><span>확인</span></button>
+					</div>
+				</div>
+			</div>
+			<!-- //confirm 창 -->
+
+			<script>
+
+				counter_init();
+			</script>
+
+			<!-- 컨텐츠 키비쥬얼 영역  -->
+
+			<!-- 2026.11.05 수정 - 즐겨찾는 메뉴 삭제, 챗봇 영역 (Figma 809:6515 : 영역만 잡음) -->
+			<div class="chatbotWrap">
+				<a href="javascript:void(0);" class="chatbotBtn"><img src="/startkosmes-preview/images/common/img_chatbot.png" alt="챗봇" /></a>
+			</div>
+
+			<!-- //keyVisual  -->
+
+			<div class="contentsWrap">
+				<script>
+					$(window).scroll(function () {
+						var scroll = $(this).scrollTop();
+						var vw = $(window).innerWidth();
+						if (vw > 1280 == true) {
+							if (scroll < 94){
+								$(".locationWrap").css({"position":"fixed","top":"94px","z-index":"100"});
+
+							} else {
+								$(".locationWrap").css({"position":"fixed","top":"78px","left":"0","width":"100%","z-index":"100"});
+							}
+						};
+
+						if (vw < 1280 == true) {
+							if (scroll < 64) {
+								$(".locationWrap").css({"position":"fixed","top":"64px","left":"0px","width":"100vw","z-index":"100"});
+							} else {
+								$(".locationWrap").css({"position":"fixed","top":"64px","left":"0px","width":"100vw","z-index":"100"});
+							}
+						};
+
+						if (vw < 768 == true) {
+							if (scroll < 53) {
+								$(".locationWrap").css({"position":"fixed","top":"53px","left":"0px","width":"100vw","z-index":"100"});
+							} else {
+								$(".locationWrap").css({"position":"fixed","top":"53px","left":"0px","width":"100vw","z-index":"100"});
+							}
+						};
+
+						if (matchMedia("screen and (max-width:768px)").matches) {
+							$(".locationWrap").css({"display":"block"});
+						}
+					});
+				</script>
+
+				<!-- 메뉴 depth 메뉴명 가각 가져오기 -->
+
+				<!-- 메뉴 depth 메뉴아이디 가각 가져오기 -->
+
+				<!-- location -->
+				<div class="locationWrap">
+					<div class="innerFix">
+						<div class="localInfo">
+							<!-- 2026.11.06 수정 - 위치 메뉴 (tools/location-menu.mjs 로 생성) -->
+							<a href="/startkosmes-preview/" class="home findent">홈 </a>
+							<div class="localMenu slideToggle deps01">
+								<button type="button" name="lnbDeps01" id="lnbDeps01" class="toggleBtn after_triangle"><span class="valueInit">사업관리</span></button>
+								<ul class="menuList slideTarget">
+									<li><a href="/startkosmes-preview/yh_int010_001.html" class="selectUnit">사업소개</a></li>
+									<li><a href="/startkosmes-preview/yh_app010_001.html" class="selectUnit">사업신청</a></li>
+									<li><a href="/startkosmes-preview/yh_bsm204_001.html" class="selectUnit">사업관리</a></li>
+									<li><a href="/startkosmes-preview/yh_bsm400_024.html" class="selectUnit">위탁기관</a></li>
+									<li><a href="/startkosmes-preview/yh_sme001_001.html" class="selectUnit">성실경영평가</a></li>
+									<li><a href="/startkosmes-preview/yh_rcd010_001.html" class="selectUnit">재도전진단</a></li>
+									<li><a href="/startkosmes-preview/yh_dfi060_001.html" class="selectUnit">디자인팩토리</a></li>
+									<li><a href="/startkosmes-preview/yh_bsm080_001.html" class="selectUnit">알림마당</a></li>
+								</ul>
+							</div>
+							<div class="localMenu slideToggle deps02">
+								<!-- 1depth 메뉴 클릭 시 3depth 메뉴를 호출 하지 않고 1depth메뉴를 호출 할 경우 2depth명이 조회 가 되지 않아 2depth 메뉴 리스트중에 첫번째 메뉴명을 다시 세팅 한다. -->
+
+								<button type="button" name="lnbDeps02" id="lnbDeps02" class="toggleBtn after_triangle"><span class="valueInit">사업비 정산</span></button>
+								<ul class="menuList slideTarget">
+									<li><a href="/startkosmes-preview/yh_bsm204_001.html" class="selectUnit">교육코칭</a></li>
+									<li><a href="/startkosmes-preview/yh_bsm101_001.html" class="selectUnit">사업비 정산</a></li>
+									<li><a href="/startkosmes-preview/yh_bsm102_001.html" class="selectUnit">기자재</a></li>
+									<li><a href="/startkosmes-preview/yh_bsm500_001.html" class="selectUnit">보고서 제출</a></li>
+									<li><a href="/startkosmes-preview/yh_vch010_001.html" class="selectUnit">바우처 관리</a></li>
+									<li><a href="/startkosmes-preview/yh_bsm206_001.html" class="selectUnit">공통</a></li>
+									<li><a href="/startkosmes-preview/yh_bsm600_001.html" class="selectUnit">사후관리</a></li>
+								</ul>
+							</div>
+
+							<!-- 2depth 메뉴 클릭 시 3depth 메뉴를 호출 하지 않고 2depth메뉴를 호출 할 경우 3depth명이 조회 가 되지 않아 3depth 메뉴 리스트중에 첫번째 메뉴명을 다시 세팅 한다. -->
+
+							<!-- 3depth명이 있을 경우 3depth 영역을 표시 및 보여준다. -->
+							<div class="localMenu slideToggle deps03">
+								<button type="button" name="lnbDeps03" id="lnbDeps03" class="toggleBtn after_triangle"><span class="valueInit">사업비 지급 요청</span></button>
+								<ul class="menuList slideTarget">
+									<li><a href="/startkosmes-preview/yh_bsm101_001.html" class="selectUnit">사업비 집행계획 승인요청</a></li>
+									<li><a href="/startkosmes-preview/yh_bsm104_001.html" class="selectUnit">구매/계약 승인요청</a></li>
+									<li><a href="/startkosmes-preview/yh_bsm103_001.html" class="selectUnit">사업비 지급 요청</a></li>
+									<li><a href="/startkosmes-preview/yh_bsm105_001.html" class="selectUnit">사업비 집행현황</a></li>
+									<li><a href="/startkosmes-preview/yh_bsm109_001.html" class="selectUnit">사업비 반납요청</a></li>
+									<li><a href="/startkosmes-preview/yh_bsm700_001.html" class="selectUnit">사후증빙제출</a></li>
+								</ul>
+							</div>
+						</div>
+						<!-- //localInfo -->
+						<!-- 
+        <div class="pageControle">
+            <button type="button" class="windowPrint findent" onclick="javascript:fn_openPrintPop();"><span>프린트 </span></button>
+            <button type="button" class="zoomIn findent" onclick="javascript:zoomIn();"><span>확대</span></button>
+            <button type="button" class="zoomOut findent" onclick="javascript:zoomOut();"><span>축소</span></button>
+        </div>
+         -->
+					</div>
+				</div>
+				<!-- //location -->
+				<div class="contentBody">
+					<div class="diagramBox" style="filter: url(#blurFilter)">
+						<svg width="1000" height="56" viewBox="0 0 300 56">
+							<defs>
+								<filter id="blurFilter">
+									<feGaussianBlur in="wonSvg" stdDeviation="10" result="blur"></feGaussianBlur>
+									<feColorMatrix in="blur" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -10" result="wonSvg"></feColorMatrix>
+									<feBlend in="SourceGraphic" in2="wonSvg"></feBlend>
+								</filter>
+							</defs>
+						</svg>
+						<div class="wonBox1">
+							<svg class="won1" width="545" height="545" viewBox="0 0 545 545" fill="none" xmlns="http://www.w3.org/2000/svg">
+								<circle cx="272.307" cy="272.307" r="272.307" fill="url(#paint1)" />
+								<defs>
+									<linearGradient id="paint1" x1="16" y1="272" x2="545" y2="272" gradientUnits="userSpaceOnUse">
+										<stop offset="0.6" stop-color="#E5F4FF" />
+										<stop offset="1" stop-color="#F1F2F9" />
+									</linearGradient>
+								</defs>
+							</svg>
+							<svg class="won2" width="545" height="545" viewBox="0 0 545 545" fill="none" xmlns="http://www.w3.org/2000/svg">
+								<circle cx="272.307" cy="272.307" r="272.307" fill="url(#paint2)" />
+								<defs>
+									<linearGradient id="paint2" x1="16" y1="272" x2="545" y2="272" gradientUnits="userSpaceOnUse">
+										<stop offset="0.2" stop-color="#F1F2F9" />
+										<stop offset="0.6" stop-color="#FFF1F3" />
+									</linearGradient>
+								</defs>
+							</svg>
+						</div>
+						<div class="wonBox2">
+							<svg class="won1" width="545" height="545" viewBox="0 0 545 545" fill="none" xmlns="http://www.w3.org/2000/svg">
+								<circle cx="272.307" cy="272.307" r="272.307" fill="url(#paint3)" />
+								<defs>
+									<linearGradient id="paint3" x1="16" y1="272" x2="545" y2="272" gradientUnits="userSpaceOnUse">
+										<stop offset="0.6" stop-color="#E5F4FF" />
+										<stop offset="1" stop-color="#F1F2F9" />
+									</linearGradient>
+								</defs>
+							</svg>
+							<svg class="won2" width="545" height="545" viewBox="0 0 545 545" fill="none" xmlns="http://www.w3.org/2000/svg">
+								<circle cx="272.307" cy="272.307" r="272.307" fill="url(#paint4)" />
+								<defs>
+									<linearGradient id="paint4" x1="16" y1="272" x2="545" y2="272" gradientUnits="userSpaceOnUse">
+										<stop offset="0.2" stop-color="#F1F2F9" />
+										<stop offset="0.6" stop-color="#FFF1F3" />
+									</linearGradient>
+								</defs>
+							</svg>
+						</div>
+					</div>
+
+					<!-- 2026.11.17 추가 - 지급요청정보 입력 화면 : 운영 yh_bsm103_003.do 저장본의 본문, 헤더 · 로케이션 · 푸터는 yh_bsm103_001 과 같음 / 저장 · 조회 등 .do 호출은 운영 그대로 -->
+					<script type="text/javascript">
+
+						var yrWgFlag = "Y";
+						var stdntPed = "";
+
+						$(document).ready(function() {
+
+							//인건비의 생년월일 100년 전까지 나오도록
+							$("#lsyrMonDt").datepicker("option", "yearRange", 'c-100:c+10');
+
+							$("#persDiv").hide();
+							$("#persDiv").attr("disabled", true);
+
+							$("#mokInfo").hide();
+							$("#lmtChk").hide();
+							$("#lmtChk2").hide();
+							$("#lmtChk3").hide();
+							$("#lmtChk4").hide();
+							$("#lmtChk5").hide();
+							$("#attendance").hide();
+							$("#mngtMonTh").hide();
+							$("#mngtMonTd").hide();
+							$("#infoAdv").hide();
+
+							//비목 선택
+							$("#mokSel").change(function(){
+								var mokCd = $("#mokSel option:selected").val();
+								//세목 필터링
+								//$("#txitSel option").show();		ie에서 동작하지 않아 아래와 같이 변경
+								$("#txitSel option").removeAttr("disabled").show();
+								//$("#txitSel option[data-mokcd!="+$(this).val()+"]").hide();
+								$("#txitSel option[data-mokcd!="+$(this).val()+"]").attr("disabled", "disabled").hide();
+								//$("#txitSel option:eq(0)").show();								//선택 option은 항상 나오도록
+								$("#txitSel option:eq(0)").removeAttr("disabled").show();
+								$("#txitSel option:eq(0)").prop("selected", true);
+								$("#mokNm").val($(this).find(":selected").data("moknm"));
+
+								$("#mokCd").val($("#mokSel option:selected").val());
+								$("#txitCd").val($("#txitSel option:selected").val());
+
+								//기계장치(003) 선택시 안내문구 표출
+								if($(this).val() == "003"){
+									$("#mokInfo").show();
+								}else{
+									$("#mokInfo").hide();
+								}
+
+								//재료비 아닐 때 체크 없앰.
+								if(mokCd != "001"){
+									$("#chkLmtChckTgtAyn").prop("checked", false);
+									$("#lmtChk").hide();
+								}
+
+								if(mokCd != "004"){
+									$("#lmtChk4").show();
+								}
+
+							});
+
+							//세목 선택
+							$("#txitSel").change(function(){
+								$("#paynReqtAmt").attr("readonly", false);	//경영활동비 출석인정 일수가 1일 미만일 경우 readonly true로 바뀌었을 수 있기에 false로 설정해줌.
+
+								var mokCd = $("#mokSel option:selected").val();
+								var txitCd = $(this).val();
+								$("#mokNm").val($("#mokSel").find(":selected").data("moknm"));
+								$("#txitNm").val($(this).find(":selected").data("txitnm"));
+								$("#titlTxt").val($(this).find(":selected").data("titltxt"));
+								$("#exTxt").val($(this).find(":selected").data("extxt"));
+								$("#fcyr").val($(this).find(":selected").data("fcyr"));
+
+								lfn_getPsExcuAmt(mokCd, txitCd);
+
+								if(mokCd == "004"){				//인건비 정보로 변경
+									$("#regulDiv").hide();
+									$("#regulDiv").attr("disabled", true);
+									$("#persDiv").show();
+									$("#persDiv").attr("disabled", false);
+									$("#btnHmfcInfo").trigger('click');
+								}else{							//일반 정보로 변경
+									$("#regulDiv").show();
+									$("#regulDiv").attr("disabled", false);
+									$("#persDiv").hide();
+									$("#persDiv").attr("disabled", true);
+								}
+
+								//재료비 - 재료비의 경우 checkbox 추가
+								if(mokCd == "001" && txitCd == "01"){
+									$("#chkLmtChckTgtAyn").prop("checked", false);
+									$("#lmtChk").show();
+								}else{
+									$("#chkLmtChckTgtAyn").prop("checked", false);
+									$("#lmtChk").hide();
+								}
+
+								// 20260416 특정 물품 여부(딥테크 1기만 해당)
+								if(stdntPed == "127" && (mokCd == "003" && txitCd == "06")){
+									$("#chkSpelAyn").prop("checked", false);
+									$("#lmtChk5").show();
+								}else{
+									$("#chkSpelAyn").prop("checked", false);
+									$("#lmtChk5").hide();
+								}
+
+								// 20230322 통신기기 여부
+								if(mokCd == "003" && txitCd == "08"){
+									//20230322 기계장치 - 전산장비와 통신기기인경우
+									$("#chkCmiEqpmAyn").prop("checked", false);
+									$("#lmtChk2").show();
+									setAlertMsg("전산장비 신청은 신규인력만 가능합니다. <br>(기존인력은 신청불가)");
+								}else{
+									$("#chkCmiEqpmAyn").prop("checked", false);
+									$("#lmtChk2").hide();
+								}
+
+								// 20230425 전문가 여부
+								if(mokCd == "005" && txitCd == "13"){
+									$("#chkExptAyn").prop("checked", false);
+									$("#lmtChk3").show();
+
+								}else{
+									$("#chkExptAyn").prop("checked", false);
+									$("#lmtChk3").hide();
+								}
+
+								// 20250402 입교기업간 거래 여부(2026년부터 입교기업간 거래 금지)
+								if(mokCd == "004" && txitCd == "09"){
+									$("#lmtChk4").css('visibility', 'hidden');
+								}else{
+									$("#lmtChk4").css('visibility', 'visible');
+								}
+
+								//창업사업화지원비(경영활동비)의 경우
+								if(mokCd == "005" && txitCd == "26"){
+									$("#attendance").show();
+									$("#mngtMonTh").show();
+									$("#mngtMonTd").show();
+									$("#prePayChk").prop("checked", false);
+									$("#prePayChk").trigger("change");
+									$("#lbPrePayChk").hide();
+									//$("#reqiAmt").attr("readonly", true);
+									$("#advcAmo").val(0);
+									$("#mseAmt").val(0);
+									$("#srplAmo").val(0);
+									$("#advcAmo").attr("readonly", true);
+									$("#mseAmt").attr("readonly", true);
+									$("#srplAmo").attr("readonly", true);
+									$("#advcAmoPer").hide();
+									$("#mseAmtPer").hide();
+									$("#srplAmoPer").hide();
+									$("#divPaynMth").hide();
+									$("#lmtChk4").hide();
+								}else{
+									$("#lmtChk4").show();
+									$("#attendance").hide();
+									$("#mngtMonTh").hide();
+									$("#mngtMonTd").hide();
+									if(mokCd == "005" && (txitCd == "11" || txitCd == "14" || txitCd == "16" || txitCd == "17" || txitCd == "25")){
+										$("#lbPrePayChk").show();
+									}else{
+										$("#lbPrePayChk").hide();
+									}
+									if(mokCd == "005" && txitCd == "15" ){//기술서적 구입비
+										$("#vatDiv01").hide();
+										$("#vatDiv02").hide();
+									}else{
+										$("#vatDiv01").show();
+										$("#vatDiv02").show();
+									}
+									$("#reqiAmt").attr("readonly", false);
+									if($("#genPchsCnttReqtSlno").val() == null || $("#genPchsCnttReqtSlno").val() == ""){
+										$("#advcAmo").attr("readonly", false);
+										$("#mseAmt").attr("readonly", false);
+										$("#srplAmo").attr("readonly", false);
+										$("#advcAmoPer").show();
+										$("#mseAmtPer").show();
+										$("#srplAmoPer").show();
+									}else{
+										$("#advcAmoPer").hide();
+										$("#mseAmtPer").hide();
+										$("#srplAmoPer").hide();
+										$("#divPaynMth").show();
+										$("#reqiAmt").attr("readonly", true);
+									}
+								}
+
+								//잔금100%건 체크된 항목처리
+								//재료비, 기자재구입비, 벤치마킹 제품 구매비, 전산장비와 통신기기 구매비, 기자재 사용료, 기술서적 구입비
+								var tmp = frm.txitSel.options[frm.txitSel.selectedIndex].getAttribute("data-advcInImpiAyn");
+								if(tmp == "Y"){
+									$("#advcAmo").attr("readonly", true);
+									document.getElementById("advcAmo").readOnly = true;
+									document.getElementById("mseAmt").readOnly = true;
+								}
+
+
+							});
+
+							// 만나이 계산
+							$("#lsyrMonDt").change("propertychange change", function(){
+								var currentVal = $(this).val();
+								lfn_calculateAge(currentVal);
+							});
+
+							// 기존인력 선택시 안내 멘트 변경
+							$("#legHmfcAyn").change(function(){
+								var legHmfcAyn = $(this).val();
+
+								if(legHmfcAyn == "Y"){
+									$("#yrWgInfo").text("*기존 직원 인건비 지원 한도 25,000,000원");
+								}else {
+									$("#yrWgInfo").text("*최저연봉 25,882,560원(고용노동부)이상");
+								}
+							});
+
+							//신규건으로 들어왔을 경우 or 사업비 화면에서 왔는데 구매계약정보가 없는 경우
+							if($("#genPchsCnttReqtSlno").val() == null || $("#genPchsCnttReqtSlno").val() == ""){
+
+								$("#mokSel option:eq(0)").prop("selected", true);
+								$("#txitSel option:eq(0)").prop("selected", true);
+								//$("#txitSel option").hide();		//ie에서 동작 안해서 아래와 같이 변경
+								$("#txitSel option").attr("disabled", "disabled").hide();
+
+								//중도금, 잔금 input readonly false
+								$("#mseAmt").attr("readonly", false);
+								$("#srplAmo").attr("readonly", false);
+
+							}
+
+							//선지급 체크박스 변경
+							$("#prePayChk").change(function(){
+								if($("#genWkcstPaynReqtSlno").val() != null && $("#genWkcstPaynReqtSlno").val() != ""){
+									//alert("신규 지급요청이 아니면 체크 할 수 없습니다.");
+									setAlertMsg("신규 지급요청이 아니면 체크 할 수 없습니다.");
+									return;
+								}
+								if($("#prePayChk").is(":checked")){
+									if(Number($("#paynReqtAmt").val().replace(/,/g, '')) < 1){
+										//alert("지급요청금액을 입력하셔야 적용 가능합니다.");
+										setAlertMsg("지급요청금액을 입력하셔야 적용 가능합니다.");
+										$("#advcAmo").val(0);
+										$("#prePayChk").prop("checked", false);
+										return;
+									}else{
+										//선지급 체크일 경우 지급요청금액을 선금에 자동 입력
+										$("#advcAmo").val($("#paynReqtAmt").val());
+										$("#advcAmoPer").text("(100%)");
+										$("#mseAmt").val(0);
+										$("#mseAmtPer").text("(0%)");
+										$("#mseAmt").attr("readonly", true);
+										$("#srplAmo").val(0);
+										$("#srplAmoPer").text("(0%)");
+										$("#srplAmo").attr("readonly", true);
+										$("#infoAdv").show();
+									}
+								}else{
+									$("#mseAmt").attr("readonly", false);
+									$("#srplAmo").attr("readonly", false);
+									$("#infoAdv").hide();
+								}
+							});
+
+							//구매계약 정보가 있을 경우
+							if($("#genPchsCnttReqtSlno").val() != null && $("#genPchsCnttReqtSlno").val() != ""){
+								//세목 select change 이벤트 발생시켜 집행가능금액 세팅
+								$("#txitSel").trigger("change");
+								$("#chkLmtChckTgtAyn").attr("disabled", true);
+								// 20230328 통신기기일경우
+								$("#chkCmiEqpmAyn").attr("disabled", true);
+								// 위의 trigger에서 체크박스를 false 처리하기때문에 다시 체크 해주어야함
+								if("" == 'Y'){
+									$("#chkCmiEqpmAyn").prop("checked", true);
+								}
+
+								$("#mokSel option").not(":selected").remove();
+								$("#txitSel option").not(":selected").remove();
+							}
+
+							//인건비 - 급여산정기준 select 변경 시
+							/*
+							$("#accrSel").change(function(){
+
+								var accrDvCd = $(this).val();
+								$("#accrDvCd").val(accrDvCd);
+								if(accrDvCd != "" && accrDvCd != null){
+									var lbcst = $("input[name=hAccrDvCd]:input[value="+accrDvCd+"]").data("lbcst");
+									$("#salAmt").val(lbcst.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ","));
+									$("#accrDvCdNm").val($("#accrSel option:selected").text());
+
+									//집행가능금액이 0이면 월급여도 0 으로 설정 21.04.07
+									if($("#psExcuAmt").val() == 0) {
+										$("#salAmt").val(0);
+										$("#salAmt").attr("readonly",true);
+									}
+								}else{
+									$("#salAmt").val(0);
+								}
+
+								lfn_getWkcstPaynPrgAmt();
+
+							});
+
+							//근무시작일자 변경 시
+							$("#labCnttBge").change(function(){
+								lfn_getWkcstPaynPrgAmt();
+							});
+
+							//주당근무시간 엔터키
+							$("#pshWrkTi").keyup(function(){
+								if(window.event.keyCode == 13) {
+									lfn_getWkcstPaynPrgAmt();
+								}
+							});
+							*/
+
+							//2025년 인건비 산정기준 (25155240)
+							$("#yrWg").blur(function(){
+
+								var lwstAnslAmt = 25882560;
+								var yrWg = Number(removeComma($("#yrWg").val())) ;
+								if(yrWg != "" && yrWg != null){
+									if(lwstAnslAmt > yrWg){
+										setAlertMsg("연간 사업비 지급한도는 최저연봉 이상으로 입력하세요.");
+										yrWgFlag = "N";
+										return;
+									}else{
+										yrWgFlag = "Y";
+									}
+
+									//집행가능금액이 0이면 월급여도 0 으로 설정 21.04.07
+									if($("#psExcuAmt").val() == 0) {
+										$("#salAmt").val(0);
+										$("#salAmt").attr("readonly",true);
+									}
+								}else{
+									$("#salAmt").val(0);
+								}
+
+								var yrWgSalAmt = Math.ceil(yrWg / 12); // 원미만 절상
+								yrWgSalAmt = yrWgSalAmt.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+								$("#salAmt").val(yrWgSalAmt);
+								$("#pshWrkTi").val(0);
+								$("#salAmt_guide").val(0);
+								$("#wkcstPaynPrgAmt").val(0);
+
+							});
+
+							// 2025년 인건비 산정기준 - 주당근무시간에 따른 사업비 지급 예정금액은 월급*(주당근무시간/주40시간) 의 값임
+							$("#pshWrkTi").blur(function(){
+								var pshWrkTime = $("#pshWrkTi").val()/40;
+								var wkcstResult = Math.ceil(  Number($("#salAmt").val().replace(/,/g, '')) * pshWrkTime );
+								wkcstResult = wkcstResult.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+								$("#salAmt_guide").val(wkcstResult);
+								$("#wkcstPaynPrgAmt").val(wkcstResult);
+
+							});
+
+
+							//경영활동비 소요금액 조회
+							$("#mngtAtvcstPaynReqtMon").change(function(){
+
+								if( $(this).val() == "" || $(this).val() == null ){
+									//alert("경영활동비 지급월을 선택하세요.");
+									setAlertMsg("경영활동비 지급월을 선택하세요.");
+									return;
+								}
+
+								$.ajax({
+									type:"post",
+									url : "/startkosmes-preview/yh_bsm103_020.do",
+									data: $("#frm").serialize(),
+									dataType:"json",
+									success:function(data){
+
+										var reqiAmt = data.resultSVO.reqiAmt;
+										reqiAmt = reqiAmt.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");		//세자리 마다 콤마 정규식
+										$("#reqiAmt").val(reqiAmt);
+										$("#monLmtAmt").val(reqiAmt);
+
+										var attDayCnt = data.resultSVO.attDayCnt;
+										$("#attDayCnt").val(attDayCnt);
+
+										//출석일수 1일 미만의 경우 지급요청금액 input readonly 처리.
+										if(attDayCnt < 1){
+											$("#paynReqtAmt").val(0);
+											$("#paynReqtAmt").attr("readonly", true);
+										}else{
+											$("#paynReqtAmt").attr("readonly", false);
+										}
+
+									},
+									error:function(request,status,error){
+										//alert("경영활동비 소요금액 조회 중 오류가 발생했습니다.\n(오류코드:"+error+")");
+										setAlertMsg("경영활동비 소요금액 조회 중 오류가 발생했습니다.\n(오류코드:"+error+")");
+									}
+								});
+							});
+
+							//선금, 중도금 진행 중인 건 있을 경우 선금, 중도금 라디오 안보이게 처리
+							if( "0" > 0 || $("#advcAmo").val() == 0 || $("#advcAmo").val() == "" ){
+								$("label[for=rdoPaynMth_0]").hide();
+							}
+							if( "0" > 0  || $("#mseAmt").val() == 0 || $("#mseAmt").val() == "" ){
+								$("label[for=rdoPaynMth_1]").hide();
+							}
+
+							//2024-06-19 소요금액이랑 구매계약승인이 받은 금액이 100% 일치하는 경우는 선지급 100%로 간주하여 선금 라디오 버튼만 나오도록한다.
+							if( $("#reqiAmt").val() == $("#advcAmo").val() ){
+								$("label[for=rdoPaynMth_1]").hide();
+								$("label[for=rdoPaynMth_2]").hide();
+							}
+
+
+						});
+
+
+						function lfn_calculateAge(birthDateTxt){
+
+							// 생년월일 구하기
+							var birthDate = new Date(birthDateTxt);
+
+							// 현재 날짜 가져오기
+							var today = new Date();
+
+							var age = today.getFullYear() - birthDate.getFullYear();
+							const monthDiff = today.getMonth() - birthDate.getMonth();
+
+							// 생일이 지나지 않았으면 1살 뺌
+							if(monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())){
+								age--;
+							}
+
+							$("#regAge").text("(만 " + age + "세)");
+							$("#regAge").val(age);
+
+						}
+
+						//지급요청금액 change
+						function lfn_changePaynReqtAmt(){
+
+							if( Number($("#paynReqtAmt").val().replace(/,/g, '')) > Number($("#psExcuAmt").val().replace(/,/g, '')) ){
+								//alert("지급요청금액은 집행가능금액보다 클 수 없습니다.");
+								setAlertMsg("지급요청금액은 집행가능금액보다 클 수 없습니다.");
+								$("#paynReqtAmt").val(0);
+								return;
+							}
+
+							if($("#prePayChk").is(":checked")){
+								$("#advcAmo").val($("#paynReqtAmt").val());
+							}
+
+							var advcAmoPer = Math.floor(( Number($("#advcAmo").val().replace(/,/g, '')) / Number($("#paynReqtAmt").val().replace(/,/g, '')) ) * 100);
+							var mseAmtPer = Math.floor(( Number($("#mseAmt").val().replace(/,/g, '')) / Number($("#paynReqtAmt").val().replace(/,/g, '')) ) * 100);
+							var srplAmoPer = Math.floor(( Number($("#srplAmo").val().replace(/,/g, '')) / Number($("#paynReqtAmt").val().replace(/,/g, '')) ) * 100);
+
+							if(!isFinite(advcAmoPer) || isNaN(advcAmoPer)){
+								advcAmoPer = 0;
+							}
+							if(!isFinite(mseAmtPer) || isNaN(mseAmtPer)){
+								mseAmtPer = 0;
+							}
+							if(!isFinite(srplAmoPer) || isNaN(srplAmoPer)){
+								srplAmoPer = 0;
+							}
+
+							$("#advcAmoPer").text("("+addComma(advcAmoPer)+"%)");
+							$("#mseAmtPer").text("("+addComma(mseAmtPer)+"%)");
+							$("#srplAmoPer").text("("+addComma(srplAmoPer)+"%)");
+						}
+
+						//선금, 중도금, 잔금 change
+						function lfn_amtChange(){
+
+							var advcAmoPer = Math.floor(( Number($("#advcAmo").val().replace(/,/g, '')) / Number($("#paynReqtAmt").val().replace(/,/g, '')) ) * 100);
+							var mseAmtPer = Math.floor(( Number($("#mseAmt").val().replace(/,/g, '')) / Number($("#paynReqtAmt").val().replace(/,/g, '')) ) * 100);
+							var srplAmoPer = Math.floor(( Number($("#srplAmo").val().replace(/,/g, '')) / Number($("#paynReqtAmt").val().replace(/,/g, '')) ) * 100);
+
+							if(!isFinite(advcAmoPer) || isNaN(advcAmoPer)){
+								advcAmoPer = 0;
+							}
+							if(!isFinite(mseAmtPer) || isNaN(mseAmtPer)){
+								mseAmtPer = 0;
+							}
+							if(!isFinite(srplAmoPer) || isNaN(srplAmoPer)){
+								srplAmoPer = 0;
+							}
+
+							$("#advcAmoPer").text("("+addComma(advcAmoPer)+"%)");
+							$("#mseAmtPer").text("("+addComma(mseAmtPer)+"%)");
+							$("#srplAmoPer").text("("+addComma(srplAmoPer)+"%)");
+
+						}
+
+						//집행가능금액 조회
+						function lfn_getPsExcuAmt(mokCd, txitCd){
+
+							$("#mokCd").val(mokCd);
+							$("#txitCd").val(txitCd);
+
+							if( ($("#genPchsCnttReqtSlno").val() != null && $("#genPchsCnttReqtSlno").val() != "")
+									|| ($("#genWkcstPaynReqtSlno").val() != null && $("#genWkcstPaynReqtSlno").val() != "") ){
+								$("#paynYn").val("Y");
+							}else{
+								$("#paynYn").val("N");
+							}
+
+							$.ajax({
+								type:"post",
+								url : "/startkosmes-preview/yh_bsm103_004.do",
+								data: $("#frm").serialize(),
+								dataType:"json",
+								success:function(data){
+
+									var psExcuAmt = data.resultSVO.psExcuAmt;
+									psExcuAmt = psExcuAmt.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");		//세자리 마다 콤마 정규식
+
+									$("#psExcuAmt").val(psExcuAmt);
+
+								},
+								error:function(request,status,error){
+									//alert("집행가능금액 조회 중 오류가 발생했습니다.\n(오류코드:"+error+")");
+									setAlertMsg("집행가능금액 조회 중 오류가 발생했습니다.\n(오류코드:"+error+")");
+								}
+							});
+
+						}
+
+						//취소
+						function lfn_cancel(){
+
+							//구매계약
+							if($("#parentMenu").val() == "w"){
+								$("#frm").attr("action", "yh_bsm104_001.html");
+								$("#frm").submit();
+							}else{
+								$("#frm").attr("action", "yh_bsm103_001.html");
+								$("#frm").submit();
+							}
+
+						}
+
+						//추가정보 입력
+						function lfn_writeAdd(){
+
+							$("#paynMthDvCd").val($("input[name=rdoPaynMth]:checked").val());
+
+							if(yrWgFlag == "N"){
+								setAlertMsg("연간 사업비 지급한도는 최저연봉 이상으로 입력하세요.");
+								return;
+							}
+
+							if(!lfn_validate()){
+								return;
+							}
+
+							//2025-02-10 인건비 채용시, 기존or신규 상관없이 협약때 등록된 현물대상 직원은 사업비 대상이 되지 않도록 확인하는 로직 추가
+							if(!lfn_acthPaymCnfnValidate()){
+								return;
+							}
+
+							//2023-04-12 구매/계약 지급요청정보 인건비일 경우, 채용인력에 기존이력 여부가 1건 이상인지 확인하는 로직 추가
+							if(!lfn_hmfcValidate()){
+								return;
+							}
+
+							var mokCd = $("#mokSel option:selected").val();
+							$("#mokCd").val(mokCd);
+							var txitCd = $("#txitSel option:selected").val();
+							$("#txitCd").val(txitCd);
+
+							//선지급 여부 체크박스가 체크되어있으면
+							if($("#prePayChk").is(":checked")){
+								$("#pFstPayn").val("Y");
+							}else{
+								$("#pFstPayn").val("N");
+							}
+
+							//2024-06-19 소요금액이랑 구매계약승인이 받은 금액이 100% 일치하는 경우는 선지급 100%로 간주하여 pFstPayn 값을 변경해준다.
+							/*20250414 사업비 개정안을 통해 선금 이거나 선금+잔금은 무조건 70% 초과 불가능 하도록 수정,이하 코드를 주석해제시 선금100% 입력 가능
+							if( $("#reqiAmt").val() == $("#advcAmo").val() ){
+								$("#pFstPayn").val("Y");
+							}else{
+								$("#pFstPayn").val("N");
+							}
+							*/
+
+							if($("#chkLmtChckTgtAyn").is(":checked")){
+								$("#lmtChckTgtAyn").val("Y");
+							}else{
+								$("#lmtChckTgtAyn").val("N");
+							}
+
+							// 20230323 통신기기 여부
+							if($("#chkCmiEqpmAyn").is(":checked")){
+								$("#cmiEqpmAyn").val("Y");
+							}else{
+								$("#cmiEqpmAyn").val("N");
+							}
+
+							// 20230425 전문가 여부
+							if($("#chkExptAyn").is(":checked")){
+								$("#exptAyn").val("Y");
+							}else{
+								$("#exptAyn").val("N");
+							}
+
+							// 20250331 입교기업간 거래 여부(2026년부터 입교기업간 거래 금지)
+							if($("#chkErisBeetDlnAyn").is(":checked")){
+								$("#erisBeetDlnAyn").val("Y");
+							}else{
+								$("#erisBeetDlnAyn").val("N");
+							}
+
+							// 20260416 특정 물품 여부(딥테크 1기만 해당)
+							if($("#chkSpelAyn").is(":checked")){
+								$("#spelAyn").val("Y");
+							}else{
+								$("#spelAyn").val("N");
+							}
+
+							if($("#salAmt_guide").val() != null){
+								$("#salGuideAmt").val($("#salAmt_guide").val());
+							}
+
+							var targetForm = $("#frm :input");
+							$.each(targetForm, function(index,elem){
+								$(this).val($(this).val().replace(/,/g, ''));
+							});
+
+							//총액
+							var advcAmo = $('#advcAmo').val();
+							var mseAmt = $('#mseAmt').val();
+							var srplAmo = $('#srplAmo').val();
+							var tamt = Number(advcAmo.replace(/,/g, '')) + Number(mseAmt.replace(/,/g, '')) + Number(srplAmo.replace(/,/g, ''));
+							$('#tamt').val(tamt);
+
+							if($("#mokCd").val() == "005" && $("#txitCd").val() == "26"){		//창업사업화지원비(경영활동지원비)이면 무조건 경영활동비 사업비지급으로
+								lfn_goPaynAtvcstAdd();
+							}else if($("#mokCd").val() == "004" && $("#txitCd").val() == "09"){
+
+								//사업비지급 예정금액이 인건비산정기준액을 초과하는지 검사
+								var now = parseInt($("#wkcstPaynPrgAmt").val());
+								var ori = parseInt($("#wkcstPaynPrgAmtOri").val());
+
+								/*
+								if(now > ori){
+									setAlertMsg("사업비 지급예정금액이 인건비 산정기준액을 초과하였습니다.");
+									return;
+								}
+								*/
+								lfn_goPchsLbcstAdd();											//인건비는 무조건 인건비 구매계약으로
+							}else{
+								lfn_AddInfoDv();
+							}
+
+						}
+
+						function lfn_AddInfoDv(){
+
+							//이동화면 구분 조회 및 공통제약조건 체크(선금, 중도금 관련)
+							$.ajax({
+								type:"post",
+								url : "/startkosmes-preview/yh_bsm103_005.do",
+								data: $("#frm").serialize(),
+								dataType:"json",
+								success:function(data){
+
+									if(data.resultSVO.psCondYn != "Y"){
+										//alert("공통제약조건에 위배되어 진행할 수 없습니다.");
+										//alert(data.resultSVO.psCondYn);
+										setAlertMsg(data.resultSVO.psCondYn);
+										return;
+									}
+
+									if(data.resultSVO.lmtAmtChkRtn != "SUCCESS"){
+										setAlertMsg(data.resultSVO.lmtAmtChkRtn);
+										return;
+									}
+
+									if(data.resultSVO.paynPchsDv == "PCHS"){
+										//구매계약 추가정보 일반
+										lfn_goPchsAdd();
+									}else{
+										//사업비지급 추가정보 일반
+										lfn_goPaynAdd();
+									}
+
+								},
+								error:function(request,status,error){
+									//alert("이동화면 구분 조회 및 공통제약조건 체크 중 오류가 발생했습니다.\n(오류코드:"+error+")");
+									setAlertMsg("이동화면 구분 조회 및 공통제약조건 체크 중 오류가 발생했습니다.\n(오류코드:"+error+")");
+								}
+							});
+						}
+
+						function lfn_validate(){
+							// 전체
+							// 인건비인 경우, 집행가능금액을 체크하지 않는다. 21.04.07
+							//if($("#mokCd").val() == "004" && $("#txitCd").val() == "09"){
+							//	if($("#psExcuAmt").val() == 0) {
+							//		$("#salAmt").val(0);
+							//	}
+							//}else{
+								// 집행가능 금액이 있는지 체크한다.
+								//if($("#psExcuAmt").val() == 0) {
+								//	setAlertMsg("집행가능금액이 0원입니다. 해당 비목별 집행계획을 등록 및 승인 후 사용이 가능합니다.");
+								//	return false;
+								//}
+							//}
+
+							// 인건비인 경우 집행가능 금액과 인건비를 비교한다. 인건비 세목이 아닌 경우에는 사업비지급요청 금액 변경시 체크가 된다
+						/* 	if($("#psExcuAmt").val() <  $("#wkcstPaynPrgAmt").val()) {
+								setAlertMsg("사업비 지급 예정 금액이 집행가능 금액보다 클 수는 없습니다.");
+								return false;
+							} */
+
+							if($("#genPchsCnttReqtSlno").val() != null && $("#genPchsCnttReqtSlno").val() != ""){
+
+
+								if($("#mokSel option:selected").val() == "005" && $("#txitSel option:selected").val() == "26"){
+									// 지급수수료 - 경영활동비 제외
+								}else {
+									if($("#paynMthDvCd").val() == ""){
+										setAlertMsg("지급요청금액이 선금, 중도금, 잔금인지 선택하세요.");
+										return false;
+									}else{
+										if($("#paynMthDvCd").val() == "01"){
+											if( Number($("#paynReqtAmt").val().replace(/,/g, '')) > Number($("#advcAmo").val().replace(/,/g, '')) ){
+												setAlertMsg("지급요청금액이 선금보다 클 수 없습니다.");
+												return false;
+											}
+										}
+										if($("#paynMthDvCd").val() == "02"){
+											if( Number($("#paynReqtAmt").val().replace(/,/g, '')) > Number($("#mseAmt").val().replace(/,/g, '')) ){
+												setAlertMsg("지급요청금액이 중도금보다 클 수 없습니다.");
+												return false;
+											}
+										}
+										if($("#paynMthDvCd").val() == "03"){
+											if( Number($("#paynReqtAmt").val().replace(/,/g, '')) > Number($("#psPaynReqtAmt").val()) ){
+												setAlertMsg("지급요청금액이 잔여금액보다 클 수 없습니다.");
+												return false;
+											}
+										}
+									}
+								}
+
+								if( Number($("#psPaynReqtAmt").val()) < Number($("#paynReqtAmt").val().replace(/,/g, '')) ){
+									//alert("해당 세목으로 이미 지급된 금액과 현재 지급요청금액의 합이 신청가능금액을 초과하였습니다.\n지급요청금액을 "
+									//	+$("#psPaynReqtAmt").val().toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",")+"원 이하로 입력하세요.");
+									setAlertMsg("해당 세목으로 이미 지급된 금액과 현재 지급요청금액의 합이 신청가능금액을 초과하였습니다.\n지급요청금액을 "
+											+$("#psPaynReqtAmt").val().toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",")+"원 이하로 입력하세요.");
+									return false;
+								}
+							}
+
+							if(!gfn_validation($("select[name='mokSel']"), "비목", "required")) return false;
+							if(!gfn_validation($("select[name='txitSel']"), "세목", "required")) return false;
+							if($("#mokSel option:selected").val() != "004"){		//일반
+
+								if(!gfn_validation($("input[name='reqiAmt']"), "소요금액", "required;comma;maxlength:11")) return false;
+								if(!gfn_validation($("input[name='paynReqtAmt']"), "지급요청금액", "required;comma;maxlength:11")) return false;
+								if(Number($("#reqiAmt").val().replace(/,/g, '')) < 1){
+									//alert("소요금액은 0원 이상으로 입력해야 합니다.");
+									setAlertMsg("소요금액은 0원 이상으로 입력해야 합니다.");
+									return false;
+								}
+								if(Number($("#paynReqtAmt").val().replace(/,/g, '')) < 1){
+									//alert("지급요청금액은 0원 이상으로 입력해야 합니다.");
+									setAlertMsg("지급요청금액은 0원 이상으로 입력해야 합니다.");
+									return false;
+								}
+
+								// 2024-08-20 비목/세목에 상관없이 지급요청금액은 소요금액을 초과할 수 없도록 함.
+								if(Number($("#reqiAmt").val().replace(/,/g, '')) < Number($("#paynReqtAmt").val().replace(/,/g, ''))){
+									setAlertMsg("지급요청금액은 소요금액을 초과 할 수 없습니다.");
+									return false;
+								}
+
+								if($("#mokSel option:selected").val() == "005" && $("#txitSel option:selected").val() == "26"){
+
+									if(!gfn_validation($("select[name='mngtAtvcstPaynReqtMon']"), "경영활동비 지급월", "required")) return false;
+									if(Number($("#reqiAmt").val().replace(/,/g, '')) < Number($("#paynReqtAmt").val().replace(/,/g, ''))){
+										//alert("지급요청금액은 소요금액을 초과 할 수 없습니다.");
+										setAlertMsg("지급요청금액은 소요금액을 초과 할 수 없습니다.");
+										return false;
+									}
+
+									if(Number($("#paynReqtAmt").val().replace(/,/g, '')) > Number($("#monLmtAmt").val().replace(/,/g, ''))){
+										setAlertMsg("지급요청금액은 월 한도금액을 초과 할 수 없습니다.");
+										return false;
+									}
+
+								}else{
+
+									if(Number($("#advcAmo").val().replace(/,/g, '')) + Number($("#mseAmt").val().replace(/,/g, '')) + Number($("#srplAmo").val().replace(/,/g, '')) < 1){
+										//alert("선금, 중도금, 잔금의 합이 0원 으로 입력이 불가합니다.");
+										setAlertMsg("선금, 중도금, 잔금의 합이 0원 으로 입력이 불가합니다.");
+										return false;
+									}
+
+									//신규이면서 선금이 존재할 때는 지급요청금액과 선금, 중도금, 자금의 합이 같아야 한다. (구매계약으로 진행되는 신규건)
+									if($("#genPchsCnttReqtSlno").val() == null || $("#genPchsCnttReqtSlno").val() == ""){
+										if(Number($("#advcAmo").val().replace(/,/g, '')) + Number($("#mseAmt").val().replace(/,/g, '')) + Number($("#srplAmo").val().replace(/,/g, '')) != Number($("#paynReqtAmt").val().replace(/,/g, ''))){
+											//alert("선금이 존재하여 구매/계약으로 진행되는 건은 선금, 중도금, 잔금의 합이 지급요청금액과 같아야 합니다.");
+											setAlertMsg("선금이 존재하여 구매/계약으로 진행되는 건은 선금, 중도금, 잔금의 합이 지급요청금액과 같아야 합니다.");
+											return false;
+										}
+									}
+
+								}
+
+							}else{													//인건비
+								if(!gfn_validation($("input[name='epmtHmfcKorNm']"), "성명", "required;maxlength:20")) return false;
+								if(!gfn_validation($("input[name='lsyrMonDt']"), "생년월일", "required")) return false;
+								//if(!gfn_validation($("select[name='accrSel']"), "급여산정기준", "required")) return false;
+								if(!gfn_validation($("input[name='yrWg']"), "연간사업비 지급한도", "required;comma;maxlength:11")) return false;
+								//if(!gfn_validation($("input[name='mjrNm']"), "전공", "required;maxlength:20")) return false;
+								if(!gfn_validation($("input[name='labCnttBge']"), "근무시작일자", "required")) return false;
+								if(!gfn_validation($("input[name='chrgDtyTxt']"), "담당업무", "required;maxlength:200")) return false;
+								if(!gfn_validation($("input[name='salAmt']"), "월사업비지급한도", "required;comma;maxlength:11")) return false;
+								if(!gfn_validation($("input[name='wkcstPaynPrgAmt']"), "사업비지급 예정금액", "required;comma;maxlength:11")) return false;
+								if(Number($("#wkcstPaynPrgAmt").val().replace(/,/g, '')) > Number($("#salAmt").val().replace(/,/g, '')) ){
+									setAlertMsg("사업비 지급요청금액은 월사업비지급한도를 초과할 수 없습니다.");
+									return false;
+								}
+								if(Number($("#wkcstPaynPrgAmt").val().replace(/,/g, '')) > Number($("#salAmt_guide").val().replace(/,/g, '')) ){
+									setAlertMsg("사업비 지급요청금액은 월사업비지급한도를 초과할 수 없습니다.");
+									return false;
+								}
+								if($("#pshWrkTi").val() < 15){
+									setAlertMsg("주 15시간 미만 근로자는 채용승인이 불가합니다.");
+									return false;
+								}
+								if(!gfn_validation($("input[name='pshWrkTi']"), "주당 근무시간", "required;maxlength:11")) return false;
+								if(!gfn_validation($("select[name='legHmfcAyn']"), "기존인력 여부", "required")) return false;
+							}
+
+
+							//신규 일반 구매계약 신청시
+							if($("#genPchsCnttReqtSlno").val() == null || $("#genPchsCnttReqtSlno").val() == ""){
+								if($("#mokSel option:selected").val() != "004"){		//일반
+									//선금,잔금없이 중도금 불가능
+									if($("#advcAmo").val() == null || $("#advcAmo").val() == "0"){
+										if($("#srplAmo").val() == null || $("#srplAmo").val() == "0"){
+											if($("#mseAmt").val() != null && $("#mseAmt").val() != "0"){
+												setAlertMsg("중도금 100%는 신청이 불가합니다.");
+												return false;
+											}
+										}
+									}
+								}
+							}
+
+
+							return true;
+
+						}
+
+
+						//2025-02-10 협약때 등록된 현물대상 직원은 사업비 대상이 되지 않도록 확인하는 로직 추가
+						var rslt;
+						function lfn_acthPaymCnfnValidate(){
+
+							if($("input[name='epmtHmfcKorNm']") != null){
+
+								$.ajax({
+									type:"post",
+									async:false,
+									url : "/startkosmes-preview/yh_bsm104_015.do",
+									data: $("#frm").serialize(),
+									dataType:"json",
+									success:function(data){
+
+										rslt = data.resultSVO.acthPaymCnfnCnt;
+										if(rslt > 0){
+											setAlertMsg("현물대상 직원은 사업비 신청이 불가능합니다. <br>다른 직원으로 입력해 주세요.");
+											return false;
+										}
+
+									},
+									error:function(request,status,error){
+										setAlertMsg("구매/계약 승인요청 중 오류가 발생했습니다.\n(오류코드:"+error+")");
+									}
+								});
+
+								if(rslt == 0){ //현물직원 0명인 경우 진행
+									return true;
+								}
+
+							}else{
+								return true;
+							}
+						}
+
+						// 2023-04-11 기존인력일 경우에 1명만 인건비 신청 가능하도록 추가
+						var rlt;
+						function lfn_hmfcValidate(){
+
+							if($("select[name='legHmfcAyn']").val() == "Y"){
+
+								$.ajax({
+									type:"post",
+									async:false,
+									url : "/startkosmes-preview/yh_bsm104_014.do",
+									data: $("#frm").serialize(),
+									dataType:"json",
+									success:function(data){
+
+										rlt = data.resultSVO.legHmfcAynCnt;
+										if(rlt > 0){
+											setAlertMsg("기존 인력은 1명만 신청 가능합니다.");
+											return false;
+										}
+
+									},
+									error:function(request,status,error){
+										setAlertMsg("구매/계약 승인요청 중 오류가 발생했습니다.\n(오류코드:"+error+")");
+									}
+								});
+
+								if(rlt == 0){ //기존인력 0인경우 진행
+									return true;
+								}
+
+							}else{
+								return true;
+							}
+
+						}
+
+
+						//추가정보 입력 화면 (일반 구매계약)
+						function lfn_goPchsAdd(){
+
+							$("#frm").attr("action", "yh_bsm104_003.do");
+							$("#frm").submit();
+
+						}
+
+						//추가정보 입력 화면 (일반 사업비)
+						function lfn_goPaynAdd(){
+
+							//사업비의 추가 정보 입력 시 기존 genWkcstPaynReqtSlno는 넘기면 안됨
+							$("#genWkcstPaynReqtSlno").val("");
+
+							$("#frm").attr("action", "yh_bsm103_007.do");
+							$("#frm").submit();
+
+						}
+
+						//추가정보 입력 화면 (인건비 구매계약)
+						function lfn_goPchsLbcstAdd(){
+
+							$("#frm").attr("action", "yh_bsm104_007.do");
+							$("#frm").submit();
+						}
+
+						//추가정보 입력화면 (창업사업화지원비(경영활동비))
+						function lfn_goPaynAtvcstAdd(){
+
+							//사업비의 추가 정보 입력 시 기존 genWkcstPaynReqtSlno는 넘기면 안됨
+							$("#genWkcstPaynReqtSlno").val("");
+
+							$("#frm").attr("action", "yh_bsm103_021.do");
+							$("#frm").submit();
+
+						}
+
+						function lfn_getTxitCdDtl(){
+
+							if($("#txitCd").val() == '' || $("#txitCd").val() == null){
+								//alert("선택된 세목이 없습니다.");
+								setAlertMsg("선택된 세목이 없습니다.");
+								return;
+							}
+
+							//세목 정보 팝업
+							$.ajax({
+								type:"post",
+								url : "/startkosmes-preview/yh_bsm103_011.do",
+								data: $("#frm").serialize(),
+								dataType:"json",
+								success:function(data){
+
+									$("#pFcyr").text(data.resultSVO.txitCdDtl.fcyr);
+									$("#pYmFdtnMtacPedNm").text(data.resultSVO.txitCdDtl.ymFdtnMtacPedNm);
+									$("#pMokNm").text(data.resultSVO.txitCdDtl.mokNm);
+									$("#pTxitNm").text(data.resultSVO.txitCdDtl.txitNm);
+									$("#pSptTxt").html(data.resultSVO.txitCdDtl.sptTxt.replace(/\n/g, "<br/>"));
+									$("#pPaynLmtTxt").html(data.resultSVO.txitCdDtl.paynLmtTxt.replace(/\n/g, "<br/>"));
+									$("#pPaynTlmTxt").html(data.resultSVO.txitCdDtl.paynTlmTxt.replace(/\n/g, "<br/>"));
+									$("#pMtadTxt").html(data.resultSVO.txitCdDtl.mtadTxt.replace(/\n/g, "<br/>"));
+									if(data.resultSVO.txitCdDtl.otodCsgCnttTgtAyn == "Y"){
+										$("#pOtodCsgCnttTgtAyn").text("해당 됨");
+									}else{
+										$("#pOtodCsgCnttTgtAyn").text("해당사항 없음");
+									}
+									if(data.resultSVO.txitCdDtl.titRegAyn == "Y"){
+										$("#pTitRegAyn").text("해당 됨");
+									}else{
+										$("#pTitRegAyn").text("해당사항 없음");
+									}
+
+									lfn_makeFaq(data);
+
+									lpOpen('.detailPop');
+
+								},
+								error:function(request,status,error){
+									//alert("세목 정보 팝업 조회 중 오류가 발생했습니다.\n(오류코드:"+error+")");
+									setAlertMsg("세목 정보 팝업 조회 중 오류가 발생했습니다.\n(오류코드:"+error+")");
+								}
+							});
+
+						}
+
+						//세목 FAQ 그리기
+						function lfn_makeFaq(data){
+
+							$("#faqUl").empty();
+
+							var faqHtml = "";
+							for(var i=0; i<data.resultSVO.faqBoardList.length; i++){
+								faqHtml += "<li class=\"unite\">";
+								faqHtml += "	<div aria-controls=\"id\" class=\"expandTitle detailInfo\">";
+								faqHtml += "		<div class=\"title\">";
+								faqHtml += "			<button type=\"button\">";
+								faqHtml += "				<i class=\"badge\">";
+								faqHtml += "					<span class=\"bdgTxt question\">Q</span>";
+								faqHtml += "					<span class=\"hiddenText\">질문</span>";
+								faqHtml += "					<strong>"+data.resultSVO.faqBoardList[i].butxMclNm+" / "+data.resultSVO.faqBoardList[i].butxSmclNm+"</strong>";
+								faqHtml += "				</i>";
+								faqHtml += "				<span class=\"txt\">"+data.resultSVO.faqBoardList[i].notcWrtlNm+"</span>";
+								//faqHtml += "				<span class=\"icoCross\"></span>";
+								faqHtml += "			</button>";
+								faqHtml += "		</div>";
+								faqHtml += "	</div>";
+								faqHtml += "	<div id=\"\" class=\"expandContent faqContent\" aria-hidden=\"true\" tabindex=\"-1\" style=\"display: none;\">";
+								faqHtml += "		<div class=\"txt\">";
+								faqHtml += "			<span class=\"hiddenText\">답변</span>";
+								faqHtml += 				data.resultSVO.faqBoardList[i].butxDtlTxt;
+								faqHtml += "		</div>";
+								if(data.resultSVO.faqBoardList[i].atcFl != null && data.resultSVO.faqBoardList[i].atcFl != ""){
+									var atcFl = data.resultSVO.faqBoardList[i].atcFl.split("|");
+									faqHtml += "		<div class=\"detailInfo\">";
+									faqHtml += "			<div class=\"fileList\">";
+									faqHtml += "				<ul>";
+									for(var j=0; j<atcFl.length; j++){
+										var attrs = atcFl[j].split(":");
+										if(attrs[2] == "pdf"){
+											faqHtml += "					<li><a href=\"javascript:fn_egov_downFile('"+data.resultSVO.faqBoardList[i].atcFlId+"', '"+attrs[0]+"')\" class=\"icoFile ico05\" title=\""+attrs[1]+"다운로드\" >"+attrs[1]+"</a></li>";
+										}else if(attrs[2] == "hwp"){
+											faqHtml += "					<li><a href=\"javascript:fn_egov_downFile('"+data.resultSVO.faqBoardList[i].atcFlId+"', '"+attrs[0]+"')\" class=\"icoFile ico04\" title=\""+attrs[1]+"다운로드\" >"+attrs[1]+"</a></li>";
+										}else if(attrs[2] == "zip"){
+											faqHtml += "					<li><a href=\"javascript:fn_egov_downFile('"+data.resultSVO.faqBoardList[i].atcFlId+"', '"+attrs[0]+"')\" class=\"icoFile ico06\" title=\""+attrs[1]+"다운로드\" >"+attrs[1]+"</a></li>";
+										}else if(attrs[2] == "xls" || attrs[2] == "xlsx"){
+											faqHtml += "					<li><a href=\"javascript:fn_egov_downFile('"+data.resultSVO.faqBoardList[i].atcFlId+"', '"+attrs[0]+"')\" class=\"icoFile ico03\" title=\""+attrs[1]+"다운로드\" >"+attrs[1]+"</a></li>";
+										}else if(attrs[2] == "doc" || attrs[2] == "docx"){
+											faqHtml += "					<li><a href=\"javascript:fn_egov_downFile('"+data.resultSVO.faqBoardList[i].atcFlId+"', '"+attrs[0]+"')\" class=\"icoFile ico01\" title=\""+attrs[1]+"다운로드\" >"+attrs[1]+"</a></li>";
+										}else if(attrs[2] == "ppt" || attrs[2] == "pptx"){
+											faqHtml += "					<li><a href=\"javascript:fn_egov_downFile('"+data.resultSVO.faqBoardList[i].atcFlId+"', '"+attrs[0]+"')\" class=\"icoFile ico02\" title=\""+attrs[1]+"다운로드\" >"+attrs[1]+"</a></li>";
+										}else if(attrs[2] == "jpg" || attrs[2] == "jpeg" || attrs[2] == "bmp" || attrs[2] == "png"){
+											faqHtml += "					<li><a href=\"javascript:fn_egov_downFile('"+data.resultSVO.faqBoardList[i].atcFlId+"', '"+attrs[0]+"')\" class=\"icoFile ico07\" title=\""+attrs[1]+"다운로드\" >"+attrs[1]+"</a></li>";
+										}else{
+											faqHtml += "					<li><a href=\"javascript:fn_egov_downFile('"+data.resultSVO.faqBoardList[i].atcFlId+"', '"+attrs[0]+"')\" class=\"icoFile ico08\" title=\""+attrs[1]+"다운로드\" >"+attrs[1]+"</a></li>";
+										}
+
+									}
+									faqHtml += "				</ul>";
+									faqHtml += "			</div>";
+									faqHtml += "		</div>";
+								}
+							}
+							faqHtml += "	</div>";
+							faqHtml += "</li>";
+
+							if(data.resultSVO.faqBoardList.length < 1){
+								faqHtml += "<li class=\"unite\">등록된 FAQ가 없습니다.</li>";
+							}
+
+							$("#faqUl").append(faqHtml);
+						}
+
+
+						//인건비 - 사업비지급 예정금액 가져오기
+						function lfn_getWkcstPaynPrgAmt(){
+
+							//급여산정기준이나 근무시작일자가 값이 없을 때는 0원으로 세팅
+							/*
+							if( isEmpty($("#labCnttBge").val()) || isEmpty($("#accrSel option:selected").val()) ){
+								$("#wkcstPaynPrgAmt").val(0);
+								return;
+							}
+							*/
+
+							if( isEmpty($("#labCnttBge").val()) ){
+								$("#wkcstPaynPrgAmt").val(0);
+								return;
+							}
+
+							$("#pType").val("01");
+							$("#salPaynReqtMon").val($("#labCnttBge").val().substring(5, 7));	//사업비지급월은 근무시작일자의 월
+
+							$.ajax({
+								type:"post",
+								url : "/startkosmes-preview/yh_bsm103_013.do",
+								data: $("#frm").serialize(),
+								dataType:"json",
+								success:function(data){
+									//조회한 값과 월급여를 비교하여 작은 값을 사업비지급예정금액에 넣어준다.
+									if(Number(data.resultSVO.wkcstPaynPrgAmt) < Number(removeComma($("#salAmt").val())) ){
+										$("#wkcstPaynPrgAmt").val(data.resultSVO.wkcstPaynPrgAmt.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ","));
+									}else{
+										$("#wkcstPaynPrgAmt").val($("#salAmt").val());
+									}
+									$("#wkcstPaynPrgAmtOri").val($("#wkcstPaynPrgAmt").val());//인건비산정기준액. 한도체크에 사용
+
+								},
+								error:function(request,status,error){
+									//alert("사업비지급 예정금액 조회 중 오류가 발생했습니다.\n(오류코드:"+error+")");
+									setAlertMsg("사업비지급 예정금액 조회 중 오류가 발생했습니다.\n(오류코드:"+error+")");
+								}
+							});
+
+						}
+
+						//FAQ 팝업 첨부파일 다운로드
+						function fn_egov_downFile(atchFileId, fileSn){
+							window.open("/startkosmes-preview/cmm/fms/FileDownload.do?atchFileId="+atchFileId+"&fileSn="+fileSn+"");
+						}
+					</script>
+
+					<form id="frm" name="frm" method="post">
+						<input type="hidden" id="genWkcstPaynReqtSlno" name="genWkcstPaynReqtSlno" value="" />
+						<input type="hidden" id="genPchsCnttReqtSlno" name="genPchsCnttReqtSlno" value="" />
+						<input type="hidden" id="prodNm" name="prodNm" value="" />
+						<input type="hidden" id="pchsCnttRsnTxt" name="pchsCnttRsnTxt" value="" />
+						<input type="hidden" id="cnttCsgEtrRegNo" name="cnttCsgEtrRegNo" value="" />
+						<input type="hidden" id="cnttCsgEtrNm" name="cnttCsgEtrNm" value="" />
+						<input type="hidden" id="cnttCsgEtrBnrn" name="cnttCsgEtrBnrn" value="" />
+						<input type="hidden" id="psPaynReqtAmt" name="psPaynReqtAmt" value="" />
+						<input type="hidden" id="mokCd" name="mokCd" value="" />
+						<input type="hidden" id="txitCd" name="txitCd" value="" />
+						<input type="hidden" id="mokNm" name="mokNm" value="" />
+						<input type="hidden" id="txitNm" name="txitNm" value="" />
+						<input type="hidden" id="titlTxt" name="titlTxt" value="" />
+						<input type="hidden" id="exTxt" name="exTxt" value="" />
+						<input type="hidden" id="fcyr" name="fcyr" value="" />
+						<input type="hidden" id="julCd" name="julCd" value="015" />
+						<input type="hidden" id="accrDvCd" name="accrDvCd" value="" />
+						<input type="hidden" id="parentMenu" name="parentMenu" value="" />
+						<input type="hidden" name="pageIndex" id="pageIndex" value="" />
+						<input type="hidden" name="allTermYn" id="allTermYn" value="" />
+						<input type="hidden" name="schKnd" id="schKnd" value="" />
+						<input type="hidden" name="schWrd" id="schWrd" value="" />
+						<input type="hidden" name="schWkcstPaynStsCd" id="schWkcstPaynStsCd" value="" />
+						<input type="hidden" name="stdDt" id="stdDt" value="" />
+						<input type="hidden" name="endDt" id="endDt" value="" />
+
+						<input type="hidden" name="accrDvCdNm" id="accrDvCdNm" value="" />
+						<input type="hidden" name="pType" id="pType" value="" />
+						<input type="hidden" name="salPaynReqtMon" id="salPaynReqtMon" value="" />
+						<input type="hidden" name="pFstPayn" id="pFstPayn" value="" />
+
+						<input type="hidden" name="lmtChckTgtAyn" id="lmtChckTgtAyn" value="" />
+						<input type="hidden" name="cmiEqpmAyn" id="cmiEqpmAyn" value="" />
+						<input type="hidden" name="erisBeetDlnAyn" id="erisBeetDlnAyn" value="" />
+						<input type="hidden" name="spelAyn" id="spelAyn" value="" />
+						<input type="hidden" name="exptAyn" id="exptAyn" value="" />
+						<input type="hidden" name="paynYn" id="paynYn" value="" />
+						<input type="hidden" name="paynMthDvCd" id="paynMthDvCd" value="" />
+
+						<input type="hidden" name="wkcstPaynPrgAmtOri" id="wkcstPaynPrgAmtOri" value="" />
+
+						<input type="hidden" name="salGuideAmt" id="salGuideAmt" value="" />
+
+						<input type="hidden" name="tamt" id="tamt" value="" />
+
+						<input type="hidden" name="realAge" id="realAge" value="" />
+
+						<div class="innerFix">
+							<div class="headzone line">
+								<h2 class="h2_blind">사업(과제)관리 - 사업비 관리</h2>
+								<h3 class="contHeading" id="content">사업비 지급요청</h3>
+							</div>
+							<!-- //headzone -->
+							<div class="contentzone" style="margin:0px 0px 50px 0px;">
+								<!-- 본문 컨텐츠 시작 -->
+								<div class="flexWrap subHeading">
+									<p class="contTitle">기본정보</p>
+								</div>
+								<div class="boardWriteWrap">
+									<div class="formGrid">
+										<div class="row harf">
+											<div class="thcell">입교자명</div>
+											<div class="tdcell txtPd"></div>
+											<div class="thcell">기업명</div>
+											<div class="tdcell txtPd"></div>
+										</div>
+										<div class="row">
+											<div class="thcell">과제명</div>
+											<div class="tdcell txtPd"></div>
+										</div>
+										<div class="row">
+											<div class="thcell">과제내용</div>
+											<div class="tdcell txtPd"></div>
+										</div>
+									</div>
+								</div>
+								<!-- //boardWriteWrap -->
+
+								<div class="flexWrap subHeading">
+									<p class="contTitle">지급요청정보</p>
+								</div>
+								<div class="boardWriteWrap">
+									<div class="formGrid">
+										<div class="row">
+											<div class="thcell fixTop">
+												<p class="essential"><span class="findent">필수</span>비목</p>
+											</div>
+											<div class="tdcell">
+												<select id="mokSel" name="mokSel" class="dfsize">
+													<option value="" selected="selected">비목선택</option>
+
+													<option value="001" data-moknm="재료비">재료비</option>
+
+													<option value="002" data-moknm="외주용역비">외주용역비</option>
+
+													<option value="003" data-moknm="기계장치">기계장치</option>
+
+													<option value="004" data-moknm="인건비">인건비</option>
+
+													<option value="005" data-moknm="지급수수료">지급수수료</option>
+												</select>
+												<div class="infoWrap small" id="mokInfo">
+													<p class="txt">기계장치 비목 선택 시 아래의 경우 기자재 등록이 필요합니다.</p>
+													<ul>
+														<li>기자재구비가 50만원 이상인 경우</li>
+														<li>전산장비 및 통신기기 구매비인 경우(금액과 무관)</li>
+													</ul>
+												</div>
+											</div>
+										</div>
+										<div class="row half">
+											<div class="thcell">
+												<p class="essential"><span class="findent">필수</span>세목</p>
+											</div>
+											<div class="tdcell detailBtnWrap">
+												<select id="txitSel" name="txitSel" class="dfsize">
+													<option value="" selected="selected">세목선택</option>
+
+													<option class="txitOption" value="01" data-mokcd="001" data-fcyr="2023" data-txitnm="재료비" data-titltxt="" data-extxt="" data-advcInImpiAyn="Y">재료비</option>
+
+													<option class="txitOption" value="27" data-mokcd="005" data-fcyr="2023" data-txitnm="국내출장여비" data-titltxt="" data-extxt="" data-advcInImpiAyn="N">국내출장여비</option>
+
+													<option class="txitOption" value="03" data-mokcd="002" data-fcyr="2023" data-txitnm="시제품제작비" data-titltxt="" data-extxt="" data-advcInImpiAyn="N">시제품제작비</option>
+
+													<option class="txitOption" value="04" data-mokcd="002" data-fcyr="2023" data-txitnm="시험설비제작비" data-titltxt="" data-extxt="" data-advcInImpiAyn="N">
+														시험설비제작비
+													</option>
+
+													<option class="txitOption" value="05" data-mokcd="002" data-fcyr="2023" data-txitnm="시험생산금형비" data-titltxt="" data-extxt="" data-advcInImpiAyn="N">
+														시험생산금형비
+													</option>
+
+													<option class="txitOption" value="06" data-mokcd="003" data-fcyr="2023" data-txitnm="기자재구입비" data-titltxt="" data-extxt="" data-advcInImpiAyn="Y">기자재구입비</option>
+
+													<option class="txitOption" value="07" data-mokcd="003" data-fcyr="2023" data-txitnm="벤치마킹을 위한 제품 구매비" data-titltxt="" data-extxt="" data-advcInImpiAyn="Y">
+														벤치마킹을 위한 제품 구매비
+													</option>
+
+													<option class="txitOption" value="08" data-mokcd="003" data-fcyr="2023" data-txitnm="전산장비와 통신기기 구매비" data-titltxt="" data-extxt="" data-advcInImpiAyn="Y">
+														전산장비와 통신기기 구매비
+													</option>
+
+													<option class="txitOption" value="09" data-mokcd="004" data-fcyr="2023" data-txitnm="과제참여 인건비" data-titltxt="" data-extxt="" data-advcInImpiAyn="N">
+														과제참여 인건비
+													</option>
+
+													<option class="txitOption" value="10" data-mokcd="005" data-fcyr="2023" data-txitnm="기자재 사용료" data-titltxt="" data-extxt="" data-advcInImpiAyn="Y">
+														기자재 사용료
+													</option>
+
+													<option class="txitOption" value="11" data-mokcd="005" data-fcyr="2023" data-txitnm="전문기관시험/인증비" data-titltxt="" data-extxt="" data-advcInImpiAyn="N">
+														전문기관시험/인증비
+													</option>
+
+													<option class="txitOption" value="12" data-mokcd="005" data-fcyr="2023" data-txitnm="지재권 출원비" data-titltxt="" data-extxt="" data-advcInImpiAyn="N">
+														지재권 출원비
+													</option>
+
+													<option class="txitOption" value="13" data-mokcd="005" data-fcyr="2023" data-txitnm="기술 및 경영자문비" data-titltxt="" data-extxt="" data-advcInImpiAyn="N">
+														기술 및 경영자문비
+													</option>
+
+													<option class="txitOption" value="14" data-mokcd="005" data-fcyr="2023" data-txitnm="교육비" data-titltxt="" data-extxt="" data-advcInImpiAyn="N">교육비</option>
+
+													<option class="txitOption" value="15" data-mokcd="005" data-fcyr="2023" data-txitnm="기술서적 구입비" data-titltxt="" data-extxt="" data-advcInImpiAyn="Y">
+														기술서적 구입비
+													</option>
+
+													<option class="txitOption" value="16" data-mokcd="005" data-fcyr="2023" data-txitnm="세미나 및 학회참가비" data-titltxt="" data-extxt="" data-advcInImpiAyn="N">
+														세미나 및 학회참가비
+													</option>
+
+													<option class="txitOption" value="17" data-mokcd="005" data-fcyr="2023" data-txitnm="개별전시회 참가비" data-titltxt="" data-extxt="" data-advcInImpiAyn="N">
+														개별전시회 참가비
+													</option>
+
+													<option class="txitOption" value="18" data-mokcd="005" data-fcyr="2023" data-txitnm="카탈로그 및 포장디자인 제작비" data-titltxt="" data-extxt="" data-advcInImpiAyn="N">
+														카탈로그 및 포장디자인 제작비
+													</option>
+
+													<option class="txitOption" value="19" data-mokcd="005" data-fcyr="2023" data-txitnm="영상제작비" data-titltxt="" data-extxt="" data-advcInImpiAyn="N">영상제작비</option>
+
+													<option class="txitOption" value="20" data-mokcd="005" data-fcyr="2023" data-txitnm="홈페이지 및 온라인 쇼핑몰 제작비" data-titltxt="" data-extxt="" data-advcInImpiAyn="N">
+														홈페이지 및 온라인 쇼핑몰 제작비
+													</option>
+
+													<option class="txitOption" value="21" data-mokcd="005" data-fcyr="2023" data-txitnm="온라인쇼핑몰 입점비" data-titltxt="" data-extxt="" data-advcInImpiAyn="N">
+														온라인쇼핑몰 입점비
+													</option>
+
+													<option class="txitOption" value="22" data-mokcd="005" data-fcyr="2023" data-txitnm="광고비" data-titltxt="" data-extxt="" data-advcInImpiAyn="N">광고비</option>
+
+													<option class="txitOption" value="23" data-mokcd="005" data-fcyr="2023" data-txitnm="소비자반응 조사비" data-titltxt="" data-extxt="" data-advcInImpiAyn="N">
+														소비자반응 조사비
+													</option>
+
+													<option class="txitOption" value="24" data-mokcd="005" data-fcyr="2023" data-txitnm="회계처리비" data-titltxt="" data-extxt="" data-advcInImpiAyn="N">회계처리비</option>
+
+													<option class="txitOption" value="25" data-mokcd="005" data-fcyr="2023" data-txitnm="해외출장여비" data-titltxt="" data-extxt="" data-advcInImpiAyn="N">해외출장여비</option>
+
+													<option class="txitOption" value="26" data-mokcd="005" data-fcyr="2023" data-txitnm="경영활동비" data-titltxt="" data-extxt="" data-advcInImpiAyn="N">경영활동비</option>
+
+													<option class="txitOption" value="02" data-mokcd="002" data-fcyr="2023" data-txitnm="개발기획비" data-titltxt="" data-extxt="" data-advcInImpiAyn="N">개발기획비</option>
+												</select>
+
+												<label id="lmtChk" for="chkLmtChckTgtAyn" class="checkSingle infoSmall">
+													<input type="checkbox" name="chkLmtChckTgtAyn" id="chkLmtChckTgtAyn" /><span>귀금속 여부</span>
+												</label>
+
+												<label id="lmtChk2" for="chkCmiEqpmAyn" class="checkSingle infoSmall"> <input type="checkbox" name="chkCmiEqpmAyn" id="chkCmiEqpmAyn" /><span>통신기기 여부</span> </label>
+
+												<label id="lmtChk3" for="chkExptAyn" class="checkSingle infoSmall">
+													<input type="checkbox" name="chkExptAyn" id="chkExptAyn" /><span>전문가 여부(변호사, 변리사, 회계사)</span>
+												</label>
+
+												<!-- 2026년 협약 안내문 변경사항 적용 (입교기업간 거래 금지)
+							<label id="lmtChk4" for="chkErisBeetDlnAyn" class="checkSingle infoSmall">
+								<input type="checkbox" name="chkErisBeetDlnAyn" id="chkErisBeetDlnAyn"   ><span>입교기업간 거래 여부</span>
+							</label>
+							 -->
+
+												<label id="lmtChk5" for="chkSpelAyn" class="checkSingle infoSmall">
+													<input type="checkbox" name="chkSpelAyn" id="chkSpelAyn" /><span>특정 물품(카메라, 렌즈, CPU, GPU, RAM) 여부</span>
+												</label>
+
+												<button type="button" name="" id="id002_01" class="detailPopOpen lpOpen" onclick="javascript:lfn_getTxitCdDtl();">
+													<span class="hiddenText">세목 기준정보 안내 팝업 열기</span>
+												</button>
+												<font color="red">(※클릭하시면 상세 안내정보를 확인할 수 있습니다.)</font>
+											</div>
+											<div class="thcell" id="mngtMonTh">
+												<p>경영활동비 지급월</p>
+											</div>
+											<div class="tdcell" id="mngtMonTd">
+												<select id="mngtAtvcstPaynReqtMon" name="mngtAtvcstPaynReqtMon">
+													<option value="">선택</option>
+													<option value="01">01</option>
+													<option value="02">02</option>
+													<option value="03">03</option>
+													<option value="04">04</option>
+													<option value="05">05</option>
+													<option value="06">06</option>
+													<option value="07">07</option>
+													<option value="08">08</option>
+													<option value="09">09</option>
+													<option value="10">10</option>
+													<option value="11">11</option>
+													<option value="12">12</option>
+												</select>
+											</div>
+										</div>
+										<div class="row half" id="attendance">
+											<div class="thcell">인정 일수</div>
+											<div class="tdcell">
+												<div class="multiBox autoArray" style="width:283px;">
+													<div>
+														<span class="unit"><input type="text" name="attDayCnt" id="attDayCnt" class="dfsize" readonly="readonly" value="" /></span><span>일</span>
+													</div>
+												</div>
+											</div>
+											<div class="thcell" id="divMonLmtAmt">
+												<p>월 한도금액</p>
+											</div>
+											<div class="tdcell" id="mngtMonTd">
+												<div class="multiBox autoArray">
+													<div>
+														<span class="unit">
+															<input type="text" name="monLmtAmt" id="monLmtAmt" value="0" class="dfsize numberCommaOnly" readonly="readonly" />
+														</span>
+														<span class="unit">원</span>
+													</div>
+												</div>
+											</div>
+										</div>
+										<div class="row">
+											<div class="thcell">집행가능금액</div>
+											<div class="tdcell txtPd">
+												<div class="multiBox autoArray">
+													<div>
+														<span class="unit w50">일금</span
+														><span class="unit">
+															<input type="text" name="psExcuAmt" id="psExcuAmt" value="0" class="dfsize numberCommaOnly" readonly="readonly" />
+														</span>
+														<span class="unit">원</span>
+														<span class="mnone">* 동일 비목 집행가능금액</span>
+													</div>
+												</div>
+											</div>
+										</div>
+										<div id="regulDiv">
+											<div class="row">
+												<div class="thcell">
+													<p class="essential"><span class="findent">필수</span>소요금액</p>
+													<div id="vatDiv01">
+														<span class="infoSmall">(VAT 제외)</span>
+													</div>
+												</div>
+												<div class="tdcell txtPd">
+													<div class="multiBox autoArray">
+														<span class="unit w50">일금</span
+														><span class="unit">
+															<input type="text" name="reqiAmt" id="reqiAmt" value="0" class="dfsize numberCommaOnly" maxlength="10" onfocus="this.select()" />
+														</span>
+														<span class="unit">원</span>
+													</div>
+												</div>
+											</div>
+											<div class="row">
+												<div class="thcell">
+													<p class="essential"><span class="findent">필수</span>지급요청금액</p>
+													<div id="vatDiv02">
+														<span class="infoSmall">(VAT 제외)</span>
+													</div>
+												</div>
+												<div class="tdcell txtPd">
+													<div class="multiBox autoArray">
+														<span class="unit w50">일금</span
+														><span class="unit">
+															<input
+																type="text"
+																name="paynReqtAmt"
+																id="paynReqtAmt"
+																onblur="javascript:lfn_changePaynReqtAmt();"
+																value="0"
+																class="dfsize numberCommaOnly"
+																maxlength="10"
+																onfocus="this.select()"
+															/>
+														</span>
+														<span class="unit">원</span>
+													</div>
+												</div>
+											</div>
+											<div class="row">
+												<div class="thcell fixTop">
+													<p class="essential"><span class="findent">필수</span>지급방법</p>
+
+													<label id="lbPrePayChk" for="prePayChk" class="checkSingle infoSmall"> <input type="checkbox" name="prePayChk" id="prePayChk" /><span>선지급인 경우</span></label>
+												</div>
+												<div class="tdcell txtPd">
+													<div class="multiBox autoArray">
+														<span class="unit w50">선금</span
+														><span class="unit">
+															<input type="text" name="advcAmo" id="advcAmo" onblur="javascript:lfn_amtChange();" value="0" class="dfsize numberCommaOnly" maxlength="10" onfocus="this.select()" />
+														</span>
+														<span class="unit">원</span>
+														<span id="advcAmoPer">(0%)</span>
+														<span id="infoAdv">&nbsp;&nbsp;선지급 : 선금 100%인 경우</span>
+													</div>
+													<div class="multiBox autoArray">
+														<span class="unit w50">중도금</span
+														><span class="unit">
+															<input
+																type="text"
+																name="mseAmt"
+																id="mseAmt"
+																onblur="javascript:lfn_amtChange();"
+																value="0"
+																class="dfsize numberCommaOnly"
+																readonly="readonly"
+																maxlength="10"
+																onfocus="this.select()"
+															/>
+														</span>
+														<span class="unit">원</span>
+														<span id="mseAmtPer">(0%)</span>
+													</div>
+													<div class="multiBox autoArray">
+														<span class="unit w50">잔금</span
+														><span class="unit">
+															<input
+																type="text"
+																name="srplAmo"
+																id="srplAmo"
+																onblur="javascript:lfn_amtChange();"
+																value="0"
+																class="dfsize numberCommaOnly"
+																readonly="readonly"
+																maxlength="10"
+																onfocus="this.select()"
+															/>
+														</span>
+														<span class="unit">원</span>
+														<span id="srplAmoPer">(0%)</span>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+								<!-- //boardWriteWrap -->
+
+								<!-- 인건비 정보 -->
+
+								<style>
+									.formGrid .row .thcell.fullFixed {
+										width: 170px;
+									}
+								</style>
+
+								<div id="persDiv" style="padding:20px 0px 0px 0px;">
+									<div class="flexWrap subHeading">
+										<p class="contTitle">채용인력정보</p>
+									</div>
+									<div class="boardWriteWrap">
+										<div class="formGrid">
+											<div class="row harf">
+												<div class="thcell">
+													<p class="essential"><span class="findent">필수</span>성명</p>
+												</div>
+												<div class="tdcell">
+													<input type="text" name="epmtHmfcKorNm" id="epmtHmfcKorNm" class="dfsize" />
+												</div>
+												<div class="thcell">
+													<p class="essential"><span class="findent">필수</span>생년월일</p>
+												</div>
+												<div class="tdcell">
+													<div class="dateSetting">
+														<div class="datePC">
+															<div class="datePic">
+																<input type="text" name="lsyrMonDt" id="lsyrMonDt" value="" readonly="" class="inputDatepicker" />
+															</div>
+														</div>
+														<!-- //dataPC  -->
+														<div class="dateMobile">
+															<input type="date" name="mStartDate" id="mStartDate" value="" class="typeDate" />
+														</div>
+														<!-- //dateMobile -->
+													</div>
+													<span id="regAge" class="unit"></span>
+												</div>
+											</div>
+											<div class="row harf">
+												<!-- 
+				<div class="thcell">
+					<p class="essential"><span class="findent">필수</span>급여산정기준<br>(경력포함)</p>
+				</div>
+				<div class="tdcell detailBtnWrap">
+					<select id="accrSel" name="accrSel" class="dfsize">
+						<option value="" selected="selected">선택</option>
+						
+							<option value="01">1호(박사급 급여)</option>
+						
+							<option value="02">2호(석사급 급여)</option>
+						
+							<option value="03">3호(학사급 급여)</option>
+						
+							<option value="04">4호(학사미만)</option>
+						
+					</select>
+					<button type="button" name="" id="id002_02" class="detailPopOpen lpOpen" onclick="javascript:lpOpen('.detailPop02');"><span class="hiddenText">학력 경력 별 인건비 산정기준 팝업 열기</span></button>
+				</div>
+				 -->
+												<!-- 2025년 인건비 변경사항 적용 -->
+												<div class="thcell">
+													<p class="essential"><span class="findent">필수</span>연사업비 지급한도(계약연봉)</p>
+												</div>
+												<div class="tdcell detailBtnWrap">
+													<input type="text" name="yrWg" id="yrWg" value="0" class="dfsize numberCommaOnly" />
+													<button type="button" name="" id="btnHmfcInfo" class="detailPopOpen lpOpen" onclick="javascript:lpOpen('.detailPop04'); ">
+														<span class="hiddenText">인건비 산정기준 팝업 열기</span>
+													</button>
+													<span class="unit" style="color:red;" id="yrWgInfo">*최저연봉 25,882,560원(고용노동부)이상</span>
+												</div>
+												<div class="thcell">
+													<p class="essential"><span class="findent">필수</span>근무시작일자</p>
+												</div>
+												<div class="tdcell">
+													<div class="dateSetting">
+														<div class="datePC">
+															<div class="datePic">
+																<input type="text" name="labCnttBge" id="labCnttBge" value="" readonly="" class="inputDatepicker" />
+															</div>
+														</div>
+														<!-- //dataPC  -->
+														<div class="dateMobile">
+															<input type="date" name="mStartDate02" id="mStartDate02" value="" class="typeDate" />
+														</div>
+														<!-- //dateMobile -->
+													</div>
+												</div>
+											</div>
+											<div class="row harf">
+												<div class="thcell">
+													<p class="essential"><span class="findent">필수</span>월사업비지급한도<br /><span style="font-size:13px;">(주40시간기준)</span></p>
+												</div>
+												<div class="tdcell txtPd">
+													<div class="multiBox autoArray">
+														<div>
+															<span class="unit w50">일금</span>
+															<span class="unit">
+																<input type="text" name="salAmt" id="salAmt" value="0" class="dfsize numberCommaOnly" readonly="readonly" style="background-color: #f5f5f5;" />
+															</span>
+															<span class="unit">원</span>
+														</div>
+													</div>
+												</div>
+												<div class="thcell">
+													<p class="essential"><span class="findent">필수</span>담당업무</p>
+												</div>
+												<div class="tdcell">
+													<input type="text" name="chrgDtyTxt" id="chrgDtyTxt" class="dfsize" />
+												</div>
+											</div>
+											<div class="row harf">
+												<div class="thcell">
+													<p class="essential"><span class="findent">필수</span>월사업비지급한도<br /><span style="font-size:13px;">(주당 근무시간 연동)</span></p>
+												</div>
+												<div class="tdcell txtPd">
+													<div class="multiBox autoArray">
+														<div>
+															<span class="unit w50">일금</span>
+															<span class="unit">
+																<input type="text" name="" id="salAmt_guide" value="0" class="dfsize numberCommaOnly" readonly="readonly" style="background-color: #f5f5f5;" />
+															</span>
+															<span class="unit">원</span>
+														</div>
+													</div>
+												</div>
+
+												<div class="thcell">
+													<p class="essential"><span class="findent">필수</span>주당 근무시간</p>
+												</div>
+												<div class="tdcell txtPd">
+													<div class="multiBox autoArray">
+														<div>
+															<span class="unit">
+																<input type="text" name="pshWrkTi" id="pshWrkTi" value="0" class="dfsize numberOnly" />
+															</span>
+															<span class="unit">시간/주</span>
+														</div>
+													</div>
+												</div>
+											</div>
+
+											<div class="row harf">
+												<div class="thcell">
+													<p class="essential"><span class="findent">필수</span>사업비지급 요청금액</p>
+												</div>
+												<div class="tdcell txtPd">
+													<div class="multiBox autoArray">
+														<div>
+															<span class="unit w50">일금</span>
+															<span class="unit">
+																<input type="text" name="wkcstPaynPrgAmt" id="wkcstPaynPrgAmt" class="dfsize numberCommaOnly" value="0" />
+															</span>
+															<span class="unit">원&#47;월</span>
+														</div>
+													</div>
+												</div>
+
+												<div class="thcell">
+													<p class="essential"><span class="findent">필수</span>기존인력 여부</p>
+												</div>
+												<div class="tdcell txtPd">
+													<div class="multiBox autoArray">
+														<div>
+															<select id="legHmfcAyn" name="legHmfcAyn" class="dfsize">
+																<option value="" selected="selected">선택</option>
+																<option value="Y">기존인력</option>
+																<option value="N">신규인력</option>
+															</select>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+									<!-- //boardWriteWrap -->
+								</div>
+
+								<!-- 2025년 인건비 산정기준 이미지 팝업 -->
+								<div class="lpContainer inputPop detailPop04" style="display:none;" role="dialog" aria-modal="true">
+									<div class="lpWrap medium">
+										<div class="lpHead">
+											<p class="title">과제참여 인건비 산정 기준</p>
+										</div>
+										<div class="lpContent">
+											<div class="cellin align_c">
+												<img src="/startkosmes-preview/images/contents/hmfc_info2026.png" style="width:100%; height:850px;" alt="과제참여 인건비 산정 기준" />
+											</div>
+										</div>
+										<div class="btnWrap center">
+											<a href="javascript:;" class="btn lightblue" onclick="javascript:lpClose('.detailPop04');"><span>확인</span></a>
+										</div>
+										<button type="button" name="" id="" class="closeModal lpClose" onclick="javascript:lpClose('.detailPop04');">닫기</button>
+									</div>
+								</div>
+								<!-- //2025년 인건비 산정기준 이미지 팝업 -->
+
+								<div class="btnWrap center" style="margin:30px 0px 0px 0px;">
+									<a href="javascript:lfn_writeAdd();" class="btn lightblue"><span>추가정보 입력</span></a>
+									<!-- <button type="button" name="" id="id001" class="btn lightblue line lpOpen" onclick="javascript:lpOpen('.temporarySave01');"><span>임시저장</span></button> -->
+									<button type="button" name="" id="id002" class="btn darkgray" onclick="javascript:lpOpen('.cancel');"><span>취소</span></button>
+								</div>
+							</div>
+							<!-- //contentzone -->
+						</div>
+					</form>
+
+					<!-- //contentBody -->
+
+					<!-- 취소 모달-->
+					<div class="lpContainer cancel">
+						<div class="lpWrap small">
+							<div class="lpContent">
+								<div class="cellin align_c">
+									<i class="icoSymbol ico_info"></i>
+									<p>해당 내용을<br />취소 하시겠습니까?</p>
+								</div>
+							</div>
+							<div class="btnWrap center">
+								<button type="button" name="" class="btn darkgray" onclick="javascript:lpClose('.cancel');"><span>취소</span></button>
+								<button type="button" name="" class="btn lightblue" onclick="javascript:lfn_cancel();"><span>확인</span></button>
+							</div>
+						</div>
+					</div>
+					<!-- //취소 모달-->
+
+					<!-- 임시저장 모달01-->
+					<div class="lpContainer temporarySave01">
+						<div class="lpWrap small">
+							<div class="lpContent">
+								<div class="cellin align_c">
+									<i class="icoSymbol ico_info"></i>
+									<p>입력한 내용을 임시저장 하시겠습니까?</p>
+								</div>
+							</div>
+							<div class="btnWrap center">
+								<button type="button" name="" class="btn darkgray" onclick="javascript:lpClose('.temporarySave01');"><span>취소</span></button>
+								<button type="button" id="id003" class="btn lightblue" onclick="javascript:lpClose('.temporarySave01'); javascript:lpOpen('.temporarySave02');"><span>확인</span></button>
+							</div>
+						</div>
+					</div>
+					<!-- //임시저장 모달01-->
+
+					<!-- 임시저장 모달02-->
+					<div class="lpContainer temporarySave02">
+						<div class="lpWrap small">
+							<div class="lpContent">
+								<div class="cellin align_c">
+									<i class="icoSymbol ico_info"></i>
+									<p>임시저장 되었습니다.</p>
+								</div>
+							</div>
+							<div class="btnWrap center">
+								<button type="button" class="btn lightblue" onclick="javascript:lpClose('.temporarySave02');"><span>확인</span></button>
+							</div>
+						</div>
+					</div>
+					<!-- //임시저장 모달02-->
+
+					<!-- 세목 별 기준정보 팝업 -->
+					<div class="lpContainer inputPop fullPack detailPop" style="display:none;" role="dialog" aria-modal="true">
+						<div class="lpWrap big">
+							<div class="tabWrap" data-tab-label="WBS">
+								<!-- 기능 구현 탭  -->
+								<ul class="tabList" role="tablist">
+									<li class="current" role="none">
+										<button type="button" name="" id="" aria-controls="wbcin1" role="tab" aria-selected="true"><span>세목 별 기준정보</span></button>
+									</li>
+									<li role="none" class="">
+										<button type="button" name="" id="" aria-controls="wbcin2" role="tab" aria-selected="false"><span>FAQ</span></button>
+									</li>
+								</ul>
+								<div class="tabContents">
+									<div class="tabCont current" role="tabpanel" id="wbcin1" aria-expanded="true">
+										<div class="verticalFix">
+											<div class="boardWriteWrap">
+												<div class="formGrid">
+													<div class="row harf">
+														<p class="thcell">년도</p>
+														<p class="tdcell txtPd" id="pFcyr"></p>
+														<p class="thcell">기수</p>
+														<p class="tdcell txtPd" id="pYmFdtnMtacPedNm"></p>
+													</div>
+													<div class="row harf">
+														<p class="thcell">비목</p>
+														<p class="tdcell txtPd" id="pMokNm"></p>
+														<p class="thcell">세목</p>
+														<p class="tdcell txtPd" id="pTxitNm"></p>
+													</div>
+												</div>
+											</div>
+											<!-- //boardWriteWrap -->
+
+											<div class="boardWriteWrap">
+												<div class="formGrid">
+													<div class="row">
+														<p class="thcell">지원내용</p>
+														<div class="tdcell txtPd">
+															<p id="pSptTxt"></p>
+														</div>
+													</div>
+													<div class="row">
+														<p class="thcell">지급한도</p>
+														<p class="tdcell txtPd" id="pPaynLmtTxt"></p>
+													</div>
+													<div class="row">
+														<p class="thcell">지급기한</p>
+														<p class="tdcell txtPd" id="pPaynTlmTxt"></p>
+													</div>
+													<div class="row">
+														<p class="thcell">유의사항</p>
+														<div class="tdcell txtPd">
+															<ul class="list">
+																<li class="flexWrap"><span id="pMtadTxt"></span></li>
+															</ul>
+														</div>
+													</div>
+												</div>
+											</div>
+											<!-- //boardWriteWrap -->
+
+											<div class="boardWriteWrap">
+												<div class="formGrid">
+													<div class="row harf">
+														<p class="thcell">외주위탁 계약대상</p>
+														<p class="tdcell txtPd" id="pOtodCsgCnttTgtAyn"></p>
+														<p class="thcell">위탁기관 등록여부</p>
+														<p class="tdcell txtPd" id="pTitRegAyn"></p>
+													</div>
+												</div>
+											</div>
+											<!-- //boardWriteWrap -->
+										</div>
+										<!-- //verticalFix -->
+									</div>
+									<!-- //tabCont -->
+									<div class="tabCont" role="tabpanel" id="wbcin2" aria-expanded="false">
+										<div class="verticalFix">
+											<div class="expandListWrap faqListWrap">
+												<ul id="faqUl" class="expandList faqList"></ul>
+											</div>
+											<!-- //expandListWrap -->
+										</div>
+										<!-- //verticalFix -->
+									</div>
+									<!-- //tabCont -->
+								</div>
+								<!-- //tabContents -->
+							</div>
+
+							<div class="btnWrap center">
+								<button type="button" name="" class="btn lightblue" onclick="javascript:lpClose('.detailPop');"><span>확인</span></button>
+							</div>
+						</div>
+					</div>
+					<!-- //세목 별 기준정보 팝업 -->
+
+					<!-- 학,경력 별 인건비 산정기준 팝업 -->
+					<div class="lpContainer inputPop fullPack detailPop02" style="display:none;" role="dialog" aria-modal="true">
+						<div class="lpWrap big">
+							<div class="lpHead">
+								<p class="title">학&#47;경력 별 인건비 산정기준</p>
+							</div>
+							<div class="verticalFix">
+								<div class="boardListWrap buyCallPopList">
+									<div class="tableWrap01">
+										<div class="tableWrap01 scrollTable">
+											<table class="fixSize lineTable">
+												<caption>
+													학&#47;경력 별 인건비 산정기준 표
+												</caption>
+												<colgroup>
+													<col style="width:auto" />
+													<col style="width:22%" />
+													<col style="width:22%" />
+													<col style="width:22%" />
+													<col style="width:11%" />
+													<col style="width:11%" />
+												</colgroup>
+												<thead>
+													<tr>
+														<th scope="col" rowspan="2">급여산정기준</th>
+														<th scope="col" colspan="2">경력</th>
+														<th scope="col" colspan="3">기준보수</th>
+													</tr>
+													<tr>
+														<th scope="col">기업, 기관, 단체</th>
+														<th scope="col">국&#47;공익 연구기관</th>
+														<th scope="col">월 (원)</th>
+														<th scope="col" colspan="2">일할계산 (원)</th>
+													</tr>
+												</thead>
+												<tbody>
+													<tr>
+														<td rowspan="2">
+															1호(박사급 급여)
+															<input type="hidden" name="hAccrDvCd" id="hAccrDvCd_" 0 value="01" data-lbcst="3300000" />
+														</td>
+														<td rowspan="2">
+															<ul>
+																- 고등학교 졸업자 10년 이상, 전문대학졸업자7년 이상, 대학과정 이수자는 5년 이상,석사학위 소지자 3년 이상 해당분야 경력소지자<br />- 기타 동등한 경력이 있다고 인정되는
+																자(기술사, 기능장 등)
+															</ul>
+														</td>
+														<td rowspan="2">- 연구관 근무 경력이10년 이상인 자</td>
+														<td rowspan="2">3,300,000</td>
+														<td>30일 기준</td>
+														<td>110,000</td>
+													</tr>
+													<tr>
+														<td>31일 기준</td>
+														<td>106,451</td>
+													</tr>
+
+													<tr>
+														<td rowspan="2">
+															2호(석사급 급여)
+															<input type="hidden" name="hAccrDvCd" id="hAccrDvCd_" 1 value="02" data-lbcst="2750000" />
+														</td>
+														<td rowspan="2">
+															<ul>
+																- 고등학교 졸업자 7년 이상, 전문대학졸업자4년 이상, 대학과정 이수자는 2년 이상,해당분야 경력소지자
+															</ul>
+														</td>
+														<td rowspan="2">- 연구관 근무 경력이1년 이상인 자<br />- 연구사 근무 경력이6년 이상인 자</td>
+														<td rowspan="2">2,750,000</td>
+														<td>30일 기준</td>
+														<td>91,666</td>
+													</tr>
+													<tr>
+														<td>31일 기준</td>
+														<td>88,709</td>
+													</tr>
+
+													<tr>
+														<td rowspan="2">
+															3호(학사급 급여)
+															<input type="hidden" name="hAccrDvCd" id="hAccrDvCd_" 2 value="03" data-lbcst="2200000" />
+														</td>
+														<td rowspan="2">
+															<ul>
+																- 고등학교 졸업자 5년 이상, 전문대학졸업자2년 이상 해당분야 경력소지자
+															</ul>
+														</td>
+														<td rowspan="2">- 연구사 근무 경력이1년 이상인 자</td>
+														<td rowspan="2">2,200,000</td>
+														<td>30일 기준</td>
+														<td>73,333</td>
+													</tr>
+													<tr>
+														<td>31일 기준</td>
+														<td>70,967</td>
+													</tr>
+
+													<tr>
+														<td rowspan="2">
+															4호(학사미만)
+															<input type="hidden" name="hAccrDvCd" id="hAccrDvCd_" 3 value="04" data-lbcst="2020000" />
+														</td>
+														<td rowspan="2">
+															<ul>
+																-
+															</ul>
+														</td>
+														<td rowspan="2">-기능직</td>
+														<td rowspan="2">2,020,000</td>
+														<td>30일 기준</td>
+														<td>67,333</td>
+													</tr>
+													<tr>
+														<td>31일 기준</td>
+														<td>65,161</td>
+													</tr>
+												</tbody>
+											</table>
+										</div>
+									</div>
+									<!-- //boardListWrap -->
+								</div>
+								<!-- //verticalFix -->
+							</div>
+							<div class="btnWrap center">
+								<button type="button" name="" class="btn lightblue" onclick="javascript:lpClose('.detailPop02');"><span>확인</span></button>
+							</div>
+							<button type="button" name="" id="" class="closeModal lpClose" onclick="javascript:lpClose('.detailPop02');">닫기</button>
+						</div>
+						<!-- //학,경력 별 인건비 산정기준 팝업  -->
+						<!-- 2026.11.17 수정(UI 미러) - 운영 원본에 빠진 닫는 태그 2개 추가 (본문 안쪽 칸 · contentBody) -->
+					</div>
+				</div>
+			</div>
+		</div>
+		<!--  //contentsWrap  -->
+
+		<!-- footer -->
+
+		<script>
+
+			//history.pushState(null, null, '');
+			//window.onpopstate = function(event) {  //뒤로가기 이벤트를 캐치합니다.
+			//    history.back();
+			//    //console.log('뒤로가기 체크');
+			//};
+
+			function goBack() {
+				history.go(-1);
+
+			}
+		</script>
+		<div class="footerWrap">
+			<a href="javascript:goBack();" data-rel="back" class="historyBack onMobile"><span class="findent">이전 페이지</span></a>
+
+			<div class="siteMenu">
+				<div class="innerFix">
+					<div class="siteGroup">
+						<ul class="insite">
+							<li><a class="personalLink" href="https://kosmes.or.kr/nsh/SH/IFS/SHIFS007M0.do" target="_blank">개인정보처리방침</a></li>
+							<li><a href="/startkosmes-preview/yh_ifu020_001.html">회원이용약관</a></li>
+							<li><a href="/startkosmes-preview/yh_ifu040_001.html">저작권정책</a></li>
+							<li><a href="/startkosmes-preview/yh_ifu030_001.html">이메일무단수집거부</a></li>
+							<!-- <li><a href="/startkosmes-preview/yh_ysi060_001.html">오시는길</a></li> -->
+							<li><a href="/startkosmes-preview/yh_ysi080_001.html">문의처</a></li>
+							<li><a href="/startkosmes-preview/yh_ifu001_001.html">홈페이지 이용안내</a></li>
+						</ul>
+					</div>
+					<div class="familyGroup">
+						<div class="linkList slideUp">
+							<button type="button" name="w3c_fix_id_10" id="w3c_fix_id_10" aria-expanded="false" class="toggleBtn">소속기관 홈페이지</button>
+							<ul class="list">
+								<li><a href="http://hp.kosmes.or.kr" title="새창열림" target="_blank">중소벤처기업진흥공단</a></li>
+								<li><a href="http://ssup.kosmes.or.kr" title="새창열림" target="_blank">중소벤처기업연수원</a></li>
+								<li><a href="https://www.sbcplan.or.kr" title="새창열림" target="_blank">내일채움공제사업</a></li>
+								<li><a href="https://www.exportvoucher.com" title="새창열림" target="_blank">수출바우처사업</a></li>
+								<li><a href="http://nara.kosmes.or.kr/newshome/mtnmain.php" title="새창열림" target="_blank">기업나라</a></li>
+								<li><a href="https://cyber.kosmes.or.kr/cyber_new/index_new.jsp" title="새창열림" target="_blank">이러닝연수</a></li>
+								<li><a href="https://kr.gobizkorea.com/kruser/main.do" title="새창열림" target="_blank">고비즈코리아</a></li>
+								<li><a href="https://bigdata.kosmes.or.kr" title="새창열림" target="_blank">비즈패스파인더</a></li>
+							</ul>
+						</div>
+
+						<div class="linkList slideUp">
+							<button type="button" name="w3c_fix_id_11" id="w3c_fix_id_11" aria-expanded="false" class="toggleBtn">유관기관 홈페이지</button>
+							<ul class="list">
+								<li><a href="https://www.mss.go.kr" title="새창열림" target="_blank">중소벤처기업부</a></li>
+								<li><a href="https://www.k-startup.go.kr" title="새창열림" target="_blank">K-스타트업</a></li>
+								<li><a href="https://www.tipa.or.kr" title="새창열림" target="_blank">중소기업기술정보진흥원</a></li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="footer">
+				<div class="innerFix">
+					<div class="footerImgBox">
+						<a href="/startkosmes-preview/" class="logo">재도전 통합지원 플랫폼</a>
+						<a class="awardLogo" href="https://www.i-award.or.kr/web/prize/2024/Awarded01.aspx" target="_blank">
+							<img src="/startkosmes-preview/images/common/webAwardLogo.png" alt="WEB AWARD 24 WINNER" />
+						</a>
+					</div>
+					<div class="address">
+						<p>15432 경기도 안산시 단원구 연수원로87 중소벤처기업연수원 內 (원곡동 931)</p>
+						<p class="copyright">COPYRIGHTS© 2024 KOSME. ALL RIGHTS RESERVED.</p>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- //#wrapper -->
+	</body>
+</html>

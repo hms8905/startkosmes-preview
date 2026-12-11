@@ -1,0 +1,167 @@
+/* 2026.12.03 추가 - 재도전 자가진단 결과 보고서 팝업 (Figma AI자가진단 보고서 1241:1199 · 1246:1845 · 1250:2357)
+   보고서 한 쪽은 시안 크기(1588×2246, A4 2배) 그대로 만들고 팝업에서는 zoom 으로 축소, 인쇄는 쪽마다 A4 한 장 */
+.rptPop .lpWrap {top:32px; max-width:1024px; margin-bottom:32px;}
+.rptPop .rptTop {display:flex; align-items:center; gap:12px; padding-right:40px;}
+.rptPop .rptTop .title {flex:1 1 0; font-size:22px; font-weight:700; color:#222;}
+.rptPop .lpWrap .closeModal {top:24px;} /* 인쇄 버튼 줄(높이 32)과 가운데 맞춤 */
+.rptPop .rptPages {margin-top:20px; background:#e9e9e9;}
+.rptPop .rptPage + .rptPage {margin-top:40px;}
+.rptPage {position:relative; overflow:hidden; width:1588px; height:2246px; background:#fff; color:#444; font-size:20px; line-height:1.5; letter-spacing:-0.06em;}
+.rptPage p, .rptPage strong, .rptPage th, .rptPage td {letter-spacing:-0.06em;}
+/* 표지 */
+.rptCover .band {position:absolute; left:-306.29px; top:-30.77px; width:1707.92px;}
+.rptCover .logo {position:absolute; left:150px; top:157px; width:281.18px;}
+.rptCover .lead {position:absolute; left:150px; top:372px; font-size:52px; font-weight:600; line-height:normal; color:#333;}
+.rptCover .main {position:absolute; left:150px; top:456px; font-size:120px; font-weight:800; line-height:1.3; color:#003994;}
+.rptCover .sub {position:absolute; left:150px; top:604px; font-size:100px; font-weight:500; line-height:1.3; color:#333;}
+.rptCover .badge {position:absolute; left:150px; top:764px; padding:12px 24px; border-radius:50px; background:linear-gradient(90deg, #ef6e1b, #ffa500); font-size:34px; font-weight:700; line-height:1.5; color:#fff;}
+.rptCover .icons {position:absolute; left:510px; top:946px; width:470.14px;}
+.rptCover .info {position:absolute; left:150px; top:1228px; display:grid; grid-template-columns:135px auto; row-gap:9px; font-size:28px; line-height:44px; color:#666;}
+.rptCover .info dt {font-weight:700;}
+.rptCover .illust {position:absolute; left:712px; top:1347.86px; width:749px;}
+.rptCover .kosme {position:absolute; left:938px; top:2041px; width:500px;}
+/* 본문 쪽 공통 : 머리글 · 바닥글 */
+.rptPage .rptHead {position:absolute; left:0; top:0; display:flex; align-items:flex-end; justify-content:space-between; width:100%; height:260px; padding:0 80px 40px; background:#fcbf2c; box-sizing:border-box;}
+.rptPage .rptHead .mark {display:flex; align-items:flex-end; gap:33px;}
+.rptPage .rptHead .mark img {width:118px;}
+.rptPage .rptHead .mark p {font-size:32px; font-weight:600; line-height:normal; color:#666;}
+.rptPage .rptHead .mark strong {display:block; margin-top:8px; font-size:52px; font-weight:700; line-height:normal; color:#252525;}
+.rptPage .rptHead .icons {width:236.14px;}
+.rptPage .rptRunHead {position:absolute; left:80px; top:50px; width:1428px; padding-bottom:20px; border-bottom:1px solid #666; font-size:15px; color:#666;}
+.rptPage .rptFoot {position:absolute; left:80px; bottom:50px; display:flex; justify-content:space-between; width:1428px; padding-top:20px; border-top:1px solid #666; font-size:15px; color:#666;}
+.rptPage .rptFoot span {width:200px;}
+.rptPage .rptFoot span:nth-child(2) {text-align:center;}
+.rptPage .rptFoot span:last-child {text-align:right;}
+.rptPage .rptBody {position:absolute; left:80px; top:320px; display:flex; flex-direction:column; gap:60px; width:1428px;}
+.rptPage .rptRunHead ~ .rptBody {top:153px;}
+/* 제목 · 소제목 */
+.rptBody .pageTitle {font-size:40px; font-weight:700; color:#000;}
+.rptBody .barTitle {padding:16px 0; border-radius:30px 30px 0 0; background:#f47a00; font-size:28px; font-weight:700; color:#fff; text-align:center;}
+.rptBody .secTitle {font-size:28px; font-weight:700; color:#252525;}
+.rptBody .secTitle em {margin-right:8px; font-style:normal; color:#fcbf2c;}
+.rptBody .secTitle.orange {color:#ff6a00;}
+.rptBody .dotTitle {display:flex; align-items:center; gap:8px; font-size:22px; font-weight:700; color:#252525;}
+.rptBody .dotTitle::before {content:""; width:16px; height:16px; border-radius:50%; background:#fcbf2c;}
+.rptBody .sec {display:flex; flex-direction:column; gap:24px;}
+.rptBody .sub {display:flex; flex-direction:column; gap:20px;}
+.rptBody .subs {display:flex; flex-direction:column; gap:30px;}
+/* 표 */
+.rptBody table {width:100%; border-collapse:collapse; table-layout:fixed;}
+.rptBody th, .rptBody td {height:58px; padding:8px 12px; border-bottom:1px solid #d9d9d9; font-size:20px; font-weight:600; line-height:1.5; color:#444; text-align:center;}
+.rptBody th {background:#f4f5f6; color:#131416;}
+.rptBody .infoTable {border-top:1px solid #c8c8c8;}
+.rptBody .infoTable th, .rptBody .infoTable td {border-bottom-color:#c8c8c8;}
+.rptBody .basicTable td {text-align:left;}
+.rptBody .scoreTable th, .rptBody .scoreTable td {border-bottom-color:#c8c8c8;}
+.rptBody .scoreTable thead th {font-weight:700;}
+.rptBody .scoreTable td {height:54px;}
+.rptBody .scoreTable .up, .rptBody .scoreTable .down {display:inline-flex; align-items:center; gap:12px; color:#0b78cb;}
+.rptBody .scoreTable .down {color:#de3412;}
+.rptBody .scoreTable .up::before, .rptBody .scoreTable .down::before {content:""; width:24px; height:24px; background:url(/startkosmes-preview/images/contents/rcdReport/rpt_arrow_up.svg) no-repeat 2px 4px / 20px 17px;}
+.rptBody .scoreTable .down::before {background-image:url(/startkosmes-preview/images/contents/rcdReport/rpt_arrow_down.svg);}
+/* 유형 카드 (아이콘 + 유형명 + 설명) */
+.rptBody .typeCard {display:flex; align-items:center; gap:40px; padding:40px; border:2px solid #d9d9d9; border-radius:20px; background:#fff;}
+.rptBody .typeCard.on {border-color:#f47a00; background:linear-gradient(0deg, #ffebdc, #fff); box-shadow:0 0 1px rgba(0, 0, 0, 0.08), 0 8px 8px rgba(0, 0, 0, 0.12);}
+.rptBody .typeCard img {flex:none; width:316px; height:211px; object-fit:cover;}
+.rptBody .typeCard div {display:flex; flex:1 1 0; flex-direction:column; gap:24px;}
+.rptBody .typeCard strong {font-size:32px; font-weight:700; line-height:32px; color:#003994;}
+.rptBody .typeCard p {font-size:20px; font-weight:400; color:#666;}
+/* 막대 차트 카드 (Chart.js) */
+.rptBody .chartRow {display:flex; gap:20px;}
+.rptBody .chartRow > .sub {flex:none;}
+.rptBody .chartCard {display:flex; flex-direction:column; align-items:center; gap:40px; padding:60px 50px; border:2px solid #d9d9d9; border-radius:20px; background:#fff;}
+.rptBody .chartLegend {display:flex; gap:40px;}
+.rptBody .chartLegend span {display:flex; align-items:center; gap:8px; font-size:20px; font-weight:600;}
+.rptBody .chartLegend span::before {content:""; width:30px; height:30px; border-radius:8px; background:#9a9a9a;}
+.rptBody .chartLegend span.curr::before {background:#f47a00;}
+.rptBody .chartCard canvas {display:block;}
+/* 이전사업 실패유형 쪽 (Figma 313:1270 · 1010:10319 · 1021:8209 · 1037:9046 · 1037:9550 · 1037:9748 · 1386:1394) */
+.rptBody .pageTitle em {font-style:normal; color:#003994;}
+.rptBody .plainTitle {font-size:28px; font-weight:700; color:#252525;}
+.rptBody .barTitle.thin {padding:10px 0;}
+.rptBody .secGroup {display:flex; flex-direction:column; gap:40px;}
+.rptBody .lineTop {border-top:1px solid #d9d9d9;}
+.rptBody .txtTable td {font-weight:400; color:#666; text-align:left;}
+.rptBody .txtTable td.c {font-weight:600; color:#444; text-align:center;}
+.rptBody .gridTable thead th {font-weight:700; border-bottom-color:#ececec;}
+.rptBody .gridTable td {height:54px; border-left:1px solid #d9d9d9;}
+.rptBody .gridTable td.first {border-left:0;}
+.rptBody .gridTable td.sub {font-weight:400; color:#666;}
+.rptBody .typeCard.wide {padding-right:100px;}
+.rptBody .typeCard.col {flex-direction:column; justify-content:flex-start; gap:40px; height:600px; padding:60px 40px; text-align:center;}
+.rptBody .typeCard.col div {flex:none; width:100%;}
+.rptBody .typeChips {display:flex; gap:12px;}
+.rptBody .typeChips span {padding:12px 24px; border-radius:50px; background:linear-gradient(90deg, #ef6e1b, #ffa500); font-size:20px; font-weight:700; color:#fff;}
+.rptBody .stageTitle {display:flex; align-items:center; gap:10px; font-size:28px; font-weight:700; color:#252525;}
+.rptBody .stageTitle span {display:flex; align-items:center; height:32px; padding:2px 20px; border-radius:24px; background:#444; font-size:17px; color:#fff; box-sizing:border-box;}
+.rptBody .lvl {display:inline-flex; align-items:center; height:28px; padding:0 8px; border-radius:4px; background:#0b78cb; font-size:19px; font-weight:400; color:#fff;}
+.rptBody .lvl.good {background:#228738;}
+.rptBody .lvl.bad {background:#d63d4a;}
+.rptBody .explainRow, .rptBody .radarRow {display:flex; gap:30px;}
+.rptBody .sub.stage {gap:24px;}
+.rptBody .explainRow > .sub:first-child {flex:none; width:600px;}
+.rptBody .explainRow > .sub:last-child, .rptBody .radarRow > .sub {flex:1 1 0; min-width:0;}
+.rptBody .radarRow > .sub {gap:24px;}
+.rptBody .radarCard {display:flex; align-items:center; justify-content:center; padding:40px; border:2px solid #f47a00; border-radius:20px; background:#fff; box-sizing:border-box;}
+.rptBody .radarCard canvas {display:block;}
+/* 범주별 점수 목록 + 레이더 */
+.rptBody .scoreRow {display:flex; gap:24px;}
+.rptBody .scoreList {display:flex; flex:none; flex-direction:column; gap:10px; width:767px;}
+.rptBody .scoreList li {display:flex; align-items:center; justify-content:space-between; height:76px; padding:0 40px; border-radius:10px; background:#f4f5f6; opacity:0.8; box-sizing:border-box;}
+.rptBody .scoreList span {font-size:20px; font-weight:700; color:#1f1f1f;}
+.rptBody .scoreList strong {font-size:22px; font-weight:700; color:#252525;}
+.rptBody .scoreRow .radarCard {flex:none; width:637px; padding:0 40px;}
+/* 멘토링 상자 (주황 제목 바 + 연한 노랑 본문), 앞 쪽에서 이어지는 본문은 상자만 */
+.rptBody .mentor {display:flex; flex-direction:column;}
+.rptBody .mentorBox {display:flex; flex-direction:column; gap:12px; padding:32px; border:2px solid #f47a00; border-radius:0 0 20px 20px; background:#fffbf2; font-size:20px; color:#666;}
+@media screen and (max-width:768px) {
+	.rptPop .rptTop .title {font-size:16px; white-space:nowrap;}
+	.rptPop .lpWrap .closeModal {top:22px;} /* 모바일 버튼 줄 높이 28 */
+}
+/* 인쇄 (보고서 파일을 iframe 으로 불러와 인쇄) : 1588px 쪽을 A4 폭(약 794px)으로 줄이고 쪽마다 새 장, 배경색도 인쇄 */
+.rptPrintFrame {position:fixed; right:0; bottom:0; width:0; height:0; border:0;}
+@media print {
+	@page {size:A4; margin:0;}
+	html, body {margin:0; padding:0; background:#fff;}
+	.rptPages {zoom:0.4995;}
+	.rptPage {break-after:page; -webkit-print-color-adjust:exact; print-color-adjust:exact;}
+	.rptPage:last-child {break-after:auto;}
+}
+
+/* 심리적 상황 쪽 (Figma 1478:1401) */
+.rptMind .rptBody > .secGroup {gap:60px;}
+.rptMind .typeCard.on {box-shadow:none;}
+.rptMind .rptMindTable th, .rptMind .rptMindTable td {height:54px; border-bottom:1px solid #d9d9d9; border-left:1px solid #d9d9d9;}
+.rptMind .rptMindTable thead tr:first-child th:first-child, .rptMind .rptMindTable tbody th {border-left:0;}
+.rptMind .rptMindTable thead th {height:58px; font-weight:700;}
+.rptMind .rptMindTable tbody th {font-weight:600; color:#444;}
+.rptMind .rptMindTable .rptMindDetail {font-weight:400; color:#666;} /* 세부분류 : .sub 는 다른 규칙과 겹쳐 따로 둠 */
+
+/* 심리적 상황 산점도 · 창업자 역량 쪽 (Figma 1478:2201) */
+.rptMindOverview {display:flex; align-items:stretch; gap:24px;}
+.rptMindOverview .rptMindOverviewScores {width:566px;}
+.rptMindOverview .rptMindOverviewScores li {flex:1 1 0; height:auto;}
+.rptMindOverview .rptMindOverviewScores .rptMindOverviewResult {border:2px solid #f47a00; background:#fff;}
+.rptMindOverview .rptMindOverviewResult strong {color:#ff6a00;}
+.rptMindScatterCard {box-sizing:border-box; display:flex; flex:none; flex-direction:column; align-items:center; gap:20px; width:838px; padding:30px 50px 40px; border:2px solid #d9d9d9; border-radius:20px; background:#fff;}
+.rptMindScatterLegend {display:flex; justify-content:center; gap:40px;}
+.rptMindScatterLegend span {display:flex; align-items:center; gap:8px; font-size:20px; font-weight:600;}
+.rptMindScatterLegend span::before {content:""; width:30px; height:30px; border-radius:8px; background:#9b70ff;}
+.rptMindScatterLegend span:last-child::before {background:#052aa4;}
+.rptMindScatter {display:block;}
+
+
+/* 지원 사업 연계 추천 쪽 (Figma 1482:3274) */
+.rptSupport .rptBody {gap:24px;}
+.rptSupportRecommendation {display:flex; align-items:center; height:124px; padding:0 40px; border:2px solid #f47a00; border-radius:20px; background:linear-gradient(90deg, #fff, #ffebdc);}
+.rptSupportRecommendation > p {font-size:20px; font-weight:700; color:#1f1f1f;}
+.rptSupportRecommendation > div {display:flex; flex:1; justify-content:center; align-items:center; gap:20px;}
+.rptSupportRecommendation strong {font-size:32px; line-height:32px; font-weight:700; color:#252525;}
+.rptSupport .rptSupportTable tbody th, .rptSupport .rptSupportTable tbody td {height:54px;}
+.rptSupport .rptSupportTable tbody td:nth-last-child(-n+2) {font-weight:400; color:#666;}
+
+/* 교육 프로그램 · 멘토링 분야 추천 쪽 (Figma 1482:13868) */
+.rptEducation .rptBody {gap:24px;}
+.rptEducation .scoreTable tbody th {height:54px;}
+.rptEducation .rptEducationTable tbody th, .rptEducation .rptEducationTable tbody td {height:54px; border-bottom-color:#c8c8c8;}
+.rptEducation .rptEducationTable tbody th {font-weight:600; color:#444; border-right:1px solid #c8c8c8;}
