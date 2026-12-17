@@ -1,0 +1,17 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 1321319080">
+<circle id="Ellipse 800" cx="16" cy="16" r="16" fill="white"/>
+<g id="icon_add">
+<g id="Clip path group">
+<mask id="mask0_0_4" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="8" y="8" width="16" height="15">
+<g id="clip-path-5">
+<path id="&#236;&#130;&#172;&#234;&#176;&#129;&#237;&#152;&#149; 7602" d="M9.6415 9.27456H22.354V21.9845H9.6415V9.27456Z" fill="white" stroke-width="1.5" stroke="white"/>
+</g>
+</mask>
+<g mask="url(#mask0_0_4)">
+<path id="&#237;&#140;&#168;&#236;&#138;&#164; 87589" d="M18.528 21.0526L13.4753 16.2672L18.528 10.9474" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#333333"/>
+</g>
+</g>
+</g>
+</g>
+</svg>

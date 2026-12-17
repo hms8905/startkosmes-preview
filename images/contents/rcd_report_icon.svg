@@ -1,0 +1,14 @@
+<svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+<clipPath id="rcdReportClip">
+<rect x="1.862" y="1.867" width="14.267" height="14.264"/>
+</clipPath>
+<mask id="rcdReportMask" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0.906" y="1.016" width="16" height="16">
+<path d="M15.6284 2.3832V15.6476H2.3618V2.3832H15.6284Z" fill="white" stroke="white"/>
+</mask>
+<g clip-path="url(#rcdReportClip)">
+<g mask="url(#rcdReportMask)">
+<path d="M12.3554 12.4632H15.3867V2.766H5.6871V5.7967" stroke-width="1.5" stroke-linejoin="round" stroke="white"/>
+<path d="M5.6873 5.7973H2.656V15.4944H12.355V5.7973H5.6873Z" stroke-width="1.5" stroke-linejoin="round" stroke="white"/>
+</g>
+</g>
+</svg>
