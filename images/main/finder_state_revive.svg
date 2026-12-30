@@ -1,0 +1,25 @@
+<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="icon_user">
+<g id="Clip path group">
+<mask id="mask0_0_1" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="20" height="20">
+<g id="clip-path-3">
+<path id="&#236;&#130;&#172;&#234;&#176;&#129;&#237;&#152;&#149; 7599" d="M0.75 0.75H19.25V19.2464H0.75V0.75Z" fill="white" stroke-width="1.5" stroke="white"/>
+</g>
+</mask>
+<g mask="url(#mask0_0_1)">
+<g id="Group">
+<g id="Group_2">
+<path id="Vector" d="M16.9598 3.498L16.9995 17.498H6.99951V3.49805L16.9598 3.498Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#666666"/>
+<path id="Vector_2" d="M6.98363 11.498L6.99951 17.498H2.99951V11.498L6.98363 11.498Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#666666"/>
+<path id="Vector_3" d="M10.9159 6.29688H9.31592V7.89688H10.9159V6.29688Z" fill="#666666"/>
+<path id="Vector_4" d="M10.9159 9.49805H9.31592V11.098H10.9159V9.49805Z" fill="#666666"/>
+<path id="Vector_5" d="M10.9159 12.6992H9.31592V14.2992H10.9159V12.6992Z" fill="#666666"/>
+<path id="Vector_6" d="M14.3817 6.29688H12.7817V7.89688H14.3817V6.29688Z" fill="#666666"/>
+<path id="Vector_7" d="M14.3817 9.49805H12.7817V11.098H14.3817V9.49805Z" fill="#666666"/>
+<path id="Vector_8" d="M14.3817 12.6992H12.7817V14.2992H14.3817V12.6992Z" fill="#666666"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+</svg>

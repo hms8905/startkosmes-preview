@@ -1,0 +1,24 @@
+<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="icon_startup">
+<mask id="mask0_0_1" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="20" height="20">
+<rect id="Rectangle 34626503" width="20" height="20" fill="#D9D9D9"/>
+</mask>
+<g mask="url(#mask0_0_1)">
+<g id="icon_startup_2">
+<line id="Line 787" x1="1.75" y1="16.25" x2="18.25" y2="16.25" stroke-width="1.5" stroke-linecap="round" stroke="#666666"/>
+<mask id="stroke0_0_1" fill="white">
+<path d="M3 4C3 3.44772 3.44772 3 4 3H12C12.5523 3 13 3.44772 13 4V16C13 16.5523 12.5523 17 12 17H4C3.44772 17 3 16.5523 3 16V4Z"/>
+</mask>
+<rect id="Rectangle 34626504" x="3" y="3" width="10" height="14" rx="1" stroke-width="3" stroke-linecap="round" stroke="#666666" mask="url(#stroke0_0_1)"/>
+<mask id="stroke1_0_1" fill="white">
+<path d="M12 10C12 9.44772 12.4477 9 13 9H16C16.5523 9 17 9.44772 17 10V16C17 16.5523 16.5523 17 16 17H13C12.4477 17 12 16.5523 12 16V10Z"/>
+</mask>
+<rect id="Rectangle 34626505" x="12" y="9" width="5" height="8" rx="1" stroke-width="3" stroke-linecap="round" stroke="#666666" mask="url(#stroke1_0_1)"/>
+<mask id="stroke2_0_1" fill="white">
+<path d="M6 12C6 11.4477 6.44772 11 7 11H9C9.55228 11 10 11.4477 10 12V16C10 16.5523 9.55228 17 9 17H7C6.44772 17 6 16.5523 6 16V12Z"/>
+</mask>
+<path id="Rectangle 34626506" d="M7 17H9C9.55228 17 10 16.5523 10 16V12C10 11.4477 9.55228 11 9 11H7C6.44772 11 6 11.4477 6 12V16C6 16.5523 6.44772 17 7 17Z" stroke-width="3" stroke-linecap="round" stroke="#666666" mask="url(#stroke2_0_1)"/>
+</g>
+</g>
+</g>
+</svg>

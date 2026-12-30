@@ -1,0 +1,24 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Mask group">
+<mask id="mask0_0_1" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="32" height="32">
+<rect id="Rectangle 34626491" width="32" height="32" fill="#D9D9D9"/>
+</mask>
+<g mask="url(#mask0_0_1)">
+<g id="Group">
+<path id="Vector" d="M24.4406 16.8073C26.5427 13.9214 27.2059 7.85035 23.4796 3.64244C20.1411 -0.125546 16.4677 -0.0429213 15.7344 0.0158837C15.0065 -0.0436657 11.3308 -0.126291 7.99452 3.6417C4.26599 7.8496 4.92698 13.9207 7.03205 16.8066C9.02696 19.5429 9.82417 21.6241 9.90308 23.2692H21.5703C21.6484 21.6241 22.4457 19.5429 24.4413 16.8066L24.4406 16.8073Z" fill="url(#paint0_linear_0_1)"/>
+<path id="Vector_2" d="M15.7334 24.1456V18.5801" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+<path id="Vector_3" d="M19.3043 12.5254L15.7319 18.6871L12.1699 12.5254H19.3043Z" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+<path id="Vector_4" d="M10.0641 25.1855L10.0365 27.3018C10.003 29.8498 12.0441 31.9377 14.5898 31.9697L16.7411 31.998C19.2883 32.03 21.3785 29.9912 21.409 27.4454L21.4365 25.1855H10.0633H10.0641Z" fill="#E09C15"/>
+<path id="Vector_5" d="M22.5881 25.1104C22.5881 26.3312 21.9494 27.3204 21.1626 27.3204H10.3112C9.52441 27.3204 8.88574 26.3312 8.88574 25.1097C8.88574 23.8897 9.52366 22.9004 10.3112 22.9004H21.1633C21.9501 22.9004 22.5888 23.8904 22.5888 25.1104H22.5881Z" fill="#FFAD15"/>
+</g>
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_1" x1="8.37798" y1="17.7062" x2="20.0018" y2="9.6047" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFC32A"/>
+<stop offset="0.14" stop-color="#FCC624"/>
+<stop offset="0.57" stop-color="#F7CF18"/>
+<stop offset="1" stop-color="#F6D214"/>
+</linearGradient>
+</defs>
+</svg>

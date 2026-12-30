@@ -1,0 +1,12 @@
+<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<mask id="mask0_1427_18193" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="20" height="20">
+<path d="M0.75 0.75H19.25V19.2464H0.75V0.75Z" fill="white" stroke-width="1.5" stroke="white"/>
+</mask>
+<g mask="url(#mask0_1427_18193)">
+<path d="M1.45898 4.19531H18.5005V18.0402H1.45898V4.19531Z" stroke-width="1.5" stroke-linejoin="round" stroke="#666666"/>
+<path d="M6.25195 4.19498V2.06499C6.25195 1.78254 6.36418 1.51165 6.56393 1.31193C6.76367 1.1122 7.03457 1 7.31705 1H12.6425C12.925 1 13.1959 1.1122 13.3956 1.31193C13.5954 1.51165 13.7076 1.78254 13.7076 2.06499V4.19498" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#666666"/>
+<path d="M8.71495 10.5859H1.45898" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#666666"/>
+<path d="M18.2999 10.5859H11.0439" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#666666"/>
+<path d="M11.0433 8.45508H8.91309V12.715H11.0433V8.45508Z" fill="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#666666"/>
+</g>
+</svg>
